@@ -12,9 +12,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.BaiTapCuoiKy">
 
-        <!-- Điểm khởi động duy nhất: Màn hình đăng nhập chung -->
+        <!-- Admin Dashboard as LAUNCHER -->
         <activity
-            android:name=".ui.customer.LoginActivity"
+            android:name=".ui.admin.AdminDashboardActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -23,73 +23,7 @@
             </intent-filter>
         </activity>
 
-        <!-- Customer App Activities -->
-        <activity
-            android:name=".ui.customer.WelcomeActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".ui.customer.RegisterActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".ui.customer.HomeActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".ui.customer.ProfileSetupActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".ui.customer.DishDetailActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.customer.MealPlansActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.customer.CartActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.customer.CheckoutActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.customer.OrderTrackingActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.customer.NutritionStatsActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.customer.EditProfileActivity"
-            android:exported="false" />
-
-        <!-- Kitchen App Activities -->
-        <activity
-            android:name=".ui.kitchen.KitchenLoginActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".ui.kitchen.KitchenMainActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
-        <!-- Delivery App Activities -->
-        <activity
-            android:name=".ui.delivery.DeliveryLoginActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".ui.delivery.DeliveryMainActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
         <!-- Admin App Activities -->
-        <activity
-            android:name=".MainActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".ui.admin.AdminDashboardActivity"
-            android:exported="false" />
         <activity
             android:name=".ui.admin.AdminOrdersActivity"
             android:exported="false" />

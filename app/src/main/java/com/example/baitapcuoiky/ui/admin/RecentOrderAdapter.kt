@@ -45,15 +45,11 @@ class RecentOrderAdapter(
 
         // Status coloring
         when (order.status) {
-            "Đang giao" -> {
-                holder.tvStatus.setTextColor(Color.parseColor("#EF6C00"))
-            }
-            "Đang chuẩn bị" -> {
-                holder.tvStatus.setTextColor(Color.parseColor("#1976D2"))
-            }
-            "Hoàn thành" -> {
-                holder.tvStatus.setTextColor(Color.parseColor("#2E7D32"))
-            }
+            "Đang giao", "Chờ giao hàng" -> holder.tvStatus.setTextColor(0xFFEF6C00.toInt())
+            "Đang chuẩn bị", "Đang chế biến", "Chờ chế biến" -> holder.tvStatus.setTextColor(0xFF1976D2.toInt())
+            "Hoàn thành", "Đã giao thành công", "Đã hoàn tất" -> holder.tvStatus.setTextColor(0xFF2E7D32.toInt())
+            "Đã hủy", "Giao thất bại" -> holder.tvStatus.setTextColor(0xFFC62828.toInt())
+            else -> holder.tvStatus.setTextColor(0xFF455A64.toInt())
         }
 
         holder.itemView.setOnClickListener {

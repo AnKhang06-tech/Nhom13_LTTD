@@ -2,13 +2,17 @@ package com.example.baitapcuoiky.ui.admin
 
 import android.os.Bundle
 import android.widget.Toast
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import com.example.baitapcuoiky.data.local.entity.DishEntity
 import com.example.baitapcuoiky.databinding.ActivityAdminAddDishBinding
+import com.example.baitapcuoiky.viewmodel.DishViewModel
 
 class AdminAddDishActivity : AppCompatActivity() {
 
     private var _binding: ActivityAdminAddDishBinding? = null
     private val binding get() = _binding!!
+    private val dishViewModel: DishViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -21,12 +25,35 @@ class AdminAddDishActivity : AppCompatActivity() {
 
         binding.btnSaveDish.setOnClickListener {
             val name = binding.etAddDishName.text.toString().trim()
+            val category = binding.etAddDishCategory.text.toString().trim().ifEmpty { "Cân bằng" }
+            val kcal = binding.etAddDishCalories.text.toString().replace(Regex("[^0-9]"), "").toIntOrNull() ?: 400
+            val price = binding.etAddDishPrice.text.toString().replace(Regex("[^0-9]"), "").toIntOrNull() ?: 65000
+
             if (name.isEmpty()) {
                 Toast.makeText(this, "Vui lòng nhập tên món ăn!", Toast.LENGTH_SHORT).show()
-            } else {
-                Toast.makeText(this, "Đã thêm món ăn thành công!", Toast.LENGTH_SHORT).show()
-                finish()
+                return@setOnClickListener
             }
+
+            val newDish = DishEntity(
+                id = "D${System.currentTimeMillis() % 100000}",
+                name = name,
+                tag = "Món mới",
+                goalCategory = category,
+                mealType = "Món chính",
+                kcal = kcal,
+                protein = 30,
+                carb = 45,
+                fat = 14,
+                price = price,
+                rating = "5,0 (1)",
+                description = "Món ăn dinh dưỡng $name thuộc danh mục $category.",
+                ingredients = "Nguyên liệu tươi chọn lọc mỗi ngày.",
+                allergyNote = "Kiểm tra dị ứng trước khi dùng.",
+                imageName = "dish_1"
+            )
+            dishViewModel.insertDish(newDish)
+            Toast.makeText(this, "Đã thêm món ăn thành công!", Toast.LENGTH_SHORT).show()
+            finish()
         }
     }
 
@@ -35,5 +62,3 @@ class AdminAddDishActivity : AppCompatActivity() {
         _binding = null
     }
 }
-
-

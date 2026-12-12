@@ -8,8 +8,11 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.TextView
+import androidx.activity.addCallback
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import com.example.baitapcuoiky.viewmodel.UserViewModel
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
@@ -51,6 +54,8 @@ class ProfileSetupActivity : AppCompatActivity() {
     private var age = "28"; private var height = "172"; private var weight = "68"
     private var dislike = "Hành sống, mướp đắng"; private var allergy = "Đậu phộng"
 
+    private val userViewModel: UserViewModel by viewModels()
+
     private lateinit var container: FrameLayout
     private lateinit var tvStep: TextView
     private lateinit var segments: LinearLayout
@@ -69,11 +74,9 @@ class ProfileSetupActivity : AppCompatActivity() {
         findViewById<View>(R.id.btnBack).setOnClickListener { back() }
         btnPrev.setOnClickListener { back() }
         btnNext.setOnClickListener { next() }
+        onBackPressedDispatcher.addCallback(this) { back() }
         showStep()
     }
-
-    @Deprecated("Deprecated in Java")
-    override fun onBackPressed() = back()
 
     private fun back() { if (step == 0) finish() else { saveInputs(); step--; showStep() } }
 
@@ -81,6 +84,9 @@ class ProfileSetupActivity : AppCompatActivity() {
         saveInputs()
         if (step < 3) { step++; showStep() }
         else {
+            val selectedGoal = "${goals[goal].title} • ${diets[diet]}"
+            CustomerStore.userGoal = selectedGoal
+            userViewModel.updateGoal(CustomerStore.userEmail, selectedGoal)
             startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK))
         }
     }

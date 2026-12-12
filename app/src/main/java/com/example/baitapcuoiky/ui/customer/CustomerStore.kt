@@ -1,6 +1,7 @@
 package com.example.baitapcuoiky.ui.customer
 
 import com.example.baitapcuoiky.R
+import java.util.Locale
 
 data class DishDetailModel(
     val id: String,
@@ -20,7 +21,7 @@ data class DishDetailModel(
     val imageRes: Int,
     val tagStyle: TagStyle = TagStyle.GREEN
 ) {
-    fun formattedPrice(): String = String.format("%,dđ", price).replace(',', '.')
+    fun formattedPrice(): String = String.format(Locale.US, "%,dđ", price).replace(',', '.')
     fun toFoodItem(): FoodItem = FoodItem(
         name = name,
         tag = tag,
@@ -222,5 +223,5 @@ object CustomerStore {
 
     fun cartTotalCount(): Int = cartItems.sumOf { it.quantity }
 
-    fun formatMoney(amount: Int): String = String.format("%,dđ", amount).replace(',', '.')
+    fun formatMoney(amount: Int): String = String.format(Locale.US, "%,dđ", amount).replace(',', '.')
 }

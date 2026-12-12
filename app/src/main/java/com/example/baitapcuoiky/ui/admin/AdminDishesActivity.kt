@@ -6,13 +6,16 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.baitapcuoiky.R
 import com.example.baitapcuoiky.databinding.ActivityAdminDishesBinding
+import com.example.baitapcuoiky.viewmodel.DishViewModel
 
 data class DishModel(
+    val id: String,
     val name: String,
     val category: String,
     val calories: String,
@@ -54,6 +57,7 @@ class AdminDishesActivity : AppCompatActivity() {
 
     private var _binding: ActivityAdminDishesBinding? = null
     private val binding get() = _binding!!
+    private val dishViewModel: DishViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -64,23 +68,27 @@ class AdminDishesActivity : AppCompatActivity() {
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         binding.toolbarDishes.setNavigationOnClickListener { finish() }
 
-        val sampleDishes = listOf(
-            DishModel("Ức gà áp chảo sốt nấm", "Eat Clean", "350 Kcal", "65.000 đ"),
-            DishModel("Cá hồi phi lê nướng bơ tỏi", "Keto", "420 Kcal", "120.000 đ"),
-            DishModel("Salad quinoa bơ trứng", "Healthy", "280 Kcal", "55.000 đ"),
-            DishModel("Bò lúc lắc khoai lang", "Eat Clean", "400 Kcal", "75.000 đ"),
-            DishModel("Mì áp chảo hải sản rau củ", "Healthy", "380 Kcal", "70.000 đ")
-        )
-
         binding.recyclerViewDishes.layoutManager = LinearLayoutManager(this)
-        binding.recyclerViewDishes.adapter = DishAdapter(sampleDishes) { dish ->
-            val intent = Intent(this, AdminDishDetailActivity::class.java).apply {
-                putExtra("DISH_NAME", dish.name)
-                putExtra("DISH_CAT", dish.category)
-                putExtra("DISH_CAL", dish.calories)
-                putExtra("DISH_PRICE", dish.price)
+        dishViewModel.allDishes.observe(this) { entities ->
+            val dishes = entities.map { entity ->
+                DishModel(
+                    id = entity.id,
+                    name = entity.name,
+                    category = entity.goalCategory,
+                    calories = "${entity.kcal} Kcal",
+                    price = entity.formattedPrice()
+                )
             }
-            startActivity(intent)
+            binding.recyclerViewDishes.adapter = DishAdapter(dishes) { dish ->
+                val intent = Intent(this, AdminDishDetailActivity::class.java).apply {
+                    putExtra("DISH_ID", dish.id)
+                    putExtra("DISH_NAME", dish.name)
+                    putExtra("DISH_CAT", dish.category)
+                    putExtra("DISH_CAL", dish.calories)
+                    putExtra("DISH_PRICE", dish.price)
+                }
+                startActivity(intent)
+            }
         }
 
         binding.fabAddDish.setOnClickListener {

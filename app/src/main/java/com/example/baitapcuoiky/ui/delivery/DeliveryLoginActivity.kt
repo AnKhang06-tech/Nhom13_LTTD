@@ -21,7 +21,7 @@ class DeliveryLoginActivity : AppCompatActivity() {
             val email = etEmail.text.toString().trim()
             val password = etPassword.text.toString().trim()
 
-            if (email == "nhatquang123@gmail.com" && password == "nhatquang123") {
+            if ((email == "phuhuy123@gmail.com" || email == "phuhuy") && password == "phuhuy123") {
                 startActivity(Intent(this, DeliveryMainActivity::class.java))
                 finish()
             } else {

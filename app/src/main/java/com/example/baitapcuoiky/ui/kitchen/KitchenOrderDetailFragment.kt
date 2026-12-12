@@ -9,13 +9,19 @@ import android.widget.CheckBox
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import com.example.baitapcuoiky.R
+import com.example.baitapcuoiky.viewmodel.OrderViewModel
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
 class KitchenOrderDetailFragment : Fragment() {
+
+    private var currentStep = 0
+    private lateinit var orderViewModel: OrderViewModel
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -23,10 +29,11 @@ class KitchenOrderDetailFragment : Fragment() {
         return inflater.inflate(R.layout.fragment_kitchen_order_detail, container, false)
     }
 
-    private var currentStep = 0
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        orderViewModel = ViewModelProvider(requireActivity())[OrderViewModel::class.java]
+        val orderCode = arguments?.getString("ORDER_CODE") ?: "#NM10248"
 
         val tvOrderStatus = view.findViewById<TextView>(R.id.tvOrderStatus)
         val tvDish1Status = view.findViewById<TextView>(R.id.tvDish1Status)
@@ -36,8 +43,24 @@ class KitchenOrderDetailFragment : Fragment() {
         val cbCheck3 = view.findViewById<CheckBox>(R.id.cbCheck3)
         val tvCompletedTime = view.findViewById<TextView>(R.id.tvCompletedTime)
         val btnAction = view.findViewById<Button>(R.id.btnAction)
+
         view.findViewById<ImageView>(R.id.ivBack)?.setOnClickListener {
-            findNavController().navigate(R.id.kitchenWorkFragment)
+            findNavController().popBackStack()
+        }
+
+        orderViewModel.getOrderByCode(orderCode).observe(viewLifecycleOwner) { order ->
+            if (order != null) {
+                tvOrderStatus.text = order.status
+                if (order.status in listOf("Chờ giao hàng", "Đã hoàn tất", "Đang giao", "Đã giao thành công")) {
+                    currentStep = 2
+                    tvDish1Status.text = "Đã đóng gói"
+                    tvDish2Status.text = "Đã đóng gói"
+                    cbCheck1.isChecked = true
+                    cbCheck2.isChecked = true
+                    cbCheck3.isChecked = true
+                    btnAction.text = "Đã bàn giao cho giao hàng"
+                }
+            }
         }
 
         btnAction.setOnClickListener {
@@ -47,10 +70,11 @@ class KitchenOrderDetailFragment : Fragment() {
                     tvDish1Status.text = "Đang nấu"
                     tvDish2Status.text = "Đang nấu"
                     btnAction.text = "Hoàn thành món ăn"
+                    orderViewModel.updateOrderStatus(orderCode, "Đang chế biến")
                     currentStep = 1
                 }
                 1 -> {
-                    tvOrderStatus.text = "Đã hoàn tất"
+                    tvOrderStatus.text = "Chờ giao hàng"
                     tvDish1Status.text = "Đã đóng gói"
                     tvDish2Status.text = "Đã đóng gói"
                     cbCheck1.isChecked = true
@@ -62,6 +86,7 @@ class KitchenOrderDetailFragment : Fragment() {
                     tvCompletedTime.visibility = View.VISIBLE
 
                     btnAction.text = "Đã bàn giao cho giao hàng"
+                    orderViewModel.updateOrderStatus(orderCode, "Chờ giao hàng")
                     currentStep = 2
                 }
                 2 -> {

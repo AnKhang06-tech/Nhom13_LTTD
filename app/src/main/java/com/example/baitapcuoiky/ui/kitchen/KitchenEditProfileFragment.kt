@@ -33,7 +33,7 @@ class KitchenEditProfileFragment : Fragment() {
             requireActivity().onBackPressedDispatcher.onBackPressed()
         }
         view.findViewById<ImageView>(R.id.ivBack)?.setOnClickListener {
-            findNavController().navigate(R.id.kitchenProfileFragment)
+            findNavController().popBackStack()
         }
     }
 }

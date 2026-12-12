@@ -5,19 +5,21 @@ import android.os.Bundle
 import android.view.View
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import com.example.baitapcuoiky.R
 import com.example.baitapcuoiky.ui.admin.AdminDashboardActivity
 import com.example.baitapcuoiky.ui.delivery.DeliveryMainActivity
 import com.example.baitapcuoiky.ui.kitchen.KitchenMainActivity
+import com.example.baitapcuoiky.viewmodel.UserViewModel
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 
 /**
- * Đăng nhập chung với phân quyền 4 vai trò:
+ * Đăng nhập chung với phân quyền 4 vai trò qua Room Database (UserViewModel):
  * - Admin (Nguyễn An Khang): ankhang123@gmail.com / ankhang123 -> AdminDashboardActivity
- * - Khách hàng (Nguyễn Quang Nhật): quangnhat123@gmail.com / quangnhat123 -> ProfileSetupActivity (4 bước) -> MainActivity
+ * - Khách hàng (Nguyễn Quang Nhật): quangnhat123@gmail.com / quangnhat123 -> ProfileSetupActivity -> MainActivity
  * - Bếp (Cao Phạm Nhật Quang): nhatquang123@gmail.com / nhatquang123 -> KitchenMainActivity
  * - Giao hàng (Nguyễn Phú Huy): phuhuy123@gmail.com / phuhuy123 -> DeliveryMainActivity
  */
@@ -28,6 +30,7 @@ class LoginActivity : AppCompatActivity() {
     }
 
     private var attemptsLeft = MAX_ATTEMPTS
+    private val userViewModel: UserViewModel by viewModels()
 
     private lateinit var tilAccount: TextInputLayout
     private lateinit var tilPassword: TextInputLayout
@@ -75,36 +78,47 @@ class LoginActivity : AppCompatActivity() {
             return
         }
 
-        val targetIntent: Intent? = when {
-            // 1. Admin - Nguyễn An Khang
-            (account.equals("ankhang123@gmail.com", ignoreCase = true) || account.equals("ankhang", ignoreCase = true)) && password == "ankhang123" -> {
-                Toast.makeText(this, "Xin chào Admin Nguyễn An Khang!", Toast.LENGTH_SHORT).show()
-                Intent(this, AdminDashboardActivity::class.java)
+        btnLogin.isEnabled = false
+        userViewModel.login(account, password) { user ->
+            btnLogin.isEnabled = true
+            if (user == null) {
+                showError()
+                return@login
             }
-            // 2. Khách hàng - Nguyễn Quang Nhật (Vào 4 bước Hồ sơ dinh dưỡng trước rồi mới vào MainActivity)
-            (account.equals("quangnhat123@gmail.com", ignoreCase = true) || account.equals("quangnhat", ignoreCase = true)) && password == "quangnhat123" -> {
-                Toast.makeText(this, "Xin chào Nguyễn Quang Nhật!", Toast.LENGTH_SHORT).show()
-                Intent(this, ProfileSetupActivity::class.java)
+            if (user.isBlocked) {
+                tilAccount.error = "Tài khoản này đã bị khóa."
+                return@login
             }
-            // 3. Bếp - Cao Phạm Nhật Quang
-            (account.equals("nhatquang123@gmail.com", ignoreCase = true) || account.equals("nhatquang", ignoreCase = true)) && password == "nhatquang123" -> {
-                Toast.makeText(this, "Xin chào Bếp trưởng Nhật Quang!", Toast.LENGTH_SHORT).show()
-                Intent(this, KitchenMainActivity::class.java)
-            }
-            // 4. Giao hàng - Đỗ Phú Huy
-            (account.equals("phuhuy123@gmail.com", ignoreCase = true) || account.equals("phuhuy", ignoreCase = true)) && password == "phuhuy123" -> {
-                Toast.makeText(this, "Xin chào Shipper Phú Huy!", Toast.LENGTH_SHORT).show()
-                Intent(this, DeliveryMainActivity::class.java)
-            }
-            else -> null
-        }
 
-        if (targetIntent != null) {
+            CustomerStore.userName = user.name
+            CustomerStore.userEmail = user.email
+            CustomerStore.userPhone = user.phone
+            CustomerStore.userGoal = user.goal
+            CustomerStore.userAddressTitle = user.addressTitle
+            CustomerStore.userAddressDetail = user.addressDetail
+
+            val targetIntent = when (user.role) {
+                "admin" -> {
+                    Toast.makeText(this, "Xin chào Admin ${user.name}!", Toast.LENGTH_SHORT).show()
+                    Intent(this, AdminDashboardActivity::class.java)
+                }
+                "kitchen" -> {
+                    Toast.makeText(this, "Xin chào Bếp trưởng ${user.name}!", Toast.LENGTH_SHORT).show()
+                    Intent(this, KitchenMainActivity::class.java)
+                }
+                "delivery" -> {
+                    Toast.makeText(this, "Xin chào Shipper ${user.name}!", Toast.LENGTH_SHORT).show()
+                    Intent(this, DeliveryMainActivity::class.java)
+                }
+                else -> {
+                    Toast.makeText(this, "Xin chào ${user.name}!", Toast.LENGTH_SHORT).show()
+                    Intent(this, ProfileSetupActivity::class.java)
+                }
+            }
+
             targetIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK)
             startActivity(targetIntent)
             finish()
-        } else {
-            showError()
         }
     }
 

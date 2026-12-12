@@ -9,13 +9,27 @@ import android.widget.ImageView
 import android.widget.RadioButton
 import android.widget.Spinner
 import android.widget.TextView
+import androidx.activity.viewModels
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.example.baitapcuoiky.MainActivity
 import com.example.baitapcuoiky.R
+import com.example.baitapcuoiky.data.local.entity.CartItemEntity
+import com.example.baitapcuoiky.data.local.entity.OrderEntity
+import com.example.baitapcuoiky.viewmodel.CartViewModel
+import com.example.baitapcuoiky.viewmodel.OrderViewModel
+import com.example.baitapcuoiky.viewmodel.UserViewModel
 import com.google.android.material.button.MaterialButton
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class CheckoutActivity : AppCompatActivity() {
+
+    private val cartViewModel: CartViewModel by viewModels()
+    private val orderViewModel: OrderViewModel by viewModels()
+    private val userViewModel: UserViewModel by viewModels()
+    private var currentCartItems: List<CartItemEntity> = emptyList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -35,6 +49,10 @@ class CheckoutActivity : AppCompatActivity() {
         }
         bindAddress()
 
+        cartViewModel.cartItems.observe(this) { items ->
+            currentCartItems = items
+        }
+
         // Thay đổi địa chỉ nhanh (Màn 10 Thêm địa chỉ)
         findViewById<TextView>(R.id.btnChangeAddress).setOnClickListener {
             val input = EditText(this).apply { setText(CustomerStore.userAddressDetail) }
@@ -45,6 +63,7 @@ class CheckoutActivity : AppCompatActivity() {
                     val newAddr = input.text.toString().trim()
                     if (newAddr.isNotEmpty()) {
                         CustomerStore.userAddressDetail = newAddr
+                        userViewModel.updateAddress(CustomerStore.userEmail, newAddr)
                         bindAddress()
                     }
                 }
@@ -70,24 +89,27 @@ class CheckoutActivity : AppCompatActivity() {
             } else {
                 "Chuyển khoản ngân hàng"
             }
-            val summary = CustomerStore.cartItems.joinToString("\n") { "${it.quantity} × ${it.dish.name}" }
+            val summary = currentCartItems.joinToString("\n") { "${it.quantity} × ${it.dishName}" }
+            val dateNow = SimpleDateFormat("dd/MM/yyyy • HH:mm", Locale.getDefault()).format(Date())
 
-            CustomerStore.orders.add(
-                0,
-                CustomerOrder(
+            orderViewModel.createOrder(
+                OrderEntity(
                     orderCode = code,
-                    dateTime = "11/10/2026 • Vừa đặt",
+                    dateTime = dateNow,
                     deliverySlot = slot,
                     status = "Đang chế biến",
                     itemsSummary = summary.ifEmpty { "1 × Cơm gà sả gạo lứt" },
                     totalAmount = grandTotal,
                     address = CustomerStore.userAddressDetail,
-                    paymentMethod = payment
+                    paymentMethod = payment,
+                    customerName = CustomerStore.userName,
+                    customerPhone = CustomerStore.userPhone
                 )
             )
-            CustomerStore.cartItems.clear()
+            cartViewModel.clearCart()
 
-            findViewById<TextView>(R.id.tvCheckoutTitle).text = "Cảm ơn bạn, Nhật!"
+            val shortName = CustomerStore.userName.trim().substringAfterLast(' ').ifEmpty { "bạn" }
+            findViewById<TextView>(R.id.tvCheckoutTitle).text = "Cảm ơn bạn, $shortName!"
             findViewById<TextView>(R.id.tvOrderReceiptBox).text =
                 "Đơn hàng $code • Đã tiếp nhận\nNhận lúc $slot\nTổng thanh toán: ${CustomerStore.formatMoney(grandTotal)}\n$payment"
             findViewById<View>(R.id.layoutCheckoutForm).visibility = View.GONE

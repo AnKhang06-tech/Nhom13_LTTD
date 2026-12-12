@@ -12,7 +12,11 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.ViewModelProvider
 import com.example.baitapcuoiky.R
+import com.example.baitapcuoiky.data.local.entity.DishEntity
+import com.example.baitapcuoiky.viewmodel.CartViewModel
+import com.example.baitapcuoiky.viewmodel.DishViewModel
 import com.google.android.material.button.MaterialButton
 
 class MenuFragment : Fragment() {
@@ -20,12 +24,19 @@ class MenuFragment : Fragment() {
     private var selectedGoal = "Tất cả"
     private var sortMode = 0 // 0: Phổ biến, 1: Giá tăng dần, 2: Protein cao nhất
     private var searchQuery = ""
+    private var allDishes: List<DishEntity> = emptyList()
+
+    private lateinit var dishViewModel: DishViewModel
+    private lateinit var cartViewModel: CartViewModel
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View =
         inflater.inflate(R.layout.fragment_menu, container, false)
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        dishViewModel = ViewModelProvider(requireActivity())[DishViewModel::class.java]
+        cartViewModel = ViewModelProvider(requireActivity())[CartViewModel::class.java]
 
         // Gắn sự kiện mở màn hình Gói ăn 7 ngày
         view.findViewById<View>(R.id.btnMealPlansShortcut).setOnClickListener {
@@ -107,7 +118,10 @@ class MenuFragment : Fragment() {
         }
 
         renderChips()
-        renderDishes(view)
+        dishViewModel.allDishes.observe(viewLifecycleOwner) { dishes ->
+            allDishes = dishes
+            renderDishes(view)
+        }
     }
 
     private fun renderDishes(root: View) {
@@ -116,7 +130,7 @@ class MenuFragment : Fragment() {
         val emptyLayout = root.findViewById<View>(R.id.layoutEmptySearch)
         val tvCount = root.findViewById<TextView>(R.id.tvResultCount)
 
-        var filtered = CustomerStore.allDishes.filter { dish ->
+        var filtered = allDishes.filter { dish ->
             val matchGoal = selectedGoal == "Tất cả" || dish.goalCategory.equals(selectedGoal, ignoreCase = true)
             val matchQuery = searchQuery.isEmpty() ||
                     dish.name.contains(searchQuery, ignoreCase = true) ||
@@ -151,14 +165,24 @@ class MenuFragment : Fragment() {
                 ).apply { bottomMargin = (12 * resources.displayMetrics.density).toInt() }
             }
             val foodItems = pair.map { it.toFoodItem() }
-            row.addFoodCards(foodItems) { clickedFood ->
-                val detail = CustomerStore.allDishes.find { it.name == clickedFood.name }
-                if (detail != null) {
-                    val intent = Intent(requireContext(), DishDetailActivity::class.java)
-                    intent.putExtra("DISH_ID", detail.id)
-                    startActivity(intent)
+            row.addFoodCards(
+                items = foodItems,
+                onAdd = { clickedFood ->
+                    val detail = allDishes.find { it.name == clickedFood.name }
+                    if (detail != null) {
+                        cartViewModel.addDishToCart(detail)
+                        startActivity(Intent(requireContext(), CartActivity::class.java))
+                    }
+                },
+                onClick = { clickedFood ->
+                    val detail = allDishes.find { it.name == clickedFood.name }
+                    if (detail != null) {
+                        val intent = Intent(requireContext(), DishDetailActivity::class.java)
+                        intent.putExtra("DISH_ID", detail.id)
+                        startActivity(intent)
+                    }
                 }
-            }
+            )
             if (pair.size == 1) {
                 val spacer = View(requireContext()).apply {
                     layoutParams = LinearLayout.LayoutParams(0, 1, 1f).apply {

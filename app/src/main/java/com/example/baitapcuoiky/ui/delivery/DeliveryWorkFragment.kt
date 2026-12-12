@@ -4,13 +4,19 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.baitapcuoiky.R
+import com.example.baitapcuoiky.ui.customer.CustomerStore
+import com.example.baitapcuoiky.viewmodel.OrderViewModel
 
 class DeliveryWorkFragment : Fragment() {
+
+    private lateinit var orderViewModel: OrderViewModel
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -22,24 +28,35 @@ class DeliveryWorkFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        orderViewModel = ViewModelProvider(requireActivity())[OrderViewModel::class.java]
         val rvOrders = view.findViewById<RecyclerView>(R.id.rvDeliveryOrders)
         rvOrders.layoutManager = LinearLayoutManager(requireContext())
 
-        val sampleOrders = listOf(
-            DeliveryOrder(
-                "#NM10248", "Chờ nhận", "Nguyễn Minh Nhật",
-                "28 Nguyễn Thị Minh Khai, Đa Kao, Quận 1",
-                "Nhận 11:30–11:45", "Thu hộ 192.000đ", "2,4 km • Khoảng 12 phút"
-            ),
-            DeliveryOrder(
-                "#NM10250", "Chờ nhận", "Nguyễn Minh Nhật",
-                "28 Nguyễn Thị Minh Khai, Đa Kao, Quận 1",
-                "Nhận 12:00–12:15", "Thu hộ 158.000đ", "2,4 km • Khoảng 12 phút"
-            )
-        )
+        orderViewModel.allOrders.observe(viewLifecycleOwner) { entities ->
+            val activeDeliveries = entities
+                .filter { it.status in listOf("Chờ giao hàng", "Đã hoàn tất", "Đang giao", "Chờ nhận", "Đang chế biến") }
+                .map { entity ->
+                    DeliveryOrder(
+                        id = entity.orderCode,
+                        status = entity.status,
+                        customerName = entity.customerName,
+                        address = entity.address,
+                        time = "Nhận ${entity.deliverySlot}",
+                        cod = if (entity.paymentMethod.contains("Tiền mặt", ignoreCase = true)) {
+                            "Thu hộ ${CustomerStore.formatMoney(entity.totalAmount)}"
+                        } else {
+                            "Đã thanh toán"
+                        },
+                        distance = "2,4 km • Khoảng 12 phút"
+                    )
+                }
 
-        rvOrders.adapter = DeliveryOrderAdapter(sampleOrders) {
-            findNavController().navigate(R.id.action_work_to_detail)
+            rvOrders.adapter = DeliveryOrderAdapter(activeDeliveries) { order ->
+                findNavController().navigate(
+                    R.id.action_work_to_detail,
+                    bundleOf("ORDER_CODE" to order.id)
+                )
+            }
         }
     }
 }

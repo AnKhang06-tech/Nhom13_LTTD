@@ -2,14 +2,18 @@ package com.example.baitapcuoiky.ui.admin
 
 import android.content.Intent
 import android.os.Bundle
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.baitapcuoiky.databinding.ActivityAdminDashboardBinding
+import com.example.baitapcuoiky.ui.customer.CustomerStore
+import com.example.baitapcuoiky.viewmodel.OrderViewModel
 
 class AdminDashboardActivity : AppCompatActivity() {
 
     private var _binding: ActivityAdminDashboardBinding? = null
     private val binding get() = _binding!!
+    private val orderViewModel: OrderViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -21,22 +25,26 @@ class AdminDashboardActivity : AppCompatActivity() {
     }
 
     private fun setupRecyclerView() {
-        val sampleOrders = listOf(
-            OrderModel("#ORD-9821", "Nguyễn Văn An", "Suất ăn Eat Clean (Trưa)", "85.000 đ", "Đang giao"),
-            OrderModel("#ORD-9820", "Trần Thị Mai", "Healthy Giảm Cân (Cả ngày)", "220.000 đ", "Đang chuẩn bị"),
-            OrderModel("#ORD-9819", "Lê Hoàng Long", "Keto Diet (Tối)", "95.000 đ", "Hoàn thành"),
-            OrderModel("#ORD-9818", "Phạm Thị Hương", "Eat Clean (Trưa)", "85.000 đ", "Hoàn thành"),
-        )
-
         binding.recyclerViewOrders.layoutManager = LinearLayoutManager(this)
-        binding.recyclerViewOrders.adapter = RecentOrderAdapter(sampleOrders) { order ->
-            val intent = Intent(this, AdminOrderDetailActivity::class.java).apply {
-                putExtra("ORDER_ID", order.id)
-                putExtra("CUSTOMER", order.customerName)
-                putExtra("PACKAGE", order.mealPackage)
-                putExtra("PRICE", order.price)
+        orderViewModel.allOrders.observe(this) { entities ->
+            val recentOrders = entities.take(6).map { entity ->
+                OrderModel(
+                    id = entity.orderCode,
+                    customerName = entity.customerName,
+                    mealPackage = entity.itemsSummary.replace("\n", " • "),
+                    price = CustomerStore.formatMoney(entity.totalAmount),
+                    status = entity.status
+                )
             }
-            startActivity(intent)
+            binding.recyclerViewOrders.adapter = RecentOrderAdapter(recentOrders) { order ->
+                val intent = Intent(this, AdminOrderDetailActivity::class.java).apply {
+                    putExtra("ORDER_ID", order.id)
+                    putExtra("CUSTOMER", order.customerName)
+                    putExtra("PACKAGE", order.mealPackage)
+                    putExtra("PRICE", order.price)
+                }
+                startActivity(intent)
+            }
         }
     }
 

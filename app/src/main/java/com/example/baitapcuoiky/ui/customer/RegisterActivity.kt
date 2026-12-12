@@ -1,19 +1,23 @@
 package com.example.baitapcuoiky.ui.customer
 
-import com.example.baitapcuoiky.R
-
 import android.content.Intent
 import android.os.Bundle
 import android.util.Patterns
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import com.example.baitapcuoiky.R
+import com.example.baitapcuoiky.data.local.entity.UserEntity
+import com.example.baitapcuoiky.viewmodel.UserViewModel
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.checkbox.MaterialCheckBox
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 
 class RegisterActivity : AppCompatActivity() {
+
+    private val userViewModel: UserViewModel by viewModels()
 
     private lateinit var tilName: TextInputLayout
     private lateinit var tilEmail: TextInputLayout
@@ -63,10 +67,25 @@ class RegisterActivity : AppCompatActivity() {
         }
         if (!ok) return
 
-        Toast.makeText(this, "Tạo tài khoản thành công", Toast.LENGTH_SHORT).show()
-        startActivity(Intent(this, ProfileSetupActivity::class.java))
-        finish()
+        val newUser = UserEntity(
+            email = email,
+            username = email.substringBefore("@"),
+            password = password,
+            name = name,
+            phone = phone,
+            role = "customer"
+        )
+        userViewModel.register(newUser) { created ->
+            if (!created) {
+                tilEmail.error = "Email này đã được đăng ký."
+                return@register
+            }
+            CustomerStore.userName = name
+            CustomerStore.userEmail = email
+            CustomerStore.userPhone = phone
+            Toast.makeText(this, "Tạo tài khoản thành công", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, ProfileSetupActivity::class.java))
+            finish()
+        }
     }
 }
-
-

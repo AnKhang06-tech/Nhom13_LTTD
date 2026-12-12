@@ -6,15 +6,22 @@ import android.widget.ArrayAdapter
 import android.widget.ImageView
 import android.widget.Spinner
 import android.widget.TextView
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import com.example.baitapcuoiky.R
+import com.example.baitapcuoiky.data.local.entity.OrderEntity
+import com.example.baitapcuoiky.viewmodel.OrderViewModel
 import com.google.android.material.button.MaterialButton
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class MealPlansActivity : AppCompatActivity() {
 
     private var currentStep = 1
     private var selectedDays = 7
     private var selectedPrice = 455000
+    private val orderViewModel: OrderViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -65,21 +72,23 @@ class MealPlansActivity : AppCompatActivity() {
         findViewById<MaterialButton>(R.id.btnConfirmPlan).setOnClickListener {
             val slot = spinnerSlot.selectedItem.toString()
             val code = "#GP${(10072..10999).random()}"
+            val dateNow = SimpleDateFormat("dd/MM/yyyy • Đăng ký gói", Locale.getDefault()).format(Date())
             findViewById<TextView>(R.id.tvSuccessPlanTitle).text = "$selectedDays ngày ăn ngon đã sẵn sàng"
             findViewById<TextView>(R.id.tvSuccessPlanCode).text =
                 "$code • $selectedDays bữa trưa • $slot\nTổng cộng: ${CustomerStore.formatMoney(selectedPrice)}"
 
-            CustomerStore.orders.add(
-                0,
-                CustomerOrder(
+            orderViewModel.createOrder(
+                OrderEntity(
                     orderCode = code,
-                    dateTime = "11/10/2026 • Đăng ký gói",
+                    dateTime = dateNow,
                     deliverySlot = slot,
                     status = "Đang chế biến",
                     itemsSummary = "Gói ăn cân bằng $selectedDays ngày ($selectedDays bữa)",
                     totalAmount = selectedPrice,
                     address = CustomerStore.userAddressDetail,
-                    paymentMethod = "Thanh toán theo gói"
+                    paymentMethod = "Thanh toán theo gói",
+                    customerName = CustomerStore.userName,
+                    customerPhone = CustomerStore.userPhone
                 )
             )
             showStep(3)

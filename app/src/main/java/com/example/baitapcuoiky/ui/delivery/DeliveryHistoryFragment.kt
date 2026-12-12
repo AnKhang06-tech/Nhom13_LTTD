@@ -6,12 +6,17 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.baitapcuoiky.R
+import com.example.baitapcuoiky.ui.customer.CustomerStore
+import com.example.baitapcuoiky.viewmodel.OrderViewModel
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class DeliveryHistoryFragment : Fragment() {
+
+    private lateinit var orderViewModel: OrderViewModel
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -23,6 +28,8 @@ class DeliveryHistoryFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        orderViewModel = ViewModelProvider(requireActivity())[OrderViewModel::class.java]
+
         view.findViewById<ImageView>(R.id.ivBack).setOnClickListener {
             requireActivity().findViewById<BottomNavigationView>(R.id.deliveryBottomNav)?.selectedItemId =
                 R.id.deliveryWorkFragment
@@ -31,19 +38,21 @@ class DeliveryHistoryFragment : Fragment() {
         val rvHistory = view.findViewById<RecyclerView>(R.id.rvDeliveryHistory)
         rvHistory.layoutManager = LinearLayoutManager(requireContext())
 
-        val historyOrders = listOf(
-            DeliveryOrder(
-                "#NM10241", "Đã giao", "Trần Quốc Bảo",
-                "12 Lê Duẩn, Bến Nghé, Quận 1",
-                "Giao lúc 10:15", "Đã thu 145.000đ", "1,8 km • Hoàn tất"
-            ),
-            DeliveryOrder(
-                "#NM10239", "Đã giao", "Lê Minh Anh",
-                "45 Pasteur, Bến Nghé, Quận 1",
-                "Giao lúc 09:40", "Đã thu 210.000đ", "2,1 km • Hoàn tất"
-            )
-        )
-
-        rvHistory.adapter = DeliveryOrderAdapter(historyOrders) { }
+        orderViewModel.allOrders.observe(viewLifecycleOwner) { entities ->
+            val historyOrders = entities
+                .filter { it.status in listOf("Đã giao thành công", "Giao thất bại") }
+                .map { entity ->
+                    DeliveryOrder(
+                        id = entity.orderCode,
+                        status = entity.status,
+                        customerName = entity.customerName,
+                        address = entity.address,
+                        time = entity.deliverySlot,
+                        cod = CustomerStore.formatMoney(entity.totalAmount),
+                        distance = if (entity.status == "Đã giao thành công") "Hoàn tất" else "Giao thất bại"
+                    )
+                }
+            rvHistory.adapter = DeliveryOrderAdapter(historyOrders) { }
+        }
     }
 }

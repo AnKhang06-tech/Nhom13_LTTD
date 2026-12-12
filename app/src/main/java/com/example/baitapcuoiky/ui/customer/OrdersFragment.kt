@@ -10,13 +10,26 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.ViewModelProvider
 import com.example.baitapcuoiky.MainActivity
 import com.example.baitapcuoiky.R
+import com.example.baitapcuoiky.data.local.entity.DishEntity
+import com.example.baitapcuoiky.data.local.entity.OrderEntity
+import com.example.baitapcuoiky.data.local.entity.toEntity
+import com.example.baitapcuoiky.viewmodel.CartViewModel
+import com.example.baitapcuoiky.viewmodel.DishViewModel
+import com.example.baitapcuoiky.viewmodel.OrderViewModel
 import com.google.android.material.button.MaterialButton
 
 class OrdersFragment : Fragment() {
 
     private var selectedFilter = "Tất cả"
+    private var currentOrders: List<OrderEntity> = emptyList()
+    private var currentDishes: List<DishEntity> = emptyList()
+
+    private lateinit var orderViewModel: OrderViewModel
+    private lateinit var cartViewModel: CartViewModel
+    private lateinit var dishViewModel: DishViewModel
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View =
         inflater.inflate(R.layout.fragment_orders, container, false)
@@ -24,16 +37,21 @@ class OrdersFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        orderViewModel = ViewModelProvider(requireActivity())[OrderViewModel::class.java]
+        cartViewModel = ViewModelProvider(requireActivity())[CartViewModel::class.java]
+        dishViewModel = ViewModelProvider(requireActivity())[DishViewModel::class.java]
+
         view.findViewById<MaterialButton>(R.id.btnExploreFromEmptyOrder).setOnClickListener {
             (activity as? MainActivity)?.openTab(R.id.nav_menu)
         }
-    }
 
-    override fun onResume() {
-        super.onResume()
-        view?.let {
-            renderFilterTabs(it)
-            renderOrdersList(it)
+        renderFilterTabs(view)
+        dishViewModel.allDishes.observe(viewLifecycleOwner) { dishes ->
+            currentDishes = dishes
+        }
+        orderViewModel.allOrders.observe(viewLifecycleOwner) { orders ->
+            currentOrders = orders
+            renderOrdersList(view)
         }
     }
 
@@ -68,11 +86,11 @@ class OrdersFragment : Fragment() {
         val scroll = root.findViewById<View>(R.id.scrollOrders)
         val empty = root.findViewById<View>(R.id.layoutEmptyOrders)
 
-        val filtered = CustomerStore.orders.filter { order ->
+        val filtered = currentOrders.filter { order ->
             when (selectedFilter) {
-                "Đang xử lý" -> order.status == "Đang chế biến"
+                "Đang xử lý" -> order.status in listOf("Đang chế biến", "Chờ chế biến", "Đang chuẩn bị", "Chờ giao hàng", "Đang giao")
                 "Hoàn thành" -> order.status == "Đã giao thành công"
-                "Đã hủy" -> order.status == "Đã hủy"
+                "Đã hủy" -> order.status == "Đã hủy" || order.status == "Giao thất bại"
                 else -> true
             }
         }
@@ -170,7 +188,8 @@ class OrdersFragment : Fragment() {
                 setTypeface(null, android.graphics.Typeface.BOLD)
                 setOnClickListener {
                     if (order.status == "Đã giao thành công") {
-                        CustomerStore.addDishToCart(CustomerStore.allDishes[0])
+                        val reorderDish = currentDishes.firstOrNull() ?: CustomerStore.allDishes[0].toEntity()
+                        cartViewModel.addDishToCart(reorderDish)
                         Toast.makeText(requireContext(), "Đã thêm lại món vào giỏ hàng!", Toast.LENGTH_SHORT).show()
                         startActivity(Intent(requireContext(), CartActivity::class.java))
                     } else {

@@ -13,6 +13,7 @@ import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.example.baitapcuoiky.R
 import com.example.baitapcuoiky.ui.customer.LoginActivity
+import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class KitchenProfileFragment : Fragment() {
     override fun onCreateView(
@@ -37,7 +38,8 @@ class KitchenProfileFragment : Fragment() {
             findNavController().navigate(R.id.kitchenHistoryFragment)
         }
         view.findViewById<ImageView>(R.id.ivBack)?.setOnClickListener {
-            findNavController().navigate(R.id.kitchenWorkFragment)
+            requireActivity().findViewById<BottomNavigationView>(R.id.bottom_nav)?.selectedItemId =
+                R.id.kitchenWorkFragment
         }
 
         btnLogout?.setOnClickListener {

@@ -9,13 +9,18 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import com.example.baitapcuoiky.R
+import com.example.baitapcuoiky.data.local.entity.CartItemEntity
+import com.example.baitapcuoiky.viewmodel.CartViewModel
 import com.google.android.material.button.MaterialButton
 
 class CartActivity : AppCompatActivity() {
 
     private var promoDiscount = 20000
+    private var currentItems: List<CartItemEntity> = emptyList()
+    private val cartViewModel: CartViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -34,11 +39,11 @@ class CartActivity : AppCompatActivity() {
                 promoDiscount = 0
                 Toast.makeText(this, "Mã không hợp lệ (thử CHAO20)", Toast.LENGTH_SHORT).show()
             }
-            renderCart()
+            renderCart(currentItems)
         }
 
         findViewById<MaterialButton>(R.id.btnProceedCheckout).setOnClickListener {
-            val subTotal = CustomerStore.cartItems.sumOf { it.totalPrice() }
+            val subTotal = currentItems.sumOf { it.totalPrice() }
             val discount = if (subTotal >= 150000) promoDiscount else 0
             val grandTotal = (subTotal + 15000 - discount).coerceAtLeast(0)
             val intent = Intent(this, CheckoutActivity::class.java)
@@ -47,19 +52,19 @@ class CartActivity : AppCompatActivity() {
             intent.putExtra("GRAND_TOTAL", grandTotal)
             startActivity(intent)
         }
+
+        cartViewModel.cartItems.observe(this) { items ->
+            currentItems = items
+            renderCart(items)
+        }
     }
 
-    override fun onResume() {
-        super.onResume()
-        renderCart()
-    }
-
-    private fun renderCart() {
+    private fun renderCart(items: List<CartItemEntity>) {
         val filled = findViewById<View>(R.id.layoutCartFilled)
         val empty = findViewById<View>(R.id.layoutCartEmpty)
         val container = findViewById<LinearLayout>(R.id.containerCartItems)
 
-        if (CustomerStore.cartItems.isEmpty()) {
+        if (items.isEmpty()) {
             filled.visibility = View.GONE
             empty.visibility = View.VISIBLE
             return
@@ -69,7 +74,7 @@ class CartActivity : AppCompatActivity() {
         empty.visibility = View.GONE
         container.removeAllViews()
 
-        CustomerStore.cartItems.forEachIndexed { index, entry ->
+        items.forEach { entry ->
             val card = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
@@ -82,7 +87,7 @@ class CartActivity : AppCompatActivity() {
             }
 
             val img = ImageView(this).apply {
-                setImageResource(entry.dish.imageRes)
+                setImageResource(entry.resolvedImageRes())
                 scaleType = ImageView.ScaleType.CENTER_CROP
                 layoutParams = LinearLayout.LayoutParams(130, 130)
             }
@@ -95,7 +100,7 @@ class CartActivity : AppCompatActivity() {
             }
 
             val tvName = TextView(this).apply {
-                text = entry.dish.name
+                text = entry.dishName
                 textSize = 14f
                 setTextColor(0xFF18241E.toInt())
                 setTypeface(null, android.graphics.Typeface.BOLD)
@@ -120,8 +125,11 @@ class CartActivity : AppCompatActivity() {
                 setTextColor(0xFF1B5E3A.toInt())
                 setPadding(16, 6, 16, 6)
                 setOnClickListener {
-                    if (entry.quantity > 1) entry.quantity -= 1 else CustomerStore.cartItems.removeAt(index)
-                    renderCart()
+                    if (entry.quantity > 1) {
+                        cartViewModel.updateCartItem(entry.copy(quantity = entry.quantity - 1))
+                    } else {
+                        cartViewModel.removeFromCart(entry)
+                    }
                 }
             }
             val tvQty = TextView(this).apply {
@@ -135,8 +143,7 @@ class CartActivity : AppCompatActivity() {
                 setTextColor(0xFF1B5E3A.toInt())
                 setPadding(16, 6, 16, 6)
                 setOnClickListener {
-                    entry.quantity += 1
-                    renderCart()
+                    cartViewModel.updateCartItem(entry.copy(quantity = entry.quantity + 1))
                 }
             }
 
@@ -153,8 +160,8 @@ class CartActivity : AppCompatActivity() {
             container.addView(card)
         }
 
-        val totalCount = CustomerStore.cartTotalCount()
-        val subTotal = CustomerStore.cartItems.sumOf { it.totalPrice() }
+        val totalCount = items.sumOf { it.quantity }
+        val subTotal = items.sumOf { it.totalPrice() }
         val discount = if (subTotal >= 150000) promoDiscount else 0
         val grandTotal = (subTotal + 15000 - discount).coerceAtLeast(0)
 

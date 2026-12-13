@@ -27,7 +27,35 @@
         app:layout_constraintTop_toBottomOf="@id/tvCaTitle"
         app:layout_constraintStart_toStartOf="parent" />
 
-    <!-- Khai báo ảnh icon chuông ở góc phải trên cùng ở đây -->
+    <FrameLayout
+        android:id="@+id/btnNotification"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintTop_toTopOf="@id/tvCaTitle"
+        app:layout_constraintBottom_toBottomOf="@id/tvCaSub"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="center"
+            android:contentDescription="Thông báo bếp"
+            android:src="@drawable/ic_bell"
+            app:tint="#186744" />
+
+        <View
+            android:id="@+id/viewNotifDot"
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="6dp"
+            android:layout_marginEnd="6dp"
+            android:background="@android:drawable/presence_busy"
+            android:visibility="gone" />
+    </FrameLayout>
 
     <LinearLayout
         android:id="@+id/llStats"
@@ -39,6 +67,7 @@
         app:layout_constraintTop_toBottomOf="@id/tvCaSub">
 
         <androidx.cardview.widget.CardView
+            android:id="@+id/cardPending"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -52,9 +81,10 @@
                 android:orientation="vertical"
                 android:padding="16dp">
                 <TextView
+                    android:id="@+id/tvCountPending"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="08"
+                    android:text="00"
                     android:textSize="28sp"
                     android:textColor="#186744" />
                 <TextView
@@ -67,6 +97,7 @@
         </androidx.cardview.widget.CardView>
 
         <androidx.cardview.widget.CardView
+            android:id="@+id/cardCooking"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -80,9 +111,10 @@
                 android:orientation="vertical"
                 android:padding="16dp">
                 <TextView
+                    android:id="@+id/tvCountCooking"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="04"
+                    android:text="00"
                     android:textSize="28sp"
                     android:textColor="#186744" />
                 <TextView
@@ -95,6 +127,7 @@
         </androidx.cardview.widget.CardView>
 
         <androidx.cardview.widget.CardView
+            android:id="@+id/cardDone"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -107,9 +140,10 @@
                 android:orientation="vertical"
                 android:padding="16dp">
                 <TextView
+                    android:id="@+id/tvCountDone"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="26"
+                    android:text="00"
                     android:textSize="28sp"
                     android:textColor="#186744" />
                 <TextView
@@ -130,6 +164,7 @@
         android:orientation="horizontal"
         app:layout_constraintTop_toBottomOf="@id/llStats">
         <TextView
+            android:id="@+id/tabPending"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Chờ làm"
@@ -137,12 +172,14 @@
             android:textStyle="bold"
             android:layout_marginEnd="16dp"/>
         <TextView
+            android:id="@+id/tabCooking"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Đang làm"
             android:textColor="#9E9E9E"
             android:layout_marginEnd="16dp"/>
         <TextView
+            android:id="@+id/tabDone"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Đã xong"
@@ -170,14 +207,12 @@
         app:cardBackgroundColor="#F5F5F5"
         app:layout_constraintTop_toBottomOf="@id/tvFilterTitle">
         <TextView
+            android:id="@+id/tvFilterSlot"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:padding="12dp"
-            android:text="Bữa trưa • 11:00–12:00"
+            android:text="Tất cả khung giờ"
             android:textColor="#333333" />
-
-        <!-- Khai báo ảnh icon filter góc phải của textview ở đây -->
-
     </androidx.cardview.widget.CardView>
 
     <androidx.recyclerview.widget.RecyclerView

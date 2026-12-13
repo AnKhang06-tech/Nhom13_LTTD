@@ -8,7 +8,7 @@ data class DishDetailModel(
     val name: String,
     val tag: String,
     val goalCategory: String, // "Tăng cân", "Giảm cân", "Tăng cơ", "Cân bằng", "Ăn chay"
-    val mealType: String,     // "Món chính", "Salad"
+    val mealType: String,     // "Món chính", "Salad", "Đồ uống"
     val kcal: Int,
     val protein: Int,
     val carb: Int,
@@ -48,7 +48,7 @@ data class CustomerOrder(
     val orderCode: String,
     val dateTime: String,
     val deliverySlot: String,
-    val status: String, // "Đang chế biến", "Đã giao thành công", "Đã hủy"
+    val status: String, // "Chờ chế biến", "Đang chế biến", "Chờ giao hàng", "Đang giao", "Đã giao thành công", "Đã hủy"
     val itemsSummary: String,
     val totalAmount: Int,
     val address: String,
@@ -70,7 +70,7 @@ object CustomerStore {
             price = 69000,
             rating = "4,9 (128)",
             description = "Gà ướp sả nướng thơm, gạo lứt dẻo và rau củ hấp tươi. Một bữa trưa đủ vị, nhẹ nhàng và tiện lợi.",
-            ingredients = "Gà 150g, gạo lứt, bông cải, cà rốt, dưa leo, sả.",
+            ingredients = "Ức gà 150g, gạo lứt, bông cải, cà rốt, dưa leo, sả.",
             allergyNote = "Có đậu nành trong sốt. Không thêm đậu phộng.",
             imageRes = R.drawable.dish_1,
             tagStyle = TagStyle.GREEN
@@ -132,7 +132,7 @@ object CustomerStore {
         DishDetailModel(
             id = "D05",
             name = "Trứng & khoai lang",
-            tag = "Cân bằng",
+            tag = "Ít calo",
             goalCategory = "Giảm cân",
             mealType = "Món chính",
             kcal = 380,
@@ -164,6 +164,114 @@ object CustomerStore {
             allergyNote = "Chứa hải sản (tôm).",
             imageRes = R.drawable.dish_2,
             tagStyle = TagStyle.GREEN
+        ),
+        DishDetailModel(
+            id = "D07",
+            name = "Ức gà áp chảo sốt nấm",
+            tag = "Eat Clean",
+            goalCategory = "Cân bằng",
+            mealType = "Món chính",
+            kcal = 460,
+            protein = 34,
+            carb = 42,
+            fat = 15,
+            price = 65000,
+            rating = "4,8 (89)",
+            description = "Ức gà mềm mọng sốt kem nấm ít béo ăn cùng bắp non, đậu que và cơm gạo lứt.",
+            ingredients = "Ức gà 150g, nấm mỡ, bắp non, đậu que, gạo lứt.",
+            allergyNote = "Có ít sữa tươi trong sốt nấm.",
+            imageRes = R.drawable.dish_1,
+            tagStyle = TagStyle.GREEN
+        ),
+        DishDetailModel(
+            id = "D08",
+            name = "Salad quinoa bơ trứng",
+            tag = "Thanh đạm",
+            goalCategory = "Cân bằng",
+            mealType = "Salad",
+            kcal = 420,
+            protein = 19,
+            carb = 44,
+            fat = 18,
+            price = 62000,
+            rating = "4,8 (58)",
+            description = "Hạt diêm mạch giàu chất xơ phối hợp bơ sáp, trứng gà luộc và rau mầm hữu cơ.",
+            ingredients = "Hạt quinoa 120g, bơ sáp, trứng gà, cải bó xôi, dầu ô liu.",
+            allergyNote = "Chứa trứng.",
+            imageRes = R.drawable.dish_4,
+            tagStyle = TagStyle.GREEN
+        ),
+        DishDetailModel(
+            id = "D09",
+            name = "Bò lúc lắc khoai tây & cơm lứt",
+            tag = "Năng lượng cao",
+            goalCategory = "Tăng cân",
+            mealType = "Món chính",
+            kcal = 720,
+            protein = 42,
+            carb = 76,
+            fat = 26,
+            price = 89000,
+            rating = "4,9 (104)",
+            description = "Phần ăn giàu năng lượng với thăn bò lúc lắc, khoai tây bi nướng bơ và cơm gạo lứt dẻo.",
+            ingredients = "Thăn bò 170g, khoai tây bi, cơm gạo lứt 200g, ớt chuông, bơ lạt.",
+            allergyNote = "Không chứa đậu phộng.",
+            imageRes = R.drawable.dish_3,
+            tagStyle = TagStyle.ORANGE
+        ),
+        DishDetailModel(
+            id = "D10",
+            name = "Cá hồi sốt teriyaki & mì udon",
+            tag = "Tăng cân lành mạnh",
+            goalCategory = "Tăng cân",
+            mealType = "Món chính",
+            kcal = 690,
+            protein = 36,
+            carb = 82,
+            fat = 24,
+            price = 95000,
+            rating = "4,9 (77)",
+            description = "Mì udon Nhật dai mềm kết hợp phi lê cá hồi sốt teriyaki đậm vị giúp tăng cân sạch.",
+            ingredients = "Cá hồi 150g, mì udon 220g, cải thìa, mè rang, sốt teriyaki.",
+            allergyNote = "Chứa hải sản và đậu nành.",
+            imageRes = R.drawable.dish_2,
+            tagStyle = TagStyle.ORANGE
+        ),
+        DishDetailModel(
+            id = "D11",
+            name = "Cà ri rau củ đậu gà chay",
+            tag = "Thuần chay",
+            goalCategory = "Ăn chay",
+            mealType = "Món chính",
+            kcal = 470,
+            protein = 21,
+            carb = 62,
+            fat = 14,
+            price = 64000,
+            rating = "4,8 (63)",
+            description = "Đậu gà ninh mềm cùng khoai lang, bí đỏ và nước cốt dừa nhẹ ăn kèm cơm gạo lứt.",
+            ingredients = "Đậu gà 130g, bí đỏ, khoai lang, gạo lứt, rau thơm.",
+            allergyNote = "Thuần chay 100%, không đậu phộng.",
+            imageRes = R.drawable.dish_4,
+            tagStyle = TagStyle.GREEN
+        ),
+        DishDetailModel(
+            id = "D12",
+            name = "Sinh tố xanh bơ chuối protein",
+            tag = "Detox & Năng lượng",
+            goalCategory = "Cân bằng",
+            mealType = "Đồ uống",
+            kcal = 310,
+            protein = 18,
+            carb = 34,
+            fat = 11,
+            price = 45000,
+            rating = "4,9 (91)",
+            description = "Sinh tố cải bó xôi, chuối chín, bơ sáp và đạm thực vật ít đường giúp phục hồi nhanh.",
+            ingredients = "Bơ sáp, chuối, cải bó xôi, hạt chia, sữa hạnh nhân.",
+            allergyNote = "Chứa hạt hạnh nhân.",
+            imageRes = R.drawable.dish_2,
+            tagStyle = TagStyle.GREEN
         )
     )
 
@@ -181,6 +289,36 @@ object CustomerStore {
             itemsSummary = "2 × Cơm gà sả gạo lứt\n1 × Đậu hũ nấm gạo lứt",
             totalAmount = 192000,
             address = "28 Nguyễn Thị Minh Khai, Đa Kao, Quận 1",
+            paymentMethod = "Tiền mặt khi nhận hàng"
+        ),
+        CustomerOrder(
+            orderCode = "#NM10247",
+            dateTime = "11/10/2026 • 10:05",
+            deliverySlot = "11:30–11:45",
+            status = "Chờ chế biến",
+            itemsSummary = "1 × Cơm cá hồi rau xanh\n1 × Sinh tố xanh bơ chuối protein",
+            totalAmount = 149000,
+            address = "45 Pasteur, Bến Nghé, Quận 1",
+            paymentMethod = "Chuyển khoản ngân hàng"
+        ),
+        CustomerOrder(
+            orderCode = "#NM10245",
+            dateTime = "11/10/2026 • 09:45",
+            deliverySlot = "11:00–11:15",
+            status = "Chờ giao hàng",
+            itemsSummary = "1 × Bò xào rau củ\n1 × Salad tôm bơ",
+            totalAmount = 173000,
+            address = "12 Lê Duẩn, Bến Nghé, Quận 1",
+            paymentMethod = "Tiền mặt khi nhận hàng"
+        ),
+        CustomerOrder(
+            orderCode = "#NM10243",
+            dateTime = "11/10/2026 • 09:20",
+            deliverySlot = "10:45–11:00",
+            status = "Đang giao",
+            itemsSummary = "2 × Ức gà áp chảo sốt nấm",
+            totalAmount = 145000,
+            address = "88 Hai Bà Trưng, Bến Nghé, Quận 1",
             paymentMethod = "Tiền mặt khi nhận hàng"
         ),
         CustomerOrder(
@@ -203,6 +341,8 @@ object CustomerStore {
     var userGoal = "Tăng cơ • Giàu protein"
     var userAddressTitle = "Nhà riêng"
     var userAddressDetail = "28 Nguyễn Thị Minh Khai, P. Đa Kao, Quận 1, TP. Hồ Chí Minh"
+    var userDailyKcalTarget = 2100
+    var userAllergyNote = "Đậu phộng"
 
     fun addDishToCart(
         dish: DishDetailModel,

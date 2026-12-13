@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
@@ -39,16 +38,14 @@ class KitchenWorkFragment : Fragment() {
                         id = entity.orderCode,
                         status = entity.status,
                         deadline = "Hạn ${entity.deliverySlot}",
-                        content = entity.itemsSummary.replace("\n", " • "),
-                        hasNote = entity.orderCode == "#NM10248"
+                        content = "${entity.customerName} • ${entity.itemsSummary.replace("\n", " • ")}",
+                        hasNote = entity.note.isNotBlank() || entity.orderCode == "#NM10248"
                     )
                 }
 
             rvOrders.adapter = KitchenOrderAdapter(kitchenOrders) { order ->
-                findNavController().navigate(
-                    R.id.kitchenOrderDetailFragment,
-                    bundleOf("ORDER_CODE" to order.id)
-                )
+                val args = Bundle().apply { putString("ORDER_CODE", order.id) }
+                findNavController().navigate(R.id.kitchenOrderDetailFragment, args)
             }
         }
     }

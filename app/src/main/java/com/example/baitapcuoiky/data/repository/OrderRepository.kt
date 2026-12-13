@@ -20,6 +20,10 @@ class OrderRepository(private val orderDao: OrderDao) {
         orderDao.updateOrderStatus(orderCode, newStatus)
     }
 
+    suspend fun updateOrderFail(orderCode: String, failReason: String) {
+        orderDao.updateOrderFail(orderCode, "Giao thất bại", failReason)
+    }
+
     suspend fun deleteOrder(order: OrderEntity) {
         orderDao.deleteOrder(order)
     }

@@ -27,6 +27,9 @@ interface OrderDao {
     @Query("UPDATE orders SET status = :status WHERE orderCode = :orderCode")
     suspend fun updateOrderStatus(orderCode: String, status: String)
 
+    @Query("UPDATE orders SET status = :status, failReason = :failReason WHERE orderCode = :orderCode")
+    suspend fun updateOrderFail(orderCode: String, status: String, failReason: String)
+
     @Delete
     suspend fun deleteOrder(order: OrderEntity)
 }

@@ -85,8 +85,32 @@ class ProfileSetupActivity : AppCompatActivity() {
         if (step < 3) { step++; showStep() }
         else {
             val selectedGoal = "${goals[goal].title} • ${diets[diet]}"
+            val ageVal = age.toIntOrNull() ?: 28
+            val heightVal = height.toIntOrNull() ?: 172
+            val weightVal = weight.toIntOrNull() ?: 68
+            val bmr = (10 * weightVal + 6.25 * heightVal - 5 * ageVal + 5).toInt()
+            val factor = listOf(1.2, 1.375, 1.55, 1.725)[activity]
+            val delta = when (goal) {
+                0 -> 300   // Tăng cân
+                1 -> -400  // Giảm cân
+                3 -> 200   // Tăng cơ
+                else -> 0
+            }
+            val kcalTarget = ((bmr * factor).toInt() + delta).coerceIn(1400, 3500)
+            val allergyText = avoidSelected.joinToString(", ").ifEmpty { allergy }
+
             CustomerStore.userGoal = selectedGoal
-            userViewModel.updateGoal(CustomerStore.userEmail, selectedGoal)
+            CustomerStore.userDailyKcalTarget = kcalTarget
+            CustomerStore.userAllergyNote = allergyText
+            userViewModel.updateNutritionProfile(
+                email = CustomerStore.userEmail,
+                goal = selectedGoal,
+                kcalTarget = kcalTarget,
+                age = ageVal,
+                heightCm = heightVal,
+                weightKg = weightVal,
+                allergyNote = allergyText
+            )
             startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK))
         }
     }

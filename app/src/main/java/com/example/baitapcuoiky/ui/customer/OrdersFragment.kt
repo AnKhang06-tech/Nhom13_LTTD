@@ -139,8 +139,21 @@ class OrdersFragment : Fragment() {
                 textSize = 11f
                 setPadding(20, 8, 20, 8)
                 val isDone = order.status == "Đã giao thành công"
-                setBackgroundResource(if (isDone) R.drawable.bg_banner_mint else R.drawable.bg_badge_orange_soft)
-                setTextColor(if (isDone) 0xFF1B5E3A.toInt() else 0xFFB45309.toInt())
+                val isFail = order.status == "Đã hủy" || order.status == "Giao thất bại"
+                setBackgroundResource(
+                    when {
+                        isDone -> R.drawable.bg_banner_mint
+                        isFail -> R.drawable.bg_banner_error
+                        else -> R.drawable.bg_badge_orange_soft
+                    }
+                )
+                setTextColor(
+                    when {
+                        isDone -> 0xFF1B5E3A.toInt()
+                        isFail -> 0xFFB91C1C.toInt()
+                        else -> 0xFFB45309.toInt()
+                    }
+                )
             }
             topRow.addView(tvCode)
             topRow.addView(tvBadge)
@@ -188,9 +201,13 @@ class OrdersFragment : Fragment() {
                 setTypeface(null, android.graphics.Typeface.BOLD)
                 setOnClickListener {
                     if (order.status == "Đã giao thành công") {
-                        val reorderDish = currentDishes.firstOrNull() ?: CustomerStore.allDishes[0].toEntity()
-                        cartViewModel.addDishToCart(reorderDish)
-                        Toast.makeText(requireContext(), "Đã thêm lại món vào giỏ hàng!", Toast.LENGTH_SHORT).show()
+                        val matched = currentDishes.filter { dish ->
+                            order.itemsSummary.contains(dish.name, ignoreCase = true)
+                        }.ifEmpty {
+                            listOf(currentDishes.firstOrNull() ?: CustomerStore.allDishes[0].toEntity())
+                        }
+                        matched.forEach { cartViewModel.addDishToCart(it) }
+                        Toast.makeText(requireContext(), "Đã thêm ${matched.size} món từ đơn vào giỏ hàng!", Toast.LENGTH_SHORT).show()
                         startActivity(Intent(requireContext(), CartActivity::class.java))
                     } else {
                         val intent = Intent(requireContext(), OrderTrackingActivity::class.java)

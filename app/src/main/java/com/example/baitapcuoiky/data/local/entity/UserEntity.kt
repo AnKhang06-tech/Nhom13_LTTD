@@ -14,5 +14,10 @@ data class UserEntity(
     val goal: String = "Tăng cơ • Giàu protein",
     val addressTitle: String = "Nhà riêng",
     val addressDetail: String = "28 Nguyễn Thị Minh Khai, P. Đa Kao, Quận 1, TP. Hồ Chí Minh",
+    val age: Int = 28,
+    val heightCm: Int = 172,
+    val weightKg: Int = 68,
+    val dailyKcalTarget: Int = 2100,
+    val allergyNote: String = "Đậu phộng",
     val isBlocked: Boolean = false
 )

@@ -25,8 +25,16 @@ class UserRepository(private val userDao: UserDao) {
         userDao.updateProfile(email, name, phone, goal)
     }
 
-    suspend fun updateGoal(email: String, goal: String) {
-        userDao.updateGoal(email, goal)
+    suspend fun updateNutritionProfile(
+        email: String,
+        goal: String,
+        kcalTarget: Int,
+        age: Int,
+        heightCm: Int,
+        weightKg: Int,
+        allergyNote: String
+    ) {
+        userDao.updateNutritionProfile(email, goal, kcalTarget, age, heightCm, weightKg, allergyNote)
     }
 
     suspend fun updateAddress(email: String, addressDetail: String) {

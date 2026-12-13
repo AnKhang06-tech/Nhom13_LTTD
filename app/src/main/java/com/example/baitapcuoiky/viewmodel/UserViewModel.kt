@@ -45,17 +45,28 @@ class UserViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun getUserByEmailLive(email: String): LiveData<UserEntity?> {
+        return repository.getUserByEmailLive(email)
+    }
+
     fun updateProfile(email: String, name: String, phone: String, goal: String) =
         viewModelScope.launch(Dispatchers.IO) {
             AppDatabase.ensureSeeded(getApplication())
             repository.updateProfile(email, name, phone, goal)
         }
 
-    fun updateGoal(email: String, goal: String) =
-        viewModelScope.launch(Dispatchers.IO) {
-            AppDatabase.ensureSeeded(getApplication())
-            repository.updateGoal(email, goal)
-        }
+    fun updateNutritionProfile(
+        email: String,
+        goal: String,
+        kcalTarget: Int,
+        age: Int,
+        heightCm: Int,
+        weightKg: Int,
+        allergyNote: String
+    ) = viewModelScope.launch(Dispatchers.IO) {
+        AppDatabase.ensureSeeded(getApplication())
+        repository.updateNutritionProfile(email, goal, kcalTarget, age, heightCm, weightKg, allergyNote)
+    }
 
     fun updateAddress(email: String, addressDetail: String) =
         viewModelScope.launch(Dispatchers.IO) {

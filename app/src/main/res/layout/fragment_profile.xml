@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8FAF8"
+    android:clipToPadding="false"
+    android:paddingHorizontal="16dp"
+    android:paddingTop="14dp"
+    android:paddingBottom="24dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Hồ sơ của tôi"
+            android:textColor="#18241E"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <!-- Thẻ thông tin cá nhân -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_white_button"
+            android:gravity="center_vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/tvProfileInitial"
+                android:layout_width="54dp"
+                android:layout_height="54dp"
+                android:background="@drawable/bg_banner_mint"
+                android:gravity="center"
+                android:text="N"
+                android:textColor="#1B5E3A"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvProfileName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Nguyễn Quang Nhật"
+                    android:textColor="#18241E"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvProfileEmailPhone"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="quangnhat123@gmail.com • 0901 234 567"
+                    android:textColor="#5B6B62"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvProfileGoalBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_banner_mint"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="3dp"
+                    android:text="Tăng cơ • Giàu protein"
+                    android:textColor="#1B5E3A"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Danh sách chức năng Hồ sơ -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_white_button"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/rowEditProfile"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="16dp"
+                android:text="Chỉnh sửa thông tin                                              ›"
+                android:textColor="#18241E"
+                android:textSize="14sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#EEF2F0" />
+
+            <TextView
+                android:id="@+id/rowNutritionStats"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="16dp"
+                android:text="Thống kê dinh dưỡng (Calo &amp; Macro)               ›"
+                android:textColor="#18241E"
+                android:textSize="14sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#EEF2F0" />
+
+            <TextView
+                android:id="@+id/rowSetupGoal"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="16dp"
+                android:text="Hồ sơ dinh dưỡng (4 bước mục tiêu)                  ›"
+                android:textColor="#18241E"
+                android:textSize="14sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#EEF2F0" />
+
+            <TextView
+                android:id="@+id/rowMyOrders"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="16dp"
+                android:text="Đơn hàng của tôi                                                   ›"
+                android:textColor="#18241E"
+                android:textSize="14sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#EEF2F0" />
+
+            <TextView
+                android:id="@+id/rowMyCart"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="16dp"
+                android:text="Giỏ hàng hiện tại                                                  ›"
+                android:textColor="#18241E"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- Nút Đăng xuất -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCustomerLogout"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="18dp"
+            android:text="Đăng xuất"
+            android:textAllCaps="false"
+            android:textColor="#1B5E3A"
+            android:textStyle="bold"
+            app:cornerRadius="12dp"
+            app:strokeColor="#1B5E3A" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:text="NutriMeal 1.0 • Ăn đúng nhu cầu – Sống khỏe mỗi ngày"
+            android:textColor="#8A9991"
+            android:textSize="11sp" />
+    </LinearLayout>
+</ScrollView>

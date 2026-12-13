@@ -27,7 +27,7 @@ class AdminProfileActivity : AppCompatActivity() {
 
         binding.btnLogout.setOnClickListener {
             Toast.makeText(this, "Đăng xuất thành công", Toast.LENGTH_SHORT).show()
-            val intent = Intent(this, AdminDashboardActivity::class.java)
+            val intent = Intent(this, LoginActivity::class.java)
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             startActivity(intent)
             finish()
@@ -39,5 +39,3 @@ class AdminProfileActivity : AppCompatActivity() {
         _binding = null
     }
 }
-
-

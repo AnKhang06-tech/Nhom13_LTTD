@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
@@ -52,10 +51,8 @@ class DeliveryWorkFragment : Fragment() {
                 }
 
             rvOrders.adapter = DeliveryOrderAdapter(activeDeliveries) { order ->
-                findNavController().navigate(
-                    R.id.action_work_to_detail,
-                    bundleOf("ORDER_CODE" to order.id)
-                )
+                val args = Bundle().apply { putString("ORDER_CODE", order.id) }
+                findNavController().navigate(R.id.action_work_to_detail, args)
             }
         }
     }

@@ -10,26 +10,22 @@ import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.ViewModelProvider
-import com.example.baitapcuoiky.MainActivity
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.example.baitapcuoiky.R
-import com.example.baitapcuoiky.data.local.entity.DishEntity
-import com.example.baitapcuoiky.viewmodel.CartViewModel
-import com.example.baitapcuoiky.viewmodel.DishViewModel
 import com.google.android.material.button.MaterialButton
+import java.text.Normalizer
+import java.util.Locale
 
 class MenuFragment : Fragment() {
 
     private var selectedGoal = "Tất cả"
-    private var selectedMealType = "Tất cả"
-    private var sortMode = 0 // 0: Phổ biến, 1: Giá tăng dần, 2: Protein cao nhất
+    private var sortMode = 0
     private var searchQuery = ""
-    private var allDishes: List<DishEntity> = emptyList()
-
-    private lateinit var dishViewModel: DishViewModel
-    private lateinit var cartViewModel: CartViewModel
+    private lateinit var dishAdapter: DishMenuAdapter
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View =
         inflater.inflate(R.layout.fragment_menu, container, false)
@@ -37,20 +33,30 @@ class MenuFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        dishViewModel = ViewModelProvider(requireActivity())[DishViewModel::class.java]
-        cartViewModel = ViewModelProvider(requireActivity())[CartViewModel::class.java]
-
-        (activity as? MainActivity)?.consumeMenuGoal()?.let { goal ->
-            selectedGoal = goal
-        }
-
-        // Gắn sự kiện mở màn hình Gói ăn 7 ngày
         view.findViewById<View>(R.id.btnMealPlansShortcut).setOnClickListener {
             startActivity(Intent(requireContext(), MealPlansActivity::class.java))
         }
 
+        // Khởi tạo RecyclerView 2 cột
+        val rvDishes = view.findViewById<RecyclerView>(R.id.rvMenuDishes)
+        rvDishes.layoutManager = GridLayoutManager(requireContext(), 2)
+        dishAdapter = DishMenuAdapter(
+            items = emptyList(),
+            onDishClick = { dish ->
+                val intent = Intent(requireContext(), DishDetailActivity::class.java)
+                intent.putExtra("DISH_ID", dish.id)
+                startActivity(intent)
+            },
+            onAddClick = { dish ->
+                CustomerStore.addDishToCart(dish)
+                Toast.makeText(requireContext(), "Đã thêm ${dish.name} vào giỏ", Toast.LENGTH_SHORT).show()
+            }
+        )
+        rvDishes.adapter = dishAdapter
+
+        // Dải chip lọc chuẩn 5 mục (không bị trùng)
         val chipRow = view.findViewById<LinearLayout>(R.id.chipRowGoals)
-        val goals = listOf("Tất cả", "Tăng cơ", "Giảm cân", "Tăng cân", "Cân bằng", "Ăn chay")
+        val goals = listOf("Tất cả", "Tăng cơ", "Giảm cân", "Ăn chay", "Cân bằng")
 
         fun renderChips() {
             chipRow.removeAllViews()
@@ -75,10 +81,19 @@ class MenuFragment : Fragment() {
             }
         }
 
-        view.findViewById<EditText>(R.id.etSearchDish).addTextChangedListener(object : TextWatcher {
+        // Ô tìm kiếm + Nút Clear (X)
+        val etSearch = view.findViewById<EditText>(R.id.etSearchDish)
+        val btnClear = view.findViewById<TextView>(R.id.btnClearSearch)
+
+        btnClear.setOnClickListener {
+            etSearch.setText("")
+        }
+
+        etSearch.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
                 searchQuery = s?.toString()?.trim().orEmpty()
+                btnClear.visibility = if (searchQuery.isNotEmpty()) View.VISIBLE else View.GONE
                 renderDishes(view)
             }
             override fun afterTextChanged(s: Editable?) {}
@@ -95,24 +110,16 @@ class MenuFragment : Fragment() {
             renderDishes(view)
         }
 
-        // Bộ lọc nâng cao (Màn 06 Bộ lọc thực đơn)
         view.findViewById<View>(R.id.btnFilterMenu).setOnClickListener {
-            val options = arrayOf(
-                "Tất cả món",
-                "Loại: Món chính",
-                "Loại: Salad",
-                "Loại: Đồ uống",
-                "Sắp xếp: Giá tăng dần",
-                "Sắp xếp: Protein cao nhất"
-            )
+            val options = arrayOf("Tất cả món", "Mục tiêu: Tăng cơ", "Mục tiêu: Giảm cân", "Mục tiêu: Ăn chay", "Sắp xếp: Giá tăng dần", "Sắp xếp: Protein cao nhất")
             AlertDialog.Builder(requireContext())
                 .setTitle("Bộ lọc & sắp xếp")
                 .setItems(options) { _, which ->
                     when (which) {
-                        0 -> { selectedGoal = "Tất cả"; selectedMealType = "Tất cả" }
-                        1 -> selectedMealType = "Món chính"
-                        2 -> selectedMealType = "Salad"
-                        3 -> selectedMealType = "Đồ uống"
+                        0 -> selectedGoal = "Tất cả"
+                        1 -> selectedGoal = "Tăng cơ"
+                        2 -> selectedGoal = "Giảm cân"
+                        3 -> selectedGoal = "Ăn chay"
                         4 -> { sortMode = 1; tvSort.text = "Giá tăng dần ↑" }
                         5 -> { sortMode = 2; tvSort.text = "Protein cao nhất ↓" }
                     }
@@ -124,34 +131,28 @@ class MenuFragment : Fragment() {
 
         view.findViewById<MaterialButton>(R.id.btnResetFilter).setOnClickListener {
             selectedGoal = "Tất cả"
-            selectedMealType = "Tất cả"
-            searchQuery = ""
-            view.findViewById<EditText>(R.id.etSearchDish).setText("")
+            etSearch.setText("")
             renderChips()
             renderDishes(view)
         }
 
         renderChips()
-        dishViewModel.allDishes.observe(viewLifecycleOwner) { dishes ->
-            allDishes = dishes
-            renderDishes(view)
-        }
+        renderDishes(view)
     }
 
     private fun renderDishes(root: View) {
-        val container = root.findViewById<LinearLayout>(R.id.containerMenuRows)
-        val scrollMenu = root.findViewById<View>(R.id.scrollMenu)
+        val rvDishes = root.findViewById<View>(R.id.rvMenuDishes)
         val emptyLayout = root.findViewById<View>(R.id.layoutEmptySearch)
         val tvCount = root.findViewById<TextView>(R.id.tvResultCount)
 
-        var filtered = allDishes.filter { dish ->
+        val normQuery = normalizeVietnamese(searchQuery)
+
+        var filtered = CustomerStore.allDishes.filter { dish ->
             val matchGoal = selectedGoal == "Tất cả" || dish.goalCategory.equals(selectedGoal, ignoreCase = true)
-            val matchType = selectedMealType == "Tất cả" || dish.mealType.equals(selectedMealType, ignoreCase = true)
-            val matchQuery = searchQuery.isEmpty() ||
-                    dish.name.contains(searchQuery, ignoreCase = true) ||
-                    dish.ingredients.contains(searchQuery, ignoreCase = true) ||
-                    dish.tag.contains(searchQuery, ignoreCase = true)
-            matchGoal && matchType && matchQuery
+            val matchQuery = normQuery.isEmpty() ||
+                    normalizeVietnamese(dish.name).contains(normQuery) ||
+                    normalizeVietnamese(dish.ingredients).contains(normQuery)
+            matchGoal && matchQuery
         }
 
         filtered = when (sortMode) {
@@ -160,55 +161,22 @@ class MenuFragment : Fragment() {
             else -> filtered
         }
 
-        val typeSuffix = if (selectedMealType == "Tất cả") "" else " ($selectedMealType)"
-        tvCount.text = "${filtered.size} món phù hợp$typeSuffix"
-        container.removeAllViews()
+        tvCount.text = "${filtered.size} món phù hợp"
 
         if (filtered.isEmpty()) {
-            scrollMenu.visibility = View.GONE
+            rvDishes.visibility = View.GONE
             emptyLayout.visibility = View.VISIBLE
-            return
+        } else {
+            rvDishes.visibility = View.VISIBLE
+            emptyLayout.visibility = View.GONE
+            dishAdapter.submitList(filtered)
         }
+    }
 
-        scrollMenu.visibility = View.VISIBLE
-        emptyLayout.visibility = View.GONE
-
-        filtered.chunked(2).forEach { pair ->
-            val row = LinearLayout(requireContext()).apply {
-                orientation = LinearLayout.HORIZONTAL
-                layoutParams = LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT
-                ).apply { bottomMargin = (12 * resources.displayMetrics.density).toInt() }
-            }
-            val foodItems = pair.map { it.toFoodItem() }
-            row.addFoodCards(
-                items = foodItems,
-                onAdd = { clickedFood ->
-                    val detail = allDishes.find { it.name == clickedFood.name }
-                    if (detail != null) {
-                        cartViewModel.addDishToCart(detail)
-                        startActivity(Intent(requireContext(), CartActivity::class.java))
-                    }
-                },
-                onClick = { clickedFood ->
-                    val detail = allDishes.find { it.name == clickedFood.name }
-                    if (detail != null) {
-                        val intent = Intent(requireContext(), DishDetailActivity::class.java)
-                        intent.putExtra("DISH_ID", detail.id)
-                        startActivity(intent)
-                    }
-                }
-            )
-            if (pair.size == 1) {
-                val spacer = View(requireContext()).apply {
-                    layoutParams = LinearLayout.LayoutParams(0, 1, 1f).apply {
-                        marginStart = (12 * resources.displayMetrics.density).toInt()
-                    }
-                }
-                row.addView(spacer)
-            }
-            container.addView(row)
-        }
+    private fun normalizeVietnamese(input: String): String {
+        val temp = Normalizer.normalize(input.trim().lowercase(Locale.getDefault()), Normalizer.Form.NFD)
+        return temp.replace(Regex("\\p{InCombiningDiacriticalMarks}+"), "")
+            .replace('đ', 'd')
+            .replace('Đ', 'd')
     }
 }

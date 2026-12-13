@@ -6,11 +6,12 @@
     android:background="@color/light_green_bg"
     android:orientation="vertical">
 
-    <androidx.appcompat.widget.Toolbar
+    <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbarProfile"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:background="@color/dark_green"
+        app:navigationIconTint="@color/white"
         app:title="Hồ sơ cá nhân"
         app:titleTextColor="@color/white" />
 

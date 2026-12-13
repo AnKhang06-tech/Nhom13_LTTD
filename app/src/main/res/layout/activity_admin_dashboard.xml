@@ -12,11 +12,12 @@
         android:layout_height="wrap_content"
         app:elevation="4dp">
 
-        <androidx.appcompat.widget.Toolbar
+        <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             android:background="@color/dark_green"
+            app:navigationIconTint="@color/white"
             app:titleTextColor="@color/white">
 
             <RelativeLayout
@@ -72,7 +73,7 @@
                     app:tint="@color/white" />
 
             </RelativeLayout>
-        </androidx.appcompat.widget.Toolbar>
+        </com.google.android.material.appbar.MaterialToolbar>
     </com.google.android.material.appbar.AppBarLayout>
 
     <androidx.core.widget.NestedScrollView

@@ -10,11 +10,12 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <androidx.appcompat.widget.Toolbar
+        <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbarCategories"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             android:background="@color/dark_green"
+            app:navigationIconTint="@color/white"
             app:title="Quản lý Danh mục món ăn"
             app:titleTextColor="@color/white" />
 

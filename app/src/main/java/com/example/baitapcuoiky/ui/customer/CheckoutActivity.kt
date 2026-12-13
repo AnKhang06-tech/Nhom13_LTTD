@@ -57,6 +57,24 @@ class CheckoutActivity : AppCompatActivity() {
         }
         bindAddress()
 
+        var currentUserName = CustomerStore.userName
+        var currentUserPhone = CustomerStore.userPhone
+        var currentUserAddress = CustomerStore.userAddressDetail
+
+        userViewModel.getUserByEmailLive(CustomerStore.userEmail).observe(this) { user ->
+            if (user != null) {
+                currentUserName = user.name
+                currentUserPhone = user.phone
+                currentUserAddress = user.addressDetail
+                tvAddressTitle.text = user.addressTitle
+                tvRecipient.text = "${user.name} • ${user.phone}"
+                tvAddressFull.text = user.addressDetail
+                if (user.allergyNote.isNotEmpty() && etKitchenNote.text.isEmpty()) {
+                    etKitchenNote.setText("Tránh ${user.allergyNote.lowercase()}; sốt để riêng.")
+                }
+            }
+        }
+
         cartViewModel.cartItems.observe(this) { items ->
             currentCartItems = items
         }

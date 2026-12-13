@@ -13,15 +13,24 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.baitapcuoiky.R
+import com.example.baitapcuoiky.data.local.entity.DishEntity
+import com.example.baitapcuoiky.data.local.entity.toDishDetailModel
+import com.example.baitapcuoiky.viewmodel.CartViewModel
+import com.example.baitapcuoiky.viewmodel.DishViewModel
 import com.google.android.material.button.MaterialButton
 import java.text.Normalizer
 import java.util.Locale
 
 class MenuFragment : Fragment() {
 
+    private val dishViewModel: DishViewModel by viewModels()
+    private val cartViewModel: CartViewModel by viewModels()
+
+    private var roomDishes: List<DishEntity> = emptyList()
     private var selectedGoal = "Tất cả"
     private var sortMode = 0
     private var searchQuery = ""
@@ -48,13 +57,25 @@ class MenuFragment : Fragment() {
                 startActivity(intent)
             },
             onAddClick = { dish ->
-                CustomerStore.addDishToCart(dish)
+                // Lưu trực tiếp xuống Room Database (bảng cart_items)
+                val entity = roomDishes.find { it.id == dish.id }
+                if (entity != null) {
+                    cartViewModel.addDishToCart(entity)
+                } else {
+                    CustomerStore.addDishToCart(dish)
+                }
                 Toast.makeText(requireContext(), "Đã thêm ${dish.name} vào giỏ", Toast.LENGTH_SHORT).show()
             }
         )
         rvDishes.adapter = dishAdapter
 
-        // Dải chip lọc chuẩn 5 mục (không bị trùng)
+        // Lắng nghe dữ liệu món ăn thời gian thực từ Room Database
+        dishViewModel.allDishes.observe(viewLifecycleOwner) { entities ->
+            roomDishes = entities
+            renderDishes(view)
+        }
+
+        // Dải chip lọc mục tiêu
         val chipRow = view.findViewById<LinearLayout>(R.id.chipRowGoals)
         val goals = listOf("Tất cả", "Tăng cơ", "Giảm cân", "Ăn chay", "Cân bằng")
 
@@ -85,9 +106,7 @@ class MenuFragment : Fragment() {
         val etSearch = view.findViewById<EditText>(R.id.etSearchDish)
         val btnClear = view.findViewById<TextView>(R.id.btnClearSearch)
 
-        btnClear.setOnClickListener {
-            etSearch.setText("")
-        }
+        btnClear.setOnClickListener { etSearch.setText("") }
 
         etSearch.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
@@ -111,7 +130,14 @@ class MenuFragment : Fragment() {
         }
 
         view.findViewById<View>(R.id.btnFilterMenu).setOnClickListener {
-            val options = arrayOf("Tất cả món", "Mục tiêu: Tăng cơ", "Mục tiêu: Giảm cân", "Mục tiêu: Ăn chay", "Sắp xếp: Giá tăng dần", "Sắp xếp: Protein cao nhất")
+            val options = arrayOf(
+                "Tất cả món",
+                "Mục tiêu: Tăng cơ",
+                "Mục tiêu: Giảm cân",
+                "Mục tiêu: Ăn chay",
+                "Sắp xếp: Giá tăng dần",
+                "Sắp xếp: Protein cao nhất"
+            )
             AlertDialog.Builder(requireContext())
                 .setTitle("Bộ lọc & sắp xếp")
                 .setItems(options) { _, which ->
@@ -137,7 +163,6 @@ class MenuFragment : Fragment() {
         }
 
         renderChips()
-        renderDishes(view)
     }
 
     private fun renderDishes(root: View) {
@@ -146,8 +171,9 @@ class MenuFragment : Fragment() {
         val tvCount = root.findViewById<TextView>(R.id.tvResultCount)
 
         val normQuery = normalizeVietnamese(searchQuery)
+        val sourceList = roomDishes.map { it.toDishDetailModel() }
 
-        var filtered = CustomerStore.allDishes.filter { dish ->
+        var filtered = sourceList.filter { dish ->
             val matchGoal = selectedGoal == "Tất cả" || dish.goalCategory.equals(selectedGoal, ignoreCase = true)
             val matchQuery = normQuery.isEmpty() ||
                     normalizeVietnamese(dish.name).contains(normQuery) ||

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+    <TextView style="@style/NM.Text.Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Mục tiêu của bạn là gì?" android:textSize="28sp"/>
+    <TextView style="@style/NM.Text.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Chúng tôi sẽ gợi ý bữa ăn theo lựa chọn của bạn. Bạn có thể thay đổi bất cứ lúc nào." android:textSize="13sp"/>
+    <LinearLayout android:id="@+id/optionList" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:orientation="vertical"/>
+</LinearLayout>

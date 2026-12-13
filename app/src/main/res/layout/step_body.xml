@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+    <TextView style="@style/NM.Text.Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Thể trạng &amp; vận động" android:textSize="28sp"/>
+    <TextView style="@style/NM.Text.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Thông tin giúp cá nhân hóa khẩu phần tham khảo." android:textSize="13sp"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="6dp" android:layout_weight="1" android:orientation="vertical">
+        <TextView style="@style/NM.Text.FieldLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tuổi"/>
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilAge" style="@style/NM.TextInput" android:layout_width="match_parent" android:layout_height="wrap_content" app:suffixText="tuổi" >
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etAge" style="@style/NM.TextInput.Edit" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="number" android:maxLines="1" android:text="28"/>
+        </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:layout_weight="1" android:orientation="vertical">
+        <TextView style="@style/NM.Text.FieldLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Chiều cao"/>
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilHeight" style="@style/NM.TextInput" android:layout_width="match_parent" android:layout_height="wrap_content" app:suffixText="cm" >
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etHeight" style="@style/NM.TextInput.Edit" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="number" android:maxLines="1" android:text="172"/>
+        </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+    </LinearLayout>
+    <TextView style="@style/NM.Text.FieldLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Cân nặng hiện tại"/>
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilWeight" style="@style/NM.TextInput" android:layout_width="match_parent" android:layout_height="wrap_content" app:suffixText="kg" >
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etWeight" style="@style/NM.TextInput.Edit" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="number" android:maxLines="1" android:text="68"/>
+        </com.google.android.material.textfield.TextInputLayout>
+    <TextView style="@style/NM.Text.Section" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="Mức độ vận động"/>
+    <LinearLayout android:id="@+id/optionList" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:orientation="vertical"/>
+</LinearLayout>

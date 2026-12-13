@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/nm_background" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingStart="20dp" android:paddingTop="24dp" android:paddingEnd="20dp" android:paddingBottom="24dp">
+
+        <include layout="@layout/view_brand_header"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14dp"
+            android:text="Ăn đúng nhu cầu – Sống khỏe mỗi ngày" android:textColor="@color/nm_green" android:textSize="11sp"/>
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/imgHero" android:layout_width="match_parent" android:layout_height="270dp" android:layout_marginTop="12dp"
+            android:contentDescription="Hai bát ăn dinh dưỡng" android:scaleType="centerCrop"
+            android:src="@drawable/img_hero_welcome" app:shapeAppearanceOverlay="@style/NM.Shape.Hero"/>
+
+        <TextView style="@style/NM.Text.Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp"
+            android:text="Dinh dưỡng phù hợp,\ncuộc sống tốt hơn" android:textSize="28sp"/>
+        <TextView style="@style/NM.Text.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+            android:text="Lựa chọn bữa ăn theo mục tiêu, khẩu vị và lịch trình của bạn" android:textSize="14sp"/>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:orientation="vertical">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <ImageView android:layout_width="20dp" android:layout_height="20dp" android:importantForAccessibility="no" android:src="@drawable/ic_sparkles" app:tint="@color/nm_green"/>
+                <TextView style="@style/NM.Text.Body" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:text="Cá nhân hóa dinh dưỡng" android:textSize="13sp"/>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <ImageView android:layout_width="20dp" android:layout_height="20dp" android:importantForAccessibility="no" android:src="@drawable/ic_sprout" app:tint="@color/nm_green"/>
+                <TextView style="@style/NM.Text.Body" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:text="Nguyên liệu tươi ngon" android:textSize="13sp"/>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <ImageView android:layout_width="20dp" android:layout_height="20dp" android:importantForAccessibility="no" android:src="@drawable/ic_clock" app:tint="@color/nm_green"/>
+                <TextView style="@style/NM.Text.Body" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:text="Giao đúng giờ" android:textSize="13sp"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <Space android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnStart" style="@style/NM.Button.Primary" android:layout_width="match_parent" android:layout_height="50dp"
+            android:layout_marginTop="20dp" android:text="Bắt đầu ngay"/>
+        <TextView android:id="@+id/tvHaveAccount" style="@style/NM.Text.Link" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:text="Tôi đã có tài khoản"/>
+    </LinearLayout>
+</ScrollView>

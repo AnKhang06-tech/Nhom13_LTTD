@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/kitchen_nav_graph"
+    app:startDestination="@id/kitchenWorkFragment">
+
+    <fragment
+        android:id="@+id/kitchenWorkFragment"
+        android:name="com.example.baitapcuoiky.ui.kitchen.KitchenWorkFragment"
+        android:label="Công việc" />
+
+    <fragment
+        android:id="@+id/kitchenHistoryFragment"
+        android:name="com.example.baitapcuoiky.ui.kitchen.KitchenHistoryFragment"
+        android:label="Lịch sử" />
+
+    <fragment
+        android:id="@+id/kitchenProfileFragment"
+        android:name="com.example.baitapcuoiky.ui.kitchen.KitchenProfileFragment"
+        android:label="Cá nhân" />
+
+    <fragment
+        android:id="@+id/kitchenEditProfileFragment"
+        android:name="com.example.baitapcuoiky.ui.kitchen.KitchenEditProfileFragment"
+        android:label="Sửa hồ sơ" />
+    <fragment
+        android:id="@+id/kitchenOrderDetailFragment"
+        android:name="com.example.baitapcuoiky.ui.kitchen.KitchenOrderDetailFragment"
+        android:label="Chi tiết đơn" />
+</navigation>

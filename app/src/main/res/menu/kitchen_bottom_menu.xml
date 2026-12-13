@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/kitchenWorkFragment"
+        android:icon="@drawable/ic_kitchen_work"
+        android:title="Công việc" />
+
+    <item
+        android:id="@+id/kitchenHistoryFragment"
+        android:icon="@drawable/ic_kitchen_history"
+        android:title="Lịch sử" />
+
+    <item
+        android:id="@+id/kitchenProfileFragment"
+        android:icon="@drawable/ic_kitchen_profile"
+        android:title="Hồ sơ" />
+</menu>

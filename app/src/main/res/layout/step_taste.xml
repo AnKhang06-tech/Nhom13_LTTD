@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+    <TextView style="@style/NM.Text.Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Khẩu vị &amp; chế độ ăn" android:textSize="28sp"/>
+    <com.google.android.material.chip.ChipGroup android:id="@+id/chipDiet" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" app:chipSpacingHorizontal="8dp"/>
+        <TextView style="@style/NM.Text.FieldLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Thực phẩm không thích"/>
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilDislike" style="@style/NM.TextInput" android:layout_width="match_parent" android:layout_height="wrap_content" app:endIconMode="clear_text" app:endIconTint="@color/nm_text_muted">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etDislike" style="@style/NM.TextInput.Edit" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="text" android:maxLines="1" android:text="Hành sống, mướp đắng"/>
+        </com.google.android.material.textfield.TextInputLayout>
+        <TextView style="@style/NM.Text.FieldLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Dị ứng / cần tránh"/>
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilAllergy" style="@style/NM.TextInput" android:layout_width="match_parent" android:layout_height="wrap_content" >
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etAllergy" style="@style/NM.TextInput.Edit" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="text" android:maxLines="1" android:text="Đậu phộng"/>
+        </com.google.android.material.textfield.TextInputLayout>
+    <TextView style="@style/NM.Text.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Thông tin này sẽ được gửi đến bếp cho mỗi đơn hàng." android:textSize="11sp"/>
+    <com.google.android.material.card.MaterialCardView style="@style/NM.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+            <TextView style="@style/NM.Text.Body" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Những nguyên liệu cần lưu ý"/>
+            <com.google.android.material.chip.ChipGroup android:id="@+id/chipAvoid" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" app:chipSpacingHorizontal="8dp"/>
+            <TextView style="@style/NM.Text.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textSize="11sp"
+                android:text="Bạn có thể nhập thêm hoặc chọn nhiều nguyên liệu."/>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:background="@drawable/bg_banner_warning" android:orientation="horizontal" android:padding="12dp">
+        <ImageView android:layout_width="18dp" android:layout_height="18dp" android:importantForAccessibility="no" android:src="@drawable/ic_circle_alert" app:tint="@color/nm_orange"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="9dp" android:layout_weight="1" android:textColor="@color/nm_orange" android:textSize="12sp"
+            android:text="Nếu có dị ứng nghiêm trọng, vui lòng liên hệ NutriMeal trước khi đặt món."/>
+    </LinearLayout>
+</LinearLayout>

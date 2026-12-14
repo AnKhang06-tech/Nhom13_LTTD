@@ -35,8 +35,6 @@
             android:textColor="#1A1A1A"
             android:textSize="20sp"
             android:textStyle="bold" />
-
-        <!-- Khai báo icon chuông thông báo bên phải ở đây nếu cần -->
     </LinearLayout>
 
     <ScrollView
@@ -67,11 +65,12 @@
                     android:padding="16dp">
 
                     <TextView
+                        android:id="@+id/tvDeliveryAvatar"
                         android:layout_width="60dp"
                         android:layout_height="60dp"
                         android:background="@drawable/bg_avatar_circle"
                         android:gravity="center"
-                        android:text="Q"
+                        android:text="H"
                         android:textColor="#FFFFFF"
                         android:textSize="24sp"
                         android:textStyle="bold" />
@@ -83,6 +82,7 @@
                         android:orientation="vertical">
 
                         <TextView
+                            android:id="@+id/tvDeliveryProfileName"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Nguyễn Phú Huy"
@@ -113,7 +113,7 @@
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Thẻ 2: Email, SĐT, Khu vực & Ca -->
+            <!-- Thẻ 2: Email, SĐT, Phương tiện & Ca -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -129,6 +129,7 @@
                     android:padding="16dp">
 
                     <TextView
+                        android:id="@+id/tvDeliveryProfileEmail"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="phuhuy123@gmail.com"
@@ -136,6 +137,7 @@
                         android:textSize="13sp" />
 
                     <TextView
+                        android:id="@+id/tvDeliveryProfilePhone"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
@@ -145,16 +147,17 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/tvDeliveryProfileVehicle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:text="Khu vực Quận 1 &amp; Quận 3 • Ca 09:00–18:00"
+                        android:text="Xe máy • 59-T1 248.36 • Ca 09:00–18:00"
                         android:textColor="#333333"
                         android:textSize="13sp" />
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Thẻ 3: 4 mục chức năng -->
+            <!-- Thẻ 3: 4 mục chức năng (đầy đủ 4 icon) -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -254,11 +257,16 @@
                         android:paddingHorizontal="16dp"
                         android:paddingVertical="14dp">
 
-                        <!-- Khai báo icon chuông nhỏ ở đây nếu muốn -->
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/ic_bell"
+                            app:tint="#186744" />
+
                         <TextView
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="32dp"
+                            android:layout_marginStart="12dp"
                             android:layout_weight="1"
                             android:text="Thông báo công việc"
                             android:textColor="#1A1A1A"
@@ -285,11 +293,16 @@
                         android:paddingHorizontal="16dp"
                         android:paddingVertical="14dp">
 
-                        <!-- Khai báo icon tai nghe nhỏ ở đây nếu muốn -->
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@android:drawable/sym_action_call"
+                            app:tint="#186744" />
+
                         <TextView
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="32dp"
+                            android:layout_marginStart="12dp"
                             android:layout_weight="1"
                             android:text="Hỗ trợ vận hành"
                             android:textColor="#1A1A1A"
@@ -305,7 +318,7 @@
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Nút Đăng xuất viền xanh giống ảnh -->
+            <!-- Nút Đăng xuất -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnLogout"
                 style="@style/Widget.MaterialComponents.Button.OutlinedButton"

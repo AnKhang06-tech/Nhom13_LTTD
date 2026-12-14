@@ -1,5 +1,8 @@
 package com.example.baitapcuoiky.ui.delivery
 
+import android.app.AlertDialog
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -13,7 +16,11 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import com.example.baitapcuoiky.R
+import com.example.baitapcuoiky.ui.customer.CustomerStore
 import com.example.baitapcuoiky.viewmodel.OrderViewModel
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class DeliveryOrderDetailFragment : Fragment() {
 
@@ -39,18 +46,41 @@ class DeliveryOrderDetailFragment : Fragment() {
         val llSplitActions = view.findViewById<LinearLayout>(R.id.llSplitActions)
         val btnDeliveryFail = view.findViewById<Button>(R.id.btnDeliveryFail)
         val btnDeliverySuccess = view.findViewById<Button>(R.id.btnDeliverySuccess)
+        val ivCallCustomer = view.findViewById<ImageView>(R.id.ivCallCustomer)
+
+        val nowStr = SimpleDateFormat("dd/MM/yyyy • HH:mm", Locale.getDefault()).format(Date())
+        view.findViewById<TextView>(R.id.tvDetailOrderCode)?.text = orderCode
+        view.findViewById<TextView>(R.id.tvDetailDateTime)?.text = nowStr
 
         ivBack.setOnClickListener {
             findNavController().popBackStack()
         }
 
+        ivCallCustomer?.setOnClickListener {
+            val dialIntent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:0901234567"))
+            startActivity(dialIntent)
+        }
+
         orderViewModel.getOrderByCode(orderCode).observe(viewLifecycleOwner) { order ->
             if (order != null) {
                 tvStatus.text = order.status
-                if (order.status == "Đang giao") {
+                view.findViewById<TextView>(R.id.tvDetailSlot)?.text = "Nhận ${order.deliverySlot}"
+                view.findViewById<TextView>(R.id.tvCustomerName)?.text = order.customerName
+                view.findViewById<TextView>(R.id.tvCustomerAddress)?.text = order.address
+                view.findViewById<TextView>(R.id.tvPaymentInfo)?.text = "Chi tiết phần ăn • ${order.paymentMethod}"
+                view.findViewById<TextView>(R.id.tvDetailTotalAmount)?.text = CustomerStore.formatMoney(order.totalAmount)
+                view.findViewById<TextView>(R.id.tvDetailItems)?.text = order.itemsSummary
+
+                val initial = order.customerName.trim().split(" ").lastOrNull()?.firstOrNull()?.uppercaseChar()?.toString() ?: "K"
+                view.findViewById<TextView>(R.id.tvCustomerInitial)?.text = initial
+
+                if (order.status in listOf("Đang giao", "Đang giao hàng")) {
                     currentStep = 2
                     btnMainAction.visibility = View.GONE
                     llSplitActions.visibility = View.VISIBLE
+                } else if (order.status in listOf("Đã giao thành công", "Giao thất bại")) {
+                    btnMainAction.visibility = View.GONE
+                    llSplitActions.visibility = View.GONE
                 }
             }
         }
@@ -70,10 +100,17 @@ class DeliveryOrderDetailFragment : Fragment() {
         }
 
         btnDeliverySuccess.setOnClickListener {
-            findNavController().navigate(
-                R.id.action_detail_to_success,
-                bundleOf("ORDER_CODE" to orderCode)
-            )
+            AlertDialog.Builder(requireContext())
+                .setTitle("Xác nhận giao thành công")
+                .setMessage("Xác nhận đã bàn giao đầy đủ đơn $orderCode cho khách hàng?")
+                .setPositiveButton("Xác nhận") { _, _ ->
+                    findNavController().navigate(
+                        R.id.action_detail_to_success,
+                        bundleOf("ORDER_CODE" to orderCode)
+                    )
+                }
+                .setNegativeButton("Hủy", null)
+                .show()
         }
 
         btnDeliveryFail.setOnClickListener {

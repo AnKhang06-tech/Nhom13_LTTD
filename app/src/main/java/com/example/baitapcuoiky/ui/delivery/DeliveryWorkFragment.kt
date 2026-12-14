@@ -1,9 +1,16 @@
 package com.example.baitapcuoiky.ui.delivery
 
+import android.app.AlertDialog
+import android.content.Context
+import android.graphics.Color
+import android.graphics.Typeface
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.TextView
+import androidx.cardview.widget.CardView
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
@@ -11,12 +18,39 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.baitapcuoiky.R
+import com.example.baitapcuoiky.data.local.entity.OrderEntity
 import com.example.baitapcuoiky.ui.customer.CustomerStore
 import com.example.baitapcuoiky.viewmodel.OrderViewModel
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class DeliveryWorkFragment : Fragment() {
 
     private lateinit var orderViewModel: OrderViewModel
+    private lateinit var rvOrders: RecyclerView
+    private lateinit var tvEmptyDelivery: TextView
+
+    private lateinit var cardWaiting: CardView
+    private lateinit var cardDelivering: CardView
+    private lateinit var cardDelivered: CardView
+
+    private lateinit var tabWorkWaiting: TextView
+    private lateinit var tabWorkDelivering: TextView
+    private lateinit var tabWorkDone: TextView
+
+    private lateinit var tvCountWaiting: TextView
+    private lateinit var tvCountDelivering: TextView
+    private lateinit var tvCountDelivered: TextView
+
+    private var allEntities: List<OrderEntity> = emptyList()
+    private var currentFilter = "WAITING" // WAITING | DELIVERING | DELIVERED
+
+    companion object {
+        private val WAITING_STATUSES = listOf("Chờ giao hàng", "Đã hoàn tất", "Chờ nhận", "Sẵn sàng giao")
+        private val DELIVERING_STATUSES = listOf("Đang giao", "Đang giao hàng")
+        private val DELIVERED_STATUSES = listOf("Đã giao thành công", "Đã giao", "Hoàn thành")
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -29,34 +63,135 @@ class DeliveryWorkFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         orderViewModel = ViewModelProvider(requireActivity())[OrderViewModel::class.java]
-        val rvOrders = view.findViewById<RecyclerView>(R.id.rvDeliveryOrders)
+
+        rvOrders = view.findViewById(R.id.rvDeliveryOrders)
         rvOrders.layoutManager = LinearLayoutManager(requireContext())
+        tvEmptyDelivery = view.findViewById(R.id.tvEmptyDelivery)
+
+        cardWaiting = view.findViewById(R.id.cardWaiting)
+        cardDelivering = view.findViewById(R.id.cardDelivering)
+        cardDelivered = view.findViewById(R.id.cardDelivered)
+
+        tabWorkWaiting = view.findViewById(R.id.tabWorkWaiting)
+        tabWorkDelivering = view.findViewById(R.id.tabWorkDelivering)
+        tabWorkDone = view.findViewById(R.id.tabWorkDone)
+
+        tvCountWaiting = view.findViewById(R.id.tvCountWaiting)
+        tvCountDelivering = view.findViewById(R.id.tvCountDelivering)
+        tvCountDelivered = view.findViewById(R.id.tvCountDelivered)
+
+        val prefs = requireContext().getSharedPreferences("delivery_profile_prefs", Context.MODE_PRIVATE)
+        val fullName = prefs.getString("full_name", "Nguyễn Phú Huy") ?: "Nguyễn Phú Huy"
+        val firstName = fullName.trim().split(" ").lastOrNull() ?: "Huy"
+        view.findViewById<TextView>(R.id.tvDeliveryGreeting)?.text = "Chào $firstName, giao an tâm"
+
+        val todayStr = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(Date())
+        view.findViewById<TextView>(R.id.tvDeliveryDate)?.text = "$todayStr • Ca 09:00–18:00"
+
+        view.findViewById<ImageView>(R.id.ivWorkBell)?.setOnClickListener {
+            val waitingCount = allEntities.count { it.status in WAITING_STATUSES }
+            val deliveringCount = allEntities.count { it.status in DELIVERING_STATUSES }
+            AlertDialog.Builder(requireContext())
+                .setTitle("Thông báo giao hàng")
+                .setMessage("Hiện có $waitingCount đơn đang chờ nhận tại bếp và $deliveringCount đơn đang trên đường giao.")
+                .setPositiveButton("Đóng", null)
+                .show()
+        }
+
+        val selectFilter: (String) -> Unit = { filter ->
+            currentFilter = filter
+            updateFilterStyles()
+            renderFilteredDeliveries()
+        }
+
+        cardWaiting.setOnClickListener { selectFilter("WAITING") }
+        tabWorkWaiting.setOnClickListener { selectFilter("WAITING") }
+
+        cardDelivering.setOnClickListener { selectFilter("DELIVERING") }
+        tabWorkDelivering.setOnClickListener { selectFilter("DELIVERING") }
+
+        cardDelivered.setOnClickListener { selectFilter("DELIVERED") }
+        tabWorkDone.setOnClickListener { selectFilter("DELIVERED") }
 
         orderViewModel.allOrders.observe(viewLifecycleOwner) { entities ->
-            val activeDeliveries = entities
-                .filter { it.status in listOf("Chờ giao hàng", "Đã hoàn tất", "Đang giao", "Chờ nhận", "Đang chế biến") }
-                .map { entity ->
-                    DeliveryOrder(
-                        id = entity.orderCode,
-                        status = entity.status,
-                        customerName = entity.customerName,
-                        address = entity.address,
-                        time = "Nhận ${entity.deliverySlot}",
-                        cod = if (entity.paymentMethod.contains("Tiền mặt", ignoreCase = true)) {
-                            "Thu hộ ${CustomerStore.formatMoney(entity.totalAmount)}"
-                        } else {
-                            "Đã thanh toán"
-                        },
-                        distance = "2,4 km • Khoảng 12 phút"
-                    )
-                }
+            allEntities = entities
 
-            rvOrders.adapter = DeliveryOrderAdapter(activeDeliveries) { order ->
-                findNavController().navigate(
-                    R.id.action_work_to_detail,
-                    bundleOf("ORDER_CODE" to order.id)
+            val waitingCount = entities.count { it.status in WAITING_STATUSES }
+            val deliveringCount = entities.count { it.status in DELIVERING_STATUSES }
+            val deliveredCount = entities.count { it.status in DELIVERED_STATUSES }
+
+            tvCountWaiting.text = String.format(Locale.getDefault(), "%02d", waitingCount)
+            tvCountDelivering.text = String.format(Locale.getDefault(), "%02d", deliveringCount)
+            tvCountDelivered.text = String.format(Locale.getDefault(), "%02d", deliveredCount)
+
+            renderFilteredDeliveries()
+        }
+    }
+
+    private fun updateFilterStyles() {
+        val activeBg = Color.parseColor("#E6F4EA")
+        val whiteBg = Color.parseColor("#FFFFFF")
+        val activeText = Color.parseColor("#186744")
+        val inactiveText = Color.parseColor("#757575")
+
+        cardWaiting.setCardBackgroundColor(if (currentFilter == "WAITING") activeBg else whiteBg)
+        cardDelivering.setCardBackgroundColor(if (currentFilter == "DELIVERING") activeBg else whiteBg)
+        cardDelivered.setCardBackgroundColor(if (currentFilter == "DELIVERED") activeBg else whiteBg)
+
+        tabWorkWaiting.text = if (currentFilter == "WAITING") "Chờ nhận ✓" else "Chờ nhận"
+        tabWorkWaiting.setTextColor(if (currentFilter == "WAITING") activeText else inactiveText)
+        tabWorkWaiting.setTypeface(null, if (currentFilter == "WAITING") Typeface.BOLD else Typeface.NORMAL)
+        tabWorkWaiting.setBackgroundColor(if (currentFilter == "WAITING") activeBg else Color.TRANSPARENT)
+
+        tabWorkDelivering.text = if (currentFilter == "DELIVERING") "Đang giao ✓" else "Đang giao"
+        tabWorkDelivering.setTextColor(if (currentFilter == "DELIVERING") activeText else inactiveText)
+        tabWorkDelivering.setTypeface(null, if (currentFilter == "DELIVERING") Typeface.BOLD else Typeface.NORMAL)
+        tabWorkDelivering.setBackgroundColor(if (currentFilter == "DELIVERING") activeBg else Color.TRANSPARENT)
+
+        tabWorkDone.text = if (currentFilter == "DELIVERED") "Hoàn tất ✓" else "Hoàn tất"
+        tabWorkDone.setTextColor(if (currentFilter == "DELIVERED") activeText else inactiveText)
+        tabWorkDone.setTypeface(null, if (currentFilter == "DELIVERED") Typeface.BOLD else Typeface.NORMAL)
+        tabWorkDone.setBackgroundColor(if (currentFilter == "DELIVERED") activeBg else Color.TRANSPARENT)
+    }
+
+    private fun renderFilteredDeliveries() {
+        val targetStatuses = when (currentFilter) {
+            "DELIVERING" -> DELIVERING_STATUSES
+            "DELIVERED" -> DELIVERED_STATUSES
+            else -> WAITING_STATUSES
+        }
+
+        val filteredList = allEntities
+            .filter { it.status in targetStatuses }
+            .map { entity ->
+                DeliveryOrder(
+                    id = entity.orderCode,
+                    status = entity.status,
+                    customerName = entity.customerName,
+                    address = entity.address,
+                    time = "Nhận ${entity.deliverySlot}",
+                    cod = if (entity.paymentMethod.contains("Tiền mặt", ignoreCase = true)) {
+                        "Thu hộ ${CustomerStore.formatMoney(entity.totalAmount)}"
+                    } else {
+                        "Đã thanh toán"
+                    },
+                    distance = "2,4 km • Khoảng 12 phút"
                 )
             }
+
+        if (filteredList.isEmpty()) {
+            tvEmptyDelivery.visibility = View.VISIBLE
+            rvOrders.visibility = View.GONE
+        } else {
+            tvEmptyDelivery.visibility = View.GONE
+            rvOrders.visibility = View.VISIBLE
+        }
+
+        rvOrders.adapter = DeliveryOrderAdapter(filteredList) { order ->
+            findNavController().navigate(
+                R.id.action_work_to_detail,
+                bundleOf("ORDER_CODE" to order.id)
+            )
         }
     }
 }

@@ -114,7 +114,7 @@
                 android:id="@+id/tvSummaryTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="100% bàn giao đúng giờ"
+                android:text="0% hoàn tất đúng tiến độ"
                 android:textSize="20sp"
                 android:textStyle="bold"
                 android:textColor="#333333" />
@@ -123,9 +123,19 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="0 đơn hoàn tất • Thời gian trung bình 24 phút/đơn."
+                android:text="0/0 đơn đã chế biến xong trong ca."
                 android:textSize="14sp"
                 android:textColor="#333333" />
+            <ProgressBar
+                android:id="@+id/pbKitchenPerformance"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="8dp"
+                android:layout_marginTop="12dp"
+                android:max="100"
+                android:progress="0"
+                android:progressBackgroundTint="#E0E0E0"
+                android:progressTint="#186744" />
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 

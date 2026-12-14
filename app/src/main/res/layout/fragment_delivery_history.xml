@@ -163,6 +163,16 @@
                 android:text="Thu hộ đã ghi nhận: 0đ • Đối soát cuối ca tại quầy."
                 android:textColor="#333333"
                 android:textSize="13sp" />
+            <ProgressBar
+                android:id="@+id/pbDeliverySuccessRate"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="8dp"
+                android:layout_marginTop="12dp"
+                android:max="100"
+                android:progress="0"
+                android:progressBackgroundTint="#E0E0E0"
+                android:progressTint="#186744" />
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 </LinearLayout>

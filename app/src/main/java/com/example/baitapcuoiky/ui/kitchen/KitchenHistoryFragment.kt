@@ -23,6 +23,7 @@ import com.google.android.material.bottomnavigation.BottomNavigationView
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import android.widget.ProgressBar
 
 class KitchenHistoryFragment : Fragment() {
 
@@ -95,6 +96,18 @@ class KitchenHistoryFragment : Fragment() {
             completedEntities = entities.filter { it.status in HISTORY_STATUSES }
             tvTabCompleted.text = "Hoàn tất (${completedEntities.size})"
             renderHistory()
+
+            val totalOrders = entities.size
+            val doneCount = completedEntities.size
+            val rate = if (totalOrders > 0) (doneCount * 100) / totalOrders else 0
+
+            view.findViewById<TextView>(R.id.tvSummaryTitle)?.text = "$rate% hoàn tất đúng tiến độ"
+            view.findViewById<ProgressBar>(R.id.pbKitchenPerformance)?.progress = rate
+            view.findViewById<TextView>(R.id.tvSummaryDetail)?.text = if (totalOrders > 0) {
+                "$doneCount/$totalOrders đơn hoàn tất • ${if (rate >= 80) "Đạt chuẩn ca bếp" else "Đang xử lý đơn tồn"}"
+            } else {
+                "Chưa có đơn hàng nào trong ca."
+            }
         }
     }
 

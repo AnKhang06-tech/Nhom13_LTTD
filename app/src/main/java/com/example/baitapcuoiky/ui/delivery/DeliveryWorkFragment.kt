@@ -14,6 +14,7 @@ import androidx.cardview.widget.CardView
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -21,6 +22,11 @@ import com.example.baitapcuoiky.R
 import com.example.baitapcuoiky.data.local.entity.OrderEntity
 import com.example.baitapcuoiky.ui.customer.CustomerStore
 import com.example.baitapcuoiky.viewmodel.OrderViewModel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.json.JSONObject
+import java.net.URL
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -88,6 +94,8 @@ class DeliveryWorkFragment : Fragment() {
         val todayStr = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(Date())
         view.findViewById<TextView>(R.id.tvDeliveryDate)?.text = "$todayStr • Ca 09:00–18:00"
 
+        loadWeatherBanner(view)
+
         view.findViewById<ImageView>(R.id.ivWorkBell)?.setOnClickListener {
             val waitingCount = allEntities.count { it.status in WAITING_STATUSES }
             val deliveringCount = allEntities.count { it.status in DELIVERING_STATUSES }
@@ -125,6 +133,56 @@ class DeliveryWorkFragment : Fragment() {
             tvCountDelivered.text = String.format(Locale.getDefault(), "%02d", deliveredCount)
 
             renderFilteredDeliveries()
+        }
+    }
+
+    private fun loadWeatherBanner(view: View) {
+        val cardBanner = view.findViewById<CardView>(R.id.cardWeatherBanner) ?: return
+        val tvTitle = view.findViewById<TextView>(R.id.tvWeatherTitle) ?: return
+        val tvAdvice = view.findViewById<TextView>(R.id.tvWeatherAdvice) ?: return
+
+        viewLifecycleOwner.lifecycleScope.launch(Dispatchers.IO) {
+            try {
+                val apiUrl =
+                    "https://api.open-meteo.com/v1/forecast?latitude=10.7769&longitude=106.7009&current=temperature_2m,weather_code&timezone=Asia%2FHo_Chi_Minh"
+                val response = URL(apiUrl).readText()
+                val current = JSONObject(response).getJSONObject("current")
+                val temp = current.getDouble("temperature_2m")
+                val code = current.getInt("weather_code")
+
+                val rainCodes = setOf(51, 53, 55, 61, 63, 65, 80, 81, 82, 95, 96, 99)
+
+                withContext(Dispatchers.Main) {
+                    when {
+                        code in rainCodes -> {
+                            cardBanner.setCardBackgroundColor(Color.parseColor("#E3F2FD"))
+                            tvTitle.setTextColor(Color.parseColor("#1565C0"))
+                            tvAdvice.setTextColor(Color.parseColor("#1976D2"))
+                            tvTitle.text = "🌧️ Trời đang mưa (${temp}°C)"
+                            tvAdvice.text = "Nhớ bọc áo mưa chống thấm cho túi giữ nhiệt và chạy chậm an toàn."
+                        }
+                        temp >= 33.0 -> {
+                            cardBanner.setCardBackgroundColor(Color.parseColor("#FFF3E0"))
+                            tvTitle.setTextColor(Color.parseColor("#E65100"))
+                            tvAdvice.setTextColor(Color.parseColor("#EF6C00"))
+                            tvTitle.text = "☀️ Nắng nóng (${temp}°C)"
+                            tvAdvice.text = "Đóng kín khóa túi giữ nhiệt để tránh ảnh hưởng chất lượng suất ăn."
+                        }
+                        else -> {
+                            cardBanner.setCardBackgroundColor(Color.parseColor("#E8F5E9"))
+                            tvTitle.setTextColor(Color.parseColor("#186744"))
+                            tvAdvice.setTextColor(Color.parseColor("#2E7D32"))
+                            tvTitle.text = "⛅ Thời tiết thuận lợi (${temp}°C)"
+                            tvAdvice.text = "Điều kiện lý tưởng để giao đơn đúng khung giờ dinh dưỡng."
+                        }
+                    }
+                }
+            } catch (e: Exception) {
+                withContext(Dispatchers.Main) {
+                    tvTitle.text = "⛅ Chế độ giao hàng tiêu chuẩn"
+                    tvAdvice.text = "Luôn kiểm tra kỹ niêm phong hộp cơm và túi giữ nhiệt."
+                }
+            }
         }
     }
 

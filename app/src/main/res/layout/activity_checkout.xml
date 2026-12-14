@@ -145,6 +145,67 @@
                 android:textColor="#18241E"
                 android:textSize="13sp" />
 
+            <!-- Chip ghi chú nhanh cho bếp -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipNoteSeparateSauce"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:text="Sốt để riêng"
+                        android:textColor="#1B5E3A"
+                        android:textSize="12sp"
+                        app:chipBackgroundColor="#E8F5EE"
+                        app:chipStrokeColor="#A5D6A7"
+                        app:chipStrokeWidth="1dp" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipNoteLowCarb"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:text="Ít tinh bột"
+                        android:textColor="#1B5E3A"
+                        android:textSize="12sp"
+                        app:chipBackgroundColor="#E8F5EE"
+                        app:chipStrokeColor="#A5D6A7"
+                        app:chipStrokeWidth="1dp" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipNoteNoOnion"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:text="Không hành"
+                        android:textColor="#1B5E3A"
+                        android:textSize="12sp"
+                        app:chipBackgroundColor="#E8F5EE"
+                        app:chipStrokeColor="#A5D6A7"
+                        app:chipStrokeWidth="1dp" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipNoteNoSpicy"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Không cay"
+                        android:textColor="#1B5E3A"
+                        android:textSize="12sp"
+                        app:chipBackgroundColor="#E8F5EE"
+                        app:chipStrokeColor="#A5D6A7"
+                        app:chipStrokeWidth="1dp" />
+                </LinearLayout>
+            </HorizontalScrollView>
+
             <!-- Phương thức thanh toán -->
             <TextView
                 android:layout_width="wrap_content"

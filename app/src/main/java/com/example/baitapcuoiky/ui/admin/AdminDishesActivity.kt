@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
@@ -19,7 +20,8 @@ data class DishModel(
     val name: String,
     val category: String,
     val calories: String,
-    val price: String
+    val price: String,
+    val imageRes: Int
 )
 
 class DishAdapter(
@@ -28,6 +30,7 @@ class DishAdapter(
 ) : RecyclerView.Adapter<DishAdapter.DishViewHolder>() {
 
     class DishViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+        val imgDishThumb: ImageView = view.findViewById(R.id.imgDishThumb)
         val tvDishName: TextView = view.findViewById(R.id.tvDishName)
         val tvDishCategory: TextView = view.findViewById(R.id.tvDishCategory)
         val tvDishPrice: TextView = view.findViewById(R.id.tvDishPrice)
@@ -41,6 +44,7 @@ class DishAdapter(
 
     override fun onBindViewHolder(holder: DishViewHolder, position: Int) {
         val dish = dishes[position]
+        holder.imgDishThumb.setImageResource(dish.imageRes)
         holder.tvDishName.text = dish.name
         holder.tvDishCategory.text = "${dish.category} • ${dish.calories}"
         holder.tvDishPrice.text = dish.price
@@ -76,7 +80,8 @@ class AdminDishesActivity : AppCompatActivity() {
                     name = entity.name,
                     category = entity.goalCategory,
                     calories = "${entity.kcal} Kcal",
-                    price = entity.formattedPrice()
+                    price = entity.formattedPrice(),
+                    imageRes = entity.resolvedImageRes()
                 )
             }
             binding.recyclerViewDishes.adapter = DishAdapter(dishes) { dish ->

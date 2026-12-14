@@ -20,6 +20,7 @@ import com.example.baitapcuoiky.viewmodel.CartViewModel
 import com.example.baitapcuoiky.viewmodel.OrderViewModel
 import com.example.baitapcuoiky.viewmodel.UserViewModel
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.chip.Chip
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -49,6 +50,8 @@ class CheckoutActivity : AppCompatActivity() {
         if (CustomerStore.userAllergyNote.isNotEmpty()) {
             etKitchenNote.setText("Tránh ${CustomerStore.userAllergyNote.lowercase()}; sốt để riêng.")
         }
+
+        setupQuickKitchenNoteChips(etKitchenNote)
 
         fun bindAddress() {
             tvAddressTitle.text = CustomerStore.userAddressTitle
@@ -157,6 +160,31 @@ class CheckoutActivity : AppCompatActivity() {
             intent.putExtra("OPEN_ORDERS", true)
             startActivity(intent)
             finish()
+        }
+    }
+
+    private fun setupQuickKitchenNoteChips(etKitchenNote: EditText) {
+        val chipIds = listOf(
+            R.id.chipNoteSeparateSauce,
+            R.id.chipNoteLowCarb,
+            R.id.chipNoteNoOnion,
+            R.id.chipNoteNoSpicy
+        )
+        chipIds.forEach { chipId ->
+            val chip = findViewById<Chip>(chipId)
+            chip.setOnClickListener {
+                val quickNote = chip.text.toString().trim()
+                val current = etKitchenNote.text.toString().trim()
+                if (!current.contains(quickNote, ignoreCase = true)) {
+                    val updated = when {
+                        current.isEmpty() -> quickNote
+                        current.endsWith(",") || current.endsWith(";") -> "$current $quickNote"
+                        else -> "$current, $quickNote"
+                    }
+                    etKitchenNote.setText(updated)
+                    etKitchenNote.setSelection(updated.length)
+                }
+            }
         }
     }
 }

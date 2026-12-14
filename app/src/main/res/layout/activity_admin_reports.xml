@@ -6,11 +6,12 @@
     android:background="@color/light_green_bg"
     android:orientation="vertical">
 
-    <androidx.appcompat.widget.Toolbar
+    <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbarReports"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:background="@color/dark_green"
+        app:navigationIconTint="@color/white"
         app:title="Báo cáo Doanh thu"
         app:titleTextColor="@color/white" />
 
@@ -117,7 +118,7 @@
                     <!-- Chart Simulation Bars -->
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="140dp"
+                        android:layout_height="168dp"
                         android:baselineAligned="false"
                         android:gravity="bottom"
                         android:orientation="horizontal"
@@ -125,18 +126,22 @@
 
                         <!-- Mon -->
                         <LinearLayout
+                            android:id="@+id/colMon"
                             android:layout_width="0dp"
                             android:layout_height="match_parent"
                             android:layout_weight="1"
+                            android:background="?attr/selectableItemBackgroundBorderless"
                             android:gravity="bottom|center_horizontal"
                             android:orientation="vertical">
 
                             <View
+                                android:id="@+id/barMon"
                                 android:layout_width="20dp"
                                 android:layout_height="60dp"
                                 android:background="@drawable/bg_chart_bar_soft" />
 
                             <TextView
+                                android:id="@+id/tvDayMon"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="6dp"
@@ -147,18 +152,22 @@
 
                         <!-- Tue -->
                         <LinearLayout
+                            android:id="@+id/colTue"
                             android:layout_width="0dp"
                             android:layout_height="match_parent"
                             android:layout_weight="1"
+                            android:background="?attr/selectableItemBackgroundBorderless"
                             android:gravity="bottom|center_horizontal"
                             android:orientation="vertical">
 
                             <View
+                                android:id="@+id/barTue"
                                 android:layout_width="20dp"
                                 android:layout_height="80dp"
                                 android:background="@drawable/bg_chart_bar_soft" />
 
                             <TextView
+                                android:id="@+id/tvDayTue"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="6dp"
@@ -169,18 +178,22 @@
 
                         <!-- Wed -->
                         <LinearLayout
+                            android:id="@+id/colWed"
                             android:layout_width="0dp"
                             android:layout_height="match_parent"
                             android:layout_weight="1"
+                            android:background="?attr/selectableItemBackgroundBorderless"
                             android:gravity="bottom|center_horizontal"
                             android:orientation="vertical">
 
                             <View
+                                android:id="@+id/barWed"
                                 android:layout_width="20dp"
                                 android:layout_height="75dp"
                                 android:background="@drawable/bg_chart_bar_soft" />
 
                             <TextView
+                                android:id="@+id/tvDayWed"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="6dp"
@@ -191,18 +204,22 @@
 
                         <!-- Thu -->
                         <LinearLayout
+                            android:id="@+id/colThu"
                             android:layout_width="0dp"
                             android:layout_height="match_parent"
                             android:layout_weight="1"
+                            android:background="?attr/selectableItemBackgroundBorderless"
                             android:gravity="bottom|center_horizontal"
                             android:orientation="vertical">
 
                             <View
+                                android:id="@+id/barThu"
                                 android:layout_width="20dp"
                                 android:layout_height="100dp"
                                 android:background="@drawable/bg_chart_bar_soft" />
 
                             <TextView
+                                android:id="@+id/tvDayThu"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="6dp"
@@ -213,18 +230,22 @@
 
                         <!-- Fri -->
                         <LinearLayout
+                            android:id="@+id/colFri"
                             android:layout_width="0dp"
                             android:layout_height="match_parent"
                             android:layout_weight="1"
+                            android:background="?attr/selectableItemBackgroundBorderless"
                             android:gravity="bottom|center_horizontal"
                             android:orientation="vertical">
 
                             <View
+                                android:id="@+id/barFri"
                                 android:layout_width="20dp"
                                 android:layout_height="115dp"
                                 android:background="@drawable/bg_chart_bar_soft" />
 
                             <TextView
+                                android:id="@+id/tvDayFri"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="6dp"
@@ -235,18 +256,22 @@
 
                         <!-- Sat (Highlight) -->
                         <LinearLayout
+                            android:id="@+id/colSat"
                             android:layout_width="0dp"
                             android:layout_height="match_parent"
                             android:layout_weight="1"
+                            android:background="?attr/selectableItemBackgroundBorderless"
                             android:gravity="bottom|center_horizontal"
                             android:orientation="vertical">
 
                             <View
+                                android:id="@+id/barSat"
                                 android:layout_width="20dp"
                                 android:layout_height="130dp"
                                 android:background="@drawable/bg_chart_bar_active" />
 
                             <TextView
+                                android:id="@+id/tvDaySat"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="6dp"
@@ -258,18 +283,22 @@
 
                         <!-- Sun -->
                         <LinearLayout
+                            android:id="@+id/colSun"
                             android:layout_width="0dp"
                             android:layout_height="match_parent"
                             android:layout_weight="1"
+                            android:background="?attr/selectableItemBackgroundBorderless"
                             android:gravity="bottom|center_horizontal"
                             android:orientation="vertical">
 
                             <View
+                                android:id="@+id/barSun"
                                 android:layout_width="20dp"
                                 android:layout_height="90dp"
                                 android:background="@drawable/bg_chart_bar_soft" />
 
                             <TextView
+                                android:id="@+id/tvDaySun"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="6dp"
@@ -279,6 +308,19 @@
                         </LinearLayout>
 
                     </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvChartDayDetail"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/bg_banner_mint"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="8dp"
+                        android:text="Thứ 7 (T7): 0 đơn • 0đ"
+                        android:textColor="@color/dark_green"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -304,7 +346,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Thống kê theo gói suất ăn"
+                        android:text="Thống kê theo trạng thái đơn hàng"
                         android:textColor="@color/dark_green"
                         android:textSize="16sp"
                         android:textStyle="bold" />
@@ -317,8 +359,11 @@
                         android:id="@+id/tvReportStat1"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true"
                         android:paddingVertical="8dp"
-                        android:text="• Gói Eat Clean: 45% (38.400.000 đ)"
+                        android:text="• Đơn đã giao thành công: 0 đơn"
                         android:textColor="@android:color/darker_gray"
                         android:textSize="14sp" />
 
@@ -326,8 +371,11 @@
                         android:id="@+id/tvReportStat2"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true"
                         android:paddingVertical="8dp"
-                        android:text="• Gói Keto Diet: 30% (25.620.000 đ)"
+                        android:text="• Đơn đang xử lý / giao: 0 đơn"
                         android:textColor="@android:color/darker_gray"
                         android:textSize="14sp" />
 
@@ -335,11 +383,56 @@
                         android:id="@+id/tvReportStat3"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true"
                         android:paddingVertical="8dp"
-                        android:text="• Gói Healthy Giảm Cân: 25% (21.400.000 đ)"
+                        android:text="• Đơn hủy / giao thất bại: 0 đơn"
                         android:textColor="@android:color/darker_gray"
                         android:textSize="14sp" />
 
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <Space
+                android:layout_width="match_parent"
+                android:layout_height="16dp" />
+
+            <!-- Top Selling Dishes Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Top món bán chạy"
+                        android:textColor="@color/dark_green"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <Space
+                        android:layout_width="match_parent"
+                        android:layout_height="10dp" />
+
+                    <TextView
+                        android:id="@+id/tvTopDishes"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:lineSpacingExtra="4dp"
+                        android:text="Đang tổng hợp dữ liệu..."
+                        android:textColor="@android:color/darker_gray"
+                        android:textSize="14sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 

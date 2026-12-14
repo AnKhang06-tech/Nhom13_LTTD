@@ -13,6 +13,7 @@ class AdminAddDishActivity : AppCompatActivity() {
     private var _binding: ActivityAdminAddDishBinding? = null
     private val binding get() = _binding!!
     private val dishViewModel: DishViewModel by viewModels()
+    private var selectedImageName: String = "dish_1"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,6 +38,8 @@ class AdminAddDishActivity : AppCompatActivity() {
                     .show()
             }
         }
+
+        setupImageSelector()
 
         binding.btnSaveDish.setOnClickListener {
             val name = binding.etAddDishName.text.toString().trim()
@@ -64,12 +67,38 @@ class AdminAddDishActivity : AppCompatActivity() {
                 description = "Món ăn dinh dưỡng $name thuộc danh mục $category.",
                 ingredients = "Nguyên liệu tươi chọn lọc mỗi ngày.",
                 allergyNote = "Kiểm tra dị ứng trước khi dùng.",
-                imageName = "dish_1"
+                imageName = selectedImageName
             )
             dishViewModel.insertDish(newDish)
             Toast.makeText(this, "Đã thêm món ăn thành công!", Toast.LENGTH_SHORT).show()
             finish()
         }
+    }
+
+    private fun setupImageSelector() {
+        val imageCards = listOf(
+            "dish_1" to binding.cardDish1,
+            "dish_2" to binding.cardDish2,
+            "dish_3" to binding.cardDish3,
+            "dish_4" to binding.cardDish4
+        )
+        val strokePx = (3 * resources.displayMetrics.density).toInt()
+
+        fun refreshSelection() {
+            imageCards.forEach { (name, card) ->
+                val isSelected = name == selectedImageName
+                card.strokeWidth = if (isSelected) strokePx else 0
+                card.alpha = if (isSelected) 1.0f else 0.65f
+            }
+        }
+
+        imageCards.forEach { (name, card) ->
+            card.setOnClickListener {
+                selectedImageName = name
+                refreshSelection()
+            }
+        }
+        refreshSelection()
     }
 
     override fun onDestroy() {

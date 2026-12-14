@@ -1,0 +1,50 @@
+package com.example.baitapcuoiky.ui.kitchen
+
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.LinearLayout
+import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
+import com.example.baitapcuoiky.R
+
+data class KitchenOrder(
+    val id: String,
+    val status: String,
+    val deadline: String,
+    val content: String,
+    val hasNote: Boolean
+)
+
+class KitchenOrderAdapter(
+    private val orders: List<KitchenOrder>,
+    private val onItemClick: (KitchenOrder) -> Unit
+) : RecyclerView.Adapter<KitchenOrderAdapter.OrderViewHolder>() {
+
+    class OrderViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+        val tvOrderId: TextView = view.findViewById(R.id.tvOrderId)
+        val tvStatus: TextView = view.findViewById(R.id.tvStatus)
+        val tvDeadline: TextView = view.findViewById(R.id.tvDeadline)
+        val tvContent: TextView = view.findViewById(R.id.tvContent)
+        val llNote: LinearLayout = view.findViewById(R.id.llNote)
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): OrderViewHolder {
+        val view = LayoutInflater.from(parent.context)
+            .inflate(R.layout.item_kitchen_order, parent, false)
+        return OrderViewHolder(view)
+    }
+
+    override fun onBindViewHolder(holder: OrderViewHolder, position: Int) {
+        val order = orders[position]
+        holder.tvOrderId.text = order.id
+        holder.tvStatus.text = order.status
+        holder.tvDeadline.text = order.deadline
+        holder.tvContent.text = order.content
+        holder.llNote.visibility = if (order.hasNote) View.VISIBLE else View.GONE
+
+        holder.itemView.setOnClickListener { onItemClick(order) }
+    }
+
+    override fun getItemCount() = orders.size
+}

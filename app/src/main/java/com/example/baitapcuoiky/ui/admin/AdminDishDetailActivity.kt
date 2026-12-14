@@ -77,6 +77,11 @@ class AdminDishDetailActivity : AppCompatActivity() {
                     dishViewModel.insertDish(dish.copy(name = updatedName, price = updatedPrice))
                     Toast.makeText(this, "Đã cập nhật món ăn!", Toast.LENGTH_SHORT).show()
                 }
+                .setNeutralButton("Xóa món") { _, _ ->
+                    dishViewModel.deleteDish(dish)
+                    Toast.makeText(this, "Đã xóa ${dish.name}", Toast.LENGTH_SHORT).show()
+                    finish()
+                }
                 .setNegativeButton("Hủy", null)
                 .show()
         }

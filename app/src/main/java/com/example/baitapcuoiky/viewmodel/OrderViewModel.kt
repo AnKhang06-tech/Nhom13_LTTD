@@ -38,6 +38,11 @@ class OrderViewModel(application: Application) : AndroidViewModel(application) {
         repository.updateOrderStatus(orderCode, newStatus)
     }
 
+    fun updateOrderFail(orderCode: String, failReason: String) = viewModelScope.launch(Dispatchers.IO) {
+        AppDatabase.ensureSeeded(getApplication())
+        repository.updateOrderFail(orderCode, failReason)
+    }
+
     fun deleteOrder(order: OrderEntity) = viewModelScope.launch(Dispatchers.IO) {
         repository.deleteOrder(order)
     }

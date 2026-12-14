@@ -36,11 +36,19 @@ class CheckoutActivity : AppCompatActivity() {
         setContentView(R.layout.activity_checkout)
 
         val grandTotal = intent.getIntExtra("GRAND_TOTAL", 192000)
+        val shippingFee = intent.getIntExtra("SHIPPING_FEE", 15000)
+        val discount = intent.getIntExtra("DISCOUNT", 0)
+        val promoCode = intent.getStringExtra("PROMO_CODE").orEmpty()
+
         findViewById<ImageView>(R.id.btnBack).setOnClickListener { finish() }
 
         val tvAddressTitle = findViewById<TextView>(R.id.tvAddressTitle)
         val tvRecipient = findViewById<TextView>(R.id.tvRecipientInfo)
         val tvAddressFull = findViewById<TextView>(R.id.tvAddressFull)
+        val etKitchenNote = findViewById<EditText>(R.id.etKitchenNote)
+        if (CustomerStore.userAllergyNote.isNotEmpty()) {
+            etKitchenNote.setText("Tránh ${CustomerStore.userAllergyNote.lowercase()}; sốt để riêng.")
+        }
 
         fun bindAddress() {
             tvAddressTitle.text = CustomerStore.userAddressTitle
@@ -84,12 +92,16 @@ class CheckoutActivity : AppCompatActivity() {
         btnConfirm.setOnClickListener {
             val code = "#NM${(10250..10999).random()}"
             val slot = spinnerTime.selectedItem.toString()
+            val note = etKitchenNote.text.toString().trim()
             val payment = if (findViewById<RadioButton>(R.id.rbCash).isChecked) {
                 "Tiền mặt khi nhận hàng"
             } else {
                 "Chuyển khoản ngân hàng"
             }
-            val summary = currentCartItems.joinToString("\n") { "${it.quantity} × ${it.dishName}" }
+            val summary = currentCartItems.joinToString("\n") {
+                val portion = if (it.portionOption == "Tiêu chuẩn") "" else " (${it.portionOption})"
+                "${it.quantity} × ${it.dishName}$portion"
+            }
             val dateNow = SimpleDateFormat("dd/MM/yyyy • HH:mm", Locale.getDefault()).format(Date())
 
             orderViewModel.createOrder(
@@ -97,21 +109,26 @@ class CheckoutActivity : AppCompatActivity() {
                     orderCode = code,
                     dateTime = dateNow,
                     deliverySlot = slot,
-                    status = "Đang chế biến",
+                    status = "Chờ chế biến",
                     itemsSummary = summary.ifEmpty { "1 × Cơm gà sả gạo lứt" },
                     totalAmount = grandTotal,
                     address = CustomerStore.userAddressDetail,
                     paymentMethod = payment,
                     customerName = CustomerStore.userName,
-                    customerPhone = CustomerStore.userPhone
+                    customerPhone = CustomerStore.userPhone,
+                    note = note,
+                    shippingFee = shippingFee,
+                    discountAmount = discount,
+                    promoCode = promoCode
                 )
             )
             cartViewModel.clearCart()
 
             val shortName = CustomerStore.userName.trim().substringAfterLast(' ').ifEmpty { "bạn" }
+            val promoLine = if (promoCode.isNotEmpty()) "\nƯu đãi: $promoCode" else ""
             findViewById<TextView>(R.id.tvCheckoutTitle).text = "Cảm ơn bạn, $shortName!"
             findViewById<TextView>(R.id.tvOrderReceiptBox).text =
-                "Đơn hàng $code • Đã tiếp nhận\nNhận lúc $slot\nTổng thanh toán: ${CustomerStore.formatMoney(grandTotal)}\n$payment"
+                "Đơn hàng $code • Đã tiếp nhận\nNhận lúc $slot\nTổng thanh toán: ${CustomerStore.formatMoney(grandTotal)}$promoLine\n$payment"
             findViewById<View>(R.id.layoutCheckoutForm).visibility = View.GONE
             findViewById<View>(R.id.layoutOrderSuccess).visibility = View.VISIBLE
         }

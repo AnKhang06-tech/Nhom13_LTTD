@@ -10,17 +10,23 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.viewModels
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.example.baitapcuoiky.R
 import com.example.baitapcuoiky.data.local.entity.CartItemEntity
+import com.example.baitapcuoiky.data.local.entity.PromotionEntity
 import com.example.baitapcuoiky.viewmodel.CartViewModel
+import com.example.baitapcuoiky.viewmodel.PromotionViewModel
 import com.google.android.material.button.MaterialButton
 
 class CartActivity : AppCompatActivity() {
 
-    private var promoDiscount = 20000
+    private var appliedPromo: PromotionEntity? = null
+    private var availablePromos: List<PromotionEntity> = emptyList()
     private var currentItems: List<CartItemEntity> = emptyList()
+
     private val cartViewModel: CartViewModel by viewModels()
+    private val promotionViewModel: PromotionViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -30,27 +36,73 @@ class CartActivity : AppCompatActivity() {
         findViewById<MaterialButton>(R.id.btnBackToMenu).setOnClickListener { finish() }
 
         val etPromo = findViewById<EditText>(R.id.etPromoCode)
+        etPromo.setOnLongClickListener {
+            val active = availablePromos.filter { it.isActive }
+            if (active.isNotEmpty()) {
+                val labels = active.map { "${it.code} — ${it.description}" }.toTypedArray()
+                AlertDialog.Builder(this)
+                    .setTitle("Chọn mã ưu đãi")
+                    .setItems(labels) { _, idx ->
+                        val chosen = active[idx]
+                        etPromo.setText(chosen.code)
+                        appliedPromo = chosen
+                        renderCart(currentItems)
+                    }
+                    .show()
+            }
+            true
+        }
+
         findViewById<TextView>(R.id.btnApplyPromo).setOnClickListener {
             val code = etPromo.text.toString().trim()
-            if (code.equals("CHAO20", ignoreCase = true)) {
-                promoDiscount = 20000
-                Toast.makeText(this, "Đã áp dụng mã giảm 20.000đ", Toast.LENGTH_SHORT).show()
-            } else {
-                promoDiscount = 0
-                Toast.makeText(this, "Mã không hợp lệ (thử CHAO20)", Toast.LENGTH_SHORT).show()
+            if (code.isEmpty()) {
+                appliedPromo = null
+                renderCart(currentItems)
+                return@setOnClickListener
             }
-            renderCart(currentItems)
+            promotionViewModel.findByCode(code) { promo ->
+                if (promo == null || !promo.isActive) {
+                    appliedPromo = null
+                    Toast.makeText(this, "Mã không hợp lệ hoặc đã hết hạn", Toast.LENGTH_SHORT).show()
+                } else {
+                    val subTotal = currentItems.sumOf { it.totalPrice() }
+                    if (subTotal < promo.minOrderAmount) {
+                        appliedPromo = promo
+                        Toast.makeText(
+                            this,
+                            "Đơn tối thiểu ${CustomerStore.formatMoney(promo.minOrderAmount)} để dùng ${promo.code}",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    } else {
+                        appliedPromo = promo
+                        Toast.makeText(this, "Đã áp dụng ${promo.code}: ${promo.description}", Toast.LENGTH_SHORT).show()
+                    }
+                }
+                renderCart(currentItems)
+            }
         }
 
         findViewById<MaterialButton>(R.id.btnProceedCheckout).setOnClickListener {
             val subTotal = currentItems.sumOf { it.totalPrice() }
-            val discount = if (subTotal >= 150000) promoDiscount else 0
-            val grandTotal = (subTotal + 15000 - discount).coerceAtLeast(0)
-            val intent = Intent(this, CheckoutActivity::class.java)
-            intent.putExtra("SUB_TOTAL", subTotal)
-            intent.putExtra("DISCOUNT", discount)
-            intent.putExtra("GRAND_TOTAL", grandTotal)
+            val (discount, shippingFee) = appliedPromo?.calculateDiscount(subTotal) ?: (0 to 15000)
+            val grandTotal = (subTotal + shippingFee - discount).coerceAtLeast(0)
+            val intent = Intent(this, CheckoutActivity::class.java).apply {
+                putExtra("SUB_TOTAL", subTotal)
+                putExtra("SHIPPING_FEE", shippingFee)
+                putExtra("DISCOUNT", discount)
+                putExtra("GRAND_TOTAL", grandTotal)
+                putExtra("PROMO_CODE", if (discount > 0 || shippingFee == 0) appliedPromo?.code.orEmpty() else "")
+            }
             startActivity(intent)
+        }
+
+        promotionViewModel.allPromotions.observe(this) { promos ->
+            availablePromos = promos
+            if (appliedPromo == null) {
+                val defaultCode = etPromo.text.toString().trim()
+                appliedPromo = promos.find { it.code.equals(defaultCode, ignoreCase = true) && it.isActive }
+                renderCart(currentItems)
+            }
         }
 
         cartViewModel.cartItems.observe(this) { items ->
@@ -162,11 +214,12 @@ class CartActivity : AppCompatActivity() {
 
         val totalCount = items.sumOf { it.quantity }
         val subTotal = items.sumOf { it.totalPrice() }
-        val discount = if (subTotal >= 150000) promoDiscount else 0
-        val grandTotal = (subTotal + 15000 - discount).coerceAtLeast(0)
+        val (discount, shippingFee) = appliedPromo?.calculateDiscount(subTotal) ?: (0 to 15000)
+        val grandTotal = (subTotal + shippingFee - discount).coerceAtLeast(0)
 
         findViewById<TextView>(R.id.tvCartSummaryBadge).text = "$totalCount phần ăn • Giao cùng một chuyến"
         findViewById<TextView>(R.id.tvSubTotal).text = CustomerStore.formatMoney(subTotal)
+        findViewById<TextView>(R.id.tvShippingFee).text = if (shippingFee == 0) "Miễn phí" else CustomerStore.formatMoney(shippingFee)
         findViewById<TextView>(R.id.tvDiscount).text = "-${CustomerStore.formatMoney(discount)}"
         findViewById<TextView>(R.id.tvGrandTotal).text = CustomerStore.formatMoney(grandTotal)
         findViewById<MaterialButton>(R.id.btnProceedCheckout).text =

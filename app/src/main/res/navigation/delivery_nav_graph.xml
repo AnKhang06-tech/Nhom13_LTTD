@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/delivery_nav_graph"
+    app:startDestination="@id/deliveryWorkFragment">
+
+    <fragment
+        android:id="@+id/deliveryWorkFragment"
+        android:name="com.example.baitapcuoiky.ui.delivery.DeliveryWorkFragment"
+        android:label="Giao hàng">
+        <action
+            android:id="@+id/action_work_to_detail"
+            app:destination="@id/deliveryOrderDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/deliveryOrderDetailFragment"
+        android:name="com.example.baitapcuoiky.ui.delivery.DeliveryOrderDetailFragment"
+        android:label="Chi tiết đơn">
+        <action
+            android:id="@+id/action_detail_to_success"
+            app:destination="@id/deliverySuccessFragment" />
+        <action
+            android:id="@+id/action_detail_to_fail"
+            app:destination="@id/deliveryFailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/deliverySuccessFragment"
+        android:name="com.example.baitapcuoiky.ui.delivery.DeliverySuccessFragment"
+        android:label="Giao thành công" />
+
+    <fragment
+        android:id="@+id/deliveryFailFragment"
+        android:name="com.example.baitapcuoiky.ui.delivery.DeliveryFailFragment"
+        android:label="Giao thất bại" />
+
+    <fragment
+        android:id="@+id/deliveryHistoryFragment"
+        android:name="com.example.baitapcuoiky.ui.delivery.DeliveryHistoryFragment"
+        android:label="Lịch sử" />
+
+    <fragment
+        android:id="@+id/deliveryProfileFragment"
+        android:name="com.example.baitapcuoiky.ui.delivery.DeliveryProfileFragment"
+        android:label="Cá nhân">
+        <action
+            android:id="@+id/action_profile_to_edit"
+            app:destination="@id/deliveryEditProfileFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/deliveryEditProfileFragment"
+        android:name="com.example.baitapcuoiky.ui.delivery.DeliveryEditProfileFragment"
+        android:label="Sửa hồ sơ" />
+</navigation>

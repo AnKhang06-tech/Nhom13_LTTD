@@ -35,9 +35,18 @@ class KitchenOrderDetailFragment : Fragment() {
         orderViewModel = ViewModelProvider(requireActivity())[OrderViewModel::class.java]
         val orderCode = arguments?.getString("ORDER_CODE") ?: "#NM10248"
 
+        val tvKitchenOrderCode = view.findViewById<TextView>(R.id.tvKitchenOrderCode)
+        val tvKitchenOrderMeta = view.findViewById<TextView>(R.id.tvKitchenOrderMeta)
+        val tvKitchenDeadline = view.findViewById<TextView>(R.id.tvKitchenDeadline)
         val tvOrderStatus = view.findViewById<TextView>(R.id.tvOrderStatus)
+        val tvDish1Title = view.findViewById<TextView>(R.id.tvDish1Title)
+        val tvDish1Sub = view.findViewById<TextView>(R.id.tvDish1Sub)
         val tvDish1Status = view.findViewById<TextView>(R.id.tvDish1Status)
+        val cardDish2 = view.findViewById<View>(R.id.cardKitchenDish2)
+        val tvDish2Title = view.findViewById<TextView>(R.id.tvDish2Title)
+        val tvDish2Sub = view.findViewById<TextView>(R.id.tvDish2Sub)
         val tvDish2Status = view.findViewById<TextView>(R.id.tvDish2Status)
+        val tvKitchenNote = view.findViewById<TextView>(R.id.tvKitchenNote)
         val cbCheck1 = view.findViewById<CheckBox>(R.id.cbCheck1)
         val cbCheck2 = view.findViewById<CheckBox>(R.id.cbCheck2)
         val cbCheck3 = view.findViewById<CheckBox>(R.id.cbCheck3)
@@ -50,15 +59,47 @@ class KitchenOrderDetailFragment : Fragment() {
 
         orderViewModel.getOrderByCode(orderCode).observe(viewLifecycleOwner) { order ->
             if (order != null) {
+                tvKitchenOrderCode.text = order.orderCode
+                tvKitchenOrderMeta.text = "${order.customerName} • Nhận ${order.deliverySlot}"
+                tvKitchenDeadline.text = "Khung giờ ${order.deliverySlot}"
                 tvOrderStatus.text = order.status
-                if (order.status in listOf("Chờ giao hàng", "Đã hoàn tất", "Đang giao", "Đã giao thành công")) {
-                    currentStep = 2
-                    tvDish1Status.text = "Đã đóng gói"
-                    tvDish2Status.text = "Đã đóng gói"
-                    cbCheck1.isChecked = true
-                    cbCheck2.isChecked = true
-                    cbCheck3.isChecked = true
-                    btnAction.text = "Đã bàn giao cho giao hàng"
+                tvKitchenNote.text = order.note.ifEmpty { "Chuẩn bị đúng khẩu phần, đóng gói kín." }
+
+                val lines = order.itemsSummary.split("\n").filter { it.isNotBlank() }
+                if (lines.isNotEmpty()) {
+                    tvDish1Title.text = lines[0]
+                    tvDish1Sub.text = "Khẩu phần theo đơn ${order.orderCode}"
+                }
+                if (lines.size >= 2) {
+                    cardDish2.visibility = View.VISIBLE
+                    tvDish2Title.text = lines.drop(1).joinToString(" • ")
+                    tvDish2Sub.text = "Kèm đơn ${order.orderCode}"
+                } else {
+                    cardDish2.visibility = View.GONE
+                }
+
+                when (order.status) {
+                    "Đang chế biến", "Đang chuẩn bị" -> {
+                        currentStep = 1
+                        tvDish1Status.text = "Đang nấu"
+                        tvDish2Status.text = "Đang nấu"
+                        btnAction.text = "Hoàn thành món ăn"
+                    }
+                    "Chờ giao hàng", "Đã hoàn tất", "Đang giao", "Đã giao thành công" -> {
+                        currentStep = 2
+                        tvDish1Status.text = "Đã đóng gói"
+                        tvDish2Status.text = "Đã đóng gói"
+                        cbCheck1.isChecked = true
+                        cbCheck2.isChecked = true
+                        cbCheck3.isChecked = true
+                        btnAction.text = "Đã bàn giao cho giao hàng"
+                    }
+                    else -> {
+                        currentStep = 0
+                        tvDish1Status.text = "Chờ bắt đầu"
+                        tvDish2Status.text = "Chờ bắt đầu"
+                        btnAction.text = "Bắt đầu chế biến"
+                    }
                 }
             }
         }

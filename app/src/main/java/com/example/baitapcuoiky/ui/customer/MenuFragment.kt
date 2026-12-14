@@ -13,6 +13,7 @@ import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
+import com.example.baitapcuoiky.MainActivity
 import com.example.baitapcuoiky.R
 import com.example.baitapcuoiky.data.local.entity.DishEntity
 import com.example.baitapcuoiky.viewmodel.CartViewModel
@@ -22,6 +23,7 @@ import com.google.android.material.button.MaterialButton
 class MenuFragment : Fragment() {
 
     private var selectedGoal = "Tất cả"
+    private var selectedMealType = "Tất cả"
     private var sortMode = 0 // 0: Phổ biến, 1: Giá tăng dần, 2: Protein cao nhất
     private var searchQuery = ""
     private var allDishes: List<DishEntity> = emptyList()
@@ -38,13 +40,17 @@ class MenuFragment : Fragment() {
         dishViewModel = ViewModelProvider(requireActivity())[DishViewModel::class.java]
         cartViewModel = ViewModelProvider(requireActivity())[CartViewModel::class.java]
 
+        (activity as? MainActivity)?.consumeMenuGoal()?.let { goal ->
+            selectedGoal = goal
+        }
+
         // Gắn sự kiện mở màn hình Gói ăn 7 ngày
         view.findViewById<View>(R.id.btnMealPlansShortcut).setOnClickListener {
             startActivity(Intent(requireContext(), MealPlansActivity::class.java))
         }
 
         val chipRow = view.findViewById<LinearLayout>(R.id.chipRowGoals)
-        val goals = listOf("Tất cả", "Tăng cơ", "Giảm cân", "Ăn chay", "Cân bằng")
+        val goals = listOf("Tất cả", "Tăng cơ", "Giảm cân", "Tăng cân", "Cân bằng", "Ăn chay")
 
         fun renderChips() {
             chipRow.removeAllViews()
@@ -91,15 +97,22 @@ class MenuFragment : Fragment() {
 
         // Bộ lọc nâng cao (Màn 06 Bộ lọc thực đơn)
         view.findViewById<View>(R.id.btnFilterMenu).setOnClickListener {
-            val options = arrayOf("Tất cả món", "Mục tiêu: Tăng cơ", "Mục tiêu: Giảm cân", "Mục tiêu: Ăn chay", "Sắp xếp: Giá tăng dần", "Sắp xếp: Protein cao nhất")
+            val options = arrayOf(
+                "Tất cả món",
+                "Loại: Món chính",
+                "Loại: Salad",
+                "Loại: Đồ uống",
+                "Sắp xếp: Giá tăng dần",
+                "Sắp xếp: Protein cao nhất"
+            )
             AlertDialog.Builder(requireContext())
                 .setTitle("Bộ lọc & sắp xếp")
                 .setItems(options) { _, which ->
                     when (which) {
-                        0 -> selectedGoal = "Tất cả"
-                        1 -> selectedGoal = "Tăng cơ"
-                        2 -> selectedGoal = "Giảm cân"
-                        3 -> selectedGoal = "Ăn chay"
+                        0 -> { selectedGoal = "Tất cả"; selectedMealType = "Tất cả" }
+                        1 -> selectedMealType = "Món chính"
+                        2 -> selectedMealType = "Salad"
+                        3 -> selectedMealType = "Đồ uống"
                         4 -> { sortMode = 1; tvSort.text = "Giá tăng dần ↑" }
                         5 -> { sortMode = 2; tvSort.text = "Protein cao nhất ↓" }
                     }
@@ -111,6 +124,7 @@ class MenuFragment : Fragment() {
 
         view.findViewById<MaterialButton>(R.id.btnResetFilter).setOnClickListener {
             selectedGoal = "Tất cả"
+            selectedMealType = "Tất cả"
             searchQuery = ""
             view.findViewById<EditText>(R.id.etSearchDish).setText("")
             renderChips()
@@ -132,10 +146,12 @@ class MenuFragment : Fragment() {
 
         var filtered = allDishes.filter { dish ->
             val matchGoal = selectedGoal == "Tất cả" || dish.goalCategory.equals(selectedGoal, ignoreCase = true)
+            val matchType = selectedMealType == "Tất cả" || dish.mealType.equals(selectedMealType, ignoreCase = true)
             val matchQuery = searchQuery.isEmpty() ||
                     dish.name.contains(searchQuery, ignoreCase = true) ||
-                    dish.ingredients.contains(searchQuery, ignoreCase = true)
-            matchGoal && matchQuery
+                    dish.ingredients.contains(searchQuery, ignoreCase = true) ||
+                    dish.tag.contains(searchQuery, ignoreCase = true)
+            matchGoal && matchType && matchQuery
         }
 
         filtered = when (sortMode) {
@@ -144,7 +160,8 @@ class MenuFragment : Fragment() {
             else -> filtered
         }
 
-        tvCount.text = "${filtered.size} món phù hợp"
+        val typeSuffix = if (selectedMealType == "Tất cả") "" else " ($selectedMealType)"
+        tvCount.text = "${filtered.size} món phù hợp$typeSuffix"
         container.removeAllViews()
 
         if (filtered.isEmpty()) {

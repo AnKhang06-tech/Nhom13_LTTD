@@ -96,6 +96,8 @@ class LoginActivity : AppCompatActivity() {
             CustomerStore.userGoal = user.goal
             CustomerStore.userAddressTitle = user.addressTitle
             CustomerStore.userAddressDetail = user.addressDetail
+            CustomerStore.userDailyKcalTarget = user.dailyKcalTarget
+            CustomerStore.userAllergyNote = user.allergyNote
 
             val targetIntent = when (user.role) {
                 "admin" -> {

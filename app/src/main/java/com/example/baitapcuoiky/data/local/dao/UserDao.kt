@@ -33,8 +33,16 @@ interface UserDao {
     @Query("UPDATE users SET name = :name, phone = :phone, goal = :goal WHERE LOWER(email) = LOWER(:email)")
     suspend fun updateProfile(email: String, name: String, phone: String, goal: String)
 
-    @Query("UPDATE users SET goal = :goal WHERE LOWER(email) = LOWER(:email)")
-    suspend fun updateGoal(email: String, goal: String)
+    @Query("UPDATE users SET goal = :goal, dailyKcalTarget = :kcalTarget, age = :age, heightCm = :heightCm, weightKg = :weightKg, allergyNote = :allergyNote WHERE LOWER(email) = LOWER(:email)")
+    suspend fun updateNutritionProfile(
+        email: String,
+        goal: String,
+        kcalTarget: Int,
+        age: Int,
+        heightCm: Int,
+        weightKg: Int,
+        allergyNote: String
+    )
 
     @Query("UPDATE users SET addressDetail = :addressDetail WHERE LOWER(email) = LOWER(:email)")
     suspend fun updateAddress(email: String, addressDetail: String)

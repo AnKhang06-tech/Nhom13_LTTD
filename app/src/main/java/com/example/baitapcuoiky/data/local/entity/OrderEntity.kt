@@ -17,6 +17,11 @@ data class OrderEntity(
     val paymentMethod: String,
     val customerName: String = CustomerStore.userName,
     val customerPhone: String = CustomerStore.userPhone,
+    val note: String = "",
+    val shippingFee: Int = 15000,
+    val discountAmount: Int = 0,
+    val promoCode: String = "",
+    val failReason: String = "",
     val createdAt: Long = System.currentTimeMillis()
 )
 
@@ -36,6 +41,10 @@ fun OrderEntity.toCustomerOrder(): CustomerOrder {
 fun CustomerOrder.toEntity(
     customerName: String = CustomerStore.userName,
     customerPhone: String = CustomerStore.userPhone,
+    note: String = "",
+    shippingFee: Int = 15000,
+    discountAmount: Int = 0,
+    promoCode: String = "",
     createdAt: Long = System.currentTimeMillis()
 ): OrderEntity {
     return OrderEntity(
@@ -49,6 +58,10 @@ fun CustomerOrder.toEntity(
         paymentMethod = paymentMethod,
         customerName = customerName,
         customerPhone = customerPhone,
+        note = note,
+        shippingFee = shippingFee,
+        discountAmount = discountAmount,
+        promoCode = promoCode,
         createdAt = createdAt
     )
 }

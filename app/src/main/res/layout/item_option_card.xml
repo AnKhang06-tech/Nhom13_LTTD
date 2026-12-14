@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/card" style="@style/NM.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp"
+    app:cardCornerRadius="14dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:padding="14dp">
+        <ImageView android:id="@+id/imgIcon" android:layout_width="20dp" android:layout_height="20dp" android:importantForAccessibility="no" app:tint="@color/nm_text_muted"/>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/tvTitle" style="@style/NM.Text.Body" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+            <TextView android:id="@+id/tvSub" style="@style/NM.Text.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textSize="11sp"/>
+        </LinearLayout>
+        <ImageView android:id="@+id/imgCheck" android:layout_width="18dp" android:layout_height="18dp" android:importantForAccessibility="no" android:src="@drawable/ic_ring" app:tint="@color/nm_border"/>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

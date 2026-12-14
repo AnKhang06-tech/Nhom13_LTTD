@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/NM.Card" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="8dp">
+        <com.google.android.material.imageview.ShapeableImageView android:id="@+id/imgDish" android:layout_width="match_parent" android:layout_height="96dp"
+            android:contentDescription="Ảnh món ăn" android:scaleType="centerCrop" app:shapeAppearanceOverlay="@style/NM.Shape.Dish"/>
+        <TextView android:id="@+id/tvTag" style="@style/NM.Badge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp"/>
+        <TextView android:id="@+id/tvName" style="@style/NM.Text.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textSize="13sp"/>
+        <TextView android:id="@+id/tvMacro" style="@style/NM.Text.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textSize="11sp"/>
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp">
+            <TextView android:id="@+id/tvPrice" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:textColor="@color/nm_green" android:textSize="14sp"/>
+            <FrameLayout android:id="@+id/btnAdd" android:layout_width="28dp" android:layout_height="28dp" android:layout_alignParentEnd="true" android:background="@drawable/bg_add_button" android:contentDescription="Thêm vào giỏ">
+                <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_gravity="center" android:importantForAccessibility="no" android:src="@drawable/ic_plus" app:tint="@color/nm_green"/>
+            </FrameLayout>
+        </RelativeLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

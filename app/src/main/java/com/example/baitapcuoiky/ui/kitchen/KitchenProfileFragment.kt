@@ -12,6 +12,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.example.baitapcuoiky.R
+import com.example.baitapcuoiky.ui.customer.CustomerStore
 import com.example.baitapcuoiky.ui.customer.LoginActivity
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
@@ -53,6 +54,19 @@ class KitchenProfileFragment : Fragment() {
                 }
                 .setNegativeButton("Hủy", null)
                 .show()
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        view?.let { v ->
+            val name = CustomerStore.userName.ifEmpty { "Cao Phạm Nhật Quang" }
+            val email = CustomerStore.userEmail.ifEmpty { "nhatquang123@gmail.com" }
+            val phone = CustomerStore.userPhone.ifEmpty { "0903 567 890" }
+            v.findViewById<TextView>(R.id.tvKitchenInitial)?.text = name.trim().takeLast(1).uppercase().ifEmpty { "Q" }
+            v.findViewById<TextView>(R.id.tvKitchenName)?.text = name
+            v.findViewById<TextView>(R.id.tvKitchenEmail)?.text = email
+            v.findViewById<TextView>(R.id.tvKitchenPhone)?.text = phone
         }
     }
 }

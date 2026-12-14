@@ -5,7 +5,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
-import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
@@ -48,15 +47,13 @@ class KitchenHistoryFragment : Fragment() {
                         id = entity.orderCode,
                         status = entity.status,
                         deadline = entity.deliverySlot,
-                        content = entity.itemsSummary.replace("\n", " • "),
+                        content = "${entity.customerName} • ${entity.itemsSummary.replace("\n", " • ")}",
                         hasNote = false
                     )
                 }
             rvHistoryOrders.adapter = KitchenOrderAdapter(historyOrders) { order ->
-                findNavController().navigate(
-                    R.id.kitchenOrderDetailFragment,
-                    bundleOf("ORDER_CODE" to order.id)
-                )
+                val args = Bundle().apply { putString("ORDER_CODE", order.id) }
+                findNavController().navigate(R.id.kitchenOrderDetailFragment, args)
             }
         }
     }

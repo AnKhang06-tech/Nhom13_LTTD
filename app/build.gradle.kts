@@ -49,7 +49,7 @@ dependencies {
     val nav_version = "2.7.7"
     implementation("androidx.navigation:navigation-fragment-ktx:$nav_version")
     implementation("androidx.navigation:navigation-ui-ktx:$nav_version")
-
+    implementation("org.osmdroid:osmdroid-android:6.1.20")
     // Room Database
     val room_version = "2.8.5"
     implementation("androidx.room:room-runtime:$room_version")

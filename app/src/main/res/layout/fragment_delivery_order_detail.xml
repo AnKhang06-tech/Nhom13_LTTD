@@ -93,39 +93,29 @@
                     android:textSize="13sp" />
             </RelativeLayout>
 
-            <!-- Thẻ 1: Tuyến đường giao hàng -->
+            <!-- Thẻ 1: Bản đồ sống OpenStreetMap + Nút chỉ đường GPS -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
-                android:layout_height="160dp"
+                android:layout_height="210dp"
                 android:layout_marginTop="14dp"
                 app:cardCornerRadius="16dp"
-                app:cardElevation="0dp">
+                app:cardElevation="1dp">
 
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent">
 
-                    <ImageView
+                    <org.osmdroid.views.MapView
+                        android:id="@+id/mapDeliveryRoute"
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:scaleType="centerCrop"
-                        android:src="@drawable/bg_map_route" />
+                        android:layout_height="match_parent" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_margin="10dp"
-                        android:text="Bếp NutriMeal"
-                        android:textColor="#333333"
-                        android:textSize="11sp"
-                        android:textStyle="bold" />
-
+                    <!-- Nhãn điểm xuất phát góc trên trái -->
                     <androidx.cardview.widget.CardView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_alignParentBottom="true"
                         android:layout_margin="10dp"
-                        app:cardBackgroundColor="#FFFFFF"
+                        app:cardBackgroundColor="#EEFFFFFF"
                         app:cardCornerRadius="8dp"
                         app:cardElevation="1dp">
 
@@ -133,11 +123,66 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:paddingHorizontal="10dp"
-                            android:paddingVertical="5dp"
-                            android:text="Quận 1 • 2,4 km • Khoảng 12 phút"
-                            android:textColor="#444444"
-                            android:textSize="11sp" />
+                            android:paddingVertical="4dp"
+                            android:text="● Bếp NutriMeal Q.1"
+                            android:textColor="#186744"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
                     </androidx.cardview.widget.CardView>
+
+                    <!-- Thanh thông tin khoảng cách thật & Nút mở Google Maps -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentBottom="true"
+                        android:layout_margin="10dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="8dp"
+                            android:layout_weight="1"
+                            app:cardBackgroundColor="#F5FFFFFF"
+                            app:cardCornerRadius="8dp"
+                            app:cardElevation="1dp">
+
+                            <TextView
+                                android:id="@+id/tvMapDistanceInfo"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:ellipsize="end"
+                                android:maxLines="1"
+                                android:paddingHorizontal="10dp"
+                                android:paddingVertical="6dp"
+                                android:text="Đang định vị tuyến đường..."
+                                android:textColor="#333333"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+                        </androidx.cardview.widget.CardView>
+
+                        <androidx.cardview.widget.CardView
+                            android:id="@+id/btnOpenGoogleMaps"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:clickable="true"
+                            android:focusable="true"
+                            app:cardBackgroundColor="#186744"
+                            app:cardCornerRadius="8dp"
+                            app:cardElevation="2dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:paddingHorizontal="12dp"
+                                android:paddingVertical="6dp"
+                                android:text="Chỉ đường ↗"
+                                android:textColor="#FFFFFF"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+                        </androidx.cardview.widget.CardView>
+                    </LinearLayout>
                 </RelativeLayout>
             </androidx.cardview.widget.CardView>
 

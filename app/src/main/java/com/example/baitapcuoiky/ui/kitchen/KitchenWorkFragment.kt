@@ -41,7 +41,7 @@ class KitchenWorkFragment : Fragment() {
     private var tvEmptyState: TextView? = null
 
     private var allEntities: List<OrderEntity> = emptyList()
-    private var currentTab = TAB_COOKING
+    private var currentTab = TAB_PENDING
     private var selectedSlot: String? = null
 
     companion object {
@@ -49,8 +49,8 @@ class KitchenWorkFragment : Fragment() {
         private const val TAB_COOKING = 1
         private const val TAB_DONE = 2
 
-        private val PENDING_STATUSES = listOf("Chờ chế biến", "Chờ xác nhận", "Mới đặt")
-        private val COOKING_STATUSES = listOf("Đang chế biến", "Đang chuẩn bị", "Đang nấu")
+        private val PENDING_STATUSES = listOf("Chờ làm", "Chờ chế biến", "Chờ xác nhận", "Đang chuẩn bị", "Mới đặt")
+        private val COOKING_STATUSES = listOf("Đang làm", "Đang chế biến", "Đang nấu")
         private val DONE_STATUSES = listOf(
             "Chờ giao hàng", "Đã hoàn tất", "Đang giao", "Đã giao thành công",
             "Đã xong", "Chờ giao", "Sẵn sàng giao", "Đã giao", "Hoàn thành"

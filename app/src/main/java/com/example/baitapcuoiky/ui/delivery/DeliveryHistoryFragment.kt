@@ -22,6 +22,9 @@ import com.google.android.material.bottomnavigation.BottomNavigationView
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import android.widget.ProgressBar
+import androidx.core.os.bundleOf
+import androidx.navigation.fragment.findNavController
 
 class DeliveryHistoryFragment : Fragment() {
 
@@ -92,6 +95,8 @@ class DeliveryHistoryFragment : Fragment() {
 
             val successOrders = historyEntities.filter { it.status == "Đã giao thành công" }
             val failCount = historyEntities.count { it.status == "Giao thất bại" }
+            val finishedTotal = historyEntities.size
+            val successRate = if (finishedTotal > 0) (successOrders.size * 100) / finishedTotal else 0
 
             tabSuccess?.text = "Thành công (${successOrders.size})"
             tabFail?.text = "Thất bại ($failCount)"
@@ -100,9 +105,14 @@ class DeliveryHistoryFragment : Fragment() {
                 .filter { it.paymentMethod.contains("Tiền mặt", ignoreCase = true) }
                 .sumOf { it.totalAmount }
 
-            tvHistorySummaryTitle?.text = "${successOrders.size} chuyến giao hoàn tất"
+            tvHistorySummaryTitle?.text = if (finishedTotal > 0) {
+                "${successOrders.size}/$finishedTotal chuyến thành công ($successRate%)"
+            } else {
+                "0 chuyến giao hoàn tất"
+            }
             tvHistorySummarySub?.text =
                 "Thu hộ đã ghi nhận: ${CustomerStore.formatMoney(totalCod)} • Đối soát cuối ca tại quầy."
+            view.findViewById<ProgressBar>(R.id.pbDeliverySuccessRate)?.progress = successRate
 
             renderHistory()
         }
@@ -162,7 +172,12 @@ class DeliveryHistoryFragment : Fragment() {
             rvHistory.visibility = View.VISIBLE
         }
 
-        rvHistory.adapter = DeliveryOrderAdapter(filtered) { }
+        rvHistory.adapter = DeliveryOrderAdapter(filtered) { order ->
+            findNavController().navigate(
+                R.id.deliveryOrderDetailFragment,
+                bundleOf("ORDER_CODE" to order.id)
+            )
+        }
     }
 
     private fun showSlotFilterDialog() {

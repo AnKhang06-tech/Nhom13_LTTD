@@ -64,6 +64,17 @@ class KitchenOrderDetailFragment : Fragment() {
                 tvKitchenOrderMeta.text = "${order.customerName} • Nhận ${order.deliverySlot}"
                 tvKitchenDeadline.text = "Khung giờ ${order.deliverySlot}"
                 tvOrderStatus.text = order.status
+                val (textColor, bgColor) = when (order.status) {
+                    "Chờ làm", "Chờ chế biến", "Chờ xác nhận", "Đang chuẩn bị", "Mới đặt" ->
+                        android.graphics.Color.parseColor("#E65100") to android.graphics.Color.parseColor("#FFF3E0")
+                    "Đang làm", "Đang chế biến", "Đang nấu" ->
+                        android.graphics.Color.parseColor("#1565C0") to android.graphics.Color.parseColor("#E3F2FD")
+                    else ->
+                        android.graphics.Color.parseColor("#186744") to android.graphics.Color.parseColor("#E8F5E9")
+                }
+                tvOrderStatus.setTextColor(textColor)
+                tvOrderStatus.setBackgroundColor(bgColor)
+
                 tvKitchenNote.text = order.note.ifEmpty { "Chuẩn bị đúng khẩu phần, đóng gói kín." }
 
                 val lines = order.itemsSummary.split("\n").filter { it.isNotBlank() }

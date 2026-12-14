@@ -37,12 +37,7 @@
                     android:textStyle="bold"
                     android:textColor="#333333"
                     android:layout_centerHorizontal="true" />
-<<<<<<< HEAD
 
-                <!-- Khai báo ảnh icon chuông ở góc phải ở đây -->
-
-=======
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
             </RelativeLayout>
 
             <androidx.cardview.widget.CardView
@@ -59,9 +54,6 @@
                     android:padding="16dp"
                     android:gravity="center_vertical">
 
-<<<<<<< HEAD
-                    <!-- Khai báo ảnh avatar tròn chữ M ở đây -->
-=======
                     <TextView
                         android:id="@+id/tvEditAvatar"
                         android:layout_width="56dp"
@@ -72,7 +64,6 @@
                         android:textColor="#FFFFFF"
                         android:textSize="24sp"
                         android:textStyle="bold" />
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -80,10 +71,7 @@
                         android:orientation="vertical"
                         android:layout_marginStart="16dp">
                         <TextView
-<<<<<<< HEAD
-=======
                             android:id="@+id/tvEditHeaderName"
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Cao Phạm Nhật Quang"
@@ -118,10 +106,6 @@
                 android:textColor="#757575"
                 android:textSize="14sp" />
             <com.google.android.material.textfield.TextInputLayout
-<<<<<<< HEAD
-=======
-                android:id="@+id/tilFullName"
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
@@ -133,16 +117,9 @@
                 app:boxStrokeWidth="1dp"
                 app:boxStrokeColor="#E0E0E0">
                 <com.google.android.material.textfield.TextInputEditText
-<<<<<<< HEAD
                     android:id="@+id/etKitchenName"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-=======
-                    android:id="@+id/etFullName"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="textPersonName"
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                     android:text="Cao Phạm Nhật Quang"
                     android:textColor="#333333" />
             </com.google.android.material.textfield.TextInputLayout>
@@ -155,10 +132,6 @@
                 android:textColor="#757575"
                 android:textSize="14sp" />
             <com.google.android.material.textfield.TextInputLayout
-<<<<<<< HEAD
-=======
-                android:id="@+id/tilPhone"
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
@@ -170,11 +143,7 @@
                 app:boxStrokeWidth="1dp"
                 app:boxStrokeColor="#E0E0E0">
                 <com.google.android.material.textfield.TextInputEditText
-<<<<<<< HEAD
                     android:id="@+id/etKitchenPhone"
-=======
-                    android:id="@+id/etPhone"
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="phone"
@@ -190,10 +159,6 @@
                 android:textColor="#757575"
                 android:textSize="14sp" />
             <com.google.android.material.textfield.TextInputLayout
-<<<<<<< HEAD
-=======
-                android:id="@+id/tilEmail"
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
@@ -205,11 +170,7 @@
                 app:boxStrokeWidth="1dp"
                 app:boxStrokeColor="#E0E0E0">
                 <com.google.android.material.textfield.TextInputEditText
-<<<<<<< HEAD
                     android:id="@+id/etKitchenEmail"
-=======
-                    android:id="@+id/etEmail"
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="textEmailAddress"
@@ -252,9 +213,6 @@
                 android:orientation="horizontal"
                 android:gravity="center_vertical">
 
-<<<<<<< HEAD
-                <!-- Khai báo ảnh icon check tròn viền xanh ở đây -->
-
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -262,14 +220,6 @@
                     android:textColor="#186744"
                     android:textSize="12sp"
                     android:layout_marginStart="8dp" />
-=======
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="✓  Mã nhân viên và vai trò do quản trị viên quản lý."
-                    android:textColor="#186744"
-                    android:textSize="12sp" />
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
             </LinearLayout>
         </LinearLayout>
     </ScrollView>

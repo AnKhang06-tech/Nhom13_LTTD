@@ -35,16 +35,6 @@
             android:textStyle="bold" />
     </LinearLayout>
 
-<<<<<<< HEAD
-    <!-- Khai báo ảnh icon hộp quà giao thành công ở đây -->
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:gravity="center"
-        android:text="Bữa ăn đã đến tay Nhật"
-=======
     <!-- Icon hoàn tất giao hàng -->
     <androidx.cardview.widget.CardView
         android:layout_width="84dp"
@@ -72,25 +62,17 @@
         android:layout_marginTop="20dp"
         android:gravity="center"
         android:text="Bữa ăn đã đến tay khách hàng"
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
         android:textColor="#1A1A1A"
         android:textSize="22sp"
         android:textStyle="bold" />
 
     <TextView
-<<<<<<< HEAD
-=======
         android:id="@+id/tvSuccessSub"
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="6dp"
         android:gravity="center"
-<<<<<<< HEAD
-        android:text="#NM10248 • Giao lúc 11:35 ngày 11/10/2026"
-=======
         android:text="#NM10248 • Giao thành công"
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
         android:textColor="#666666"
         android:textSize="13sp" />
 
@@ -109,10 +91,7 @@
             android:padding="16dp">
 
             <TextView
-<<<<<<< HEAD
-=======
                 android:id="@+id/tvSuccessAmount"
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Đã thu tiền mặt 192.000đ"
@@ -124,19 +103,12 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-<<<<<<< HEAD
-                android:text="3 phần ăn • Niêm phong nguyên vẹn"
-=======
                 android:text="Niêm phong nguyên vẹn • Đủ số lượng"
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                 android:textColor="#333333"
                 android:textSize="13sp" />
 
             <TextView
-<<<<<<< HEAD
-=======
                 android:id="@+id/tvSuccessReceiver"
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
@@ -145,10 +117,7 @@
                 android:textSize="13sp" />
 
             <TextView
-<<<<<<< HEAD
-=======
                 android:id="@+id/tvSuccessAddress"
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
@@ -164,11 +133,7 @@
         android:layout_marginTop="12dp"
         android:background="#E6F4EA"
         android:padding="12dp"
-<<<<<<< HEAD
-        android:text="Xác nhận giao thành công đã được ghi nhận trong màn hình minh họa."
-=======
         android:text="Đơn hàng đã được cập nhật trạng thái giao thành công vào hệ thống."
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
         android:textColor="#186744"
         android:textSize="13sp" />
 

@@ -1,4 +1,4 @@
-package com.example.baitapcuoiky.ui.delivery
+﻿package com.example.baitapcuoiky.ui.delivery
 
 import android.app.AlertDialog
 import android.content.Context
@@ -8,13 +8,9 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-<<<<<<< HEAD
-=======
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.cardview.widget.CardView
-import androidx.core.os.bundleOf
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
@@ -32,25 +28,25 @@ class DeliveryWorkFragment : Fragment() {
 
     private lateinit var orderViewModel: OrderViewModel
     private lateinit var rvOrders: RecyclerView
-    private lateinit var tvEmptyDelivery: TextView
+    private var tvEmptyDelivery: TextView? = null
 
-    private lateinit var cardWaiting: CardView
-    private lateinit var cardDelivering: CardView
-    private lateinit var cardDelivered: CardView
+    private var cardWaiting: CardView? = null
+    private var cardDelivering: CardView? = null
+    private var cardDelivered: CardView? = null
 
-    private lateinit var tabWorkWaiting: TextView
-    private lateinit var tabWorkDelivering: TextView
-    private lateinit var tabWorkDone: TextView
+    private var tabWorkWaiting: TextView? = null
+    private var tabWorkDelivering: TextView? = null
+    private var tabWorkDone: TextView? = null
 
-    private lateinit var tvCountWaiting: TextView
-    private lateinit var tvCountDelivering: TextView
-    private lateinit var tvCountDelivered: TextView
+    private var tvCountWaiting: TextView? = null
+    private var tvCountDelivering: TextView? = null
+    private var tvCountDelivered: TextView? = null
 
     private var allEntities: List<OrderEntity> = emptyList()
-    private var currentFilter = "WAITING" // WAITING | DELIVERING | DELIVERED
+    private var currentFilter = "WAITING"
 
     companion object {
-        private val WAITING_STATUSES = listOf("Chờ giao hàng", "Đã hoàn tất", "Chờ nhận", "Sẵn sàng giao")
+        private val WAITING_STATUSES = listOf("Chờ giao hàng", "Đã hoàn tất", "Chờ nhận", "Sẵn sàng giao", "Đang chế biến")
         private val DELIVERING_STATUSES = listOf("Đang giao", "Đang giao hàng")
         private val DELIVERED_STATUSES = listOf("Đã giao thành công", "Đã giao", "Hoàn thành")
     }
@@ -67,21 +63,21 @@ class DeliveryWorkFragment : Fragment() {
 
         orderViewModel = ViewModelProvider(requireActivity())[OrderViewModel::class.java]
 
-        rvOrders = view.findViewById(R.id.rvDeliveryOrders)
+        rvOrders = view.findViewById<RecyclerView>(R.id.rvDeliveryOrders)
         rvOrders.layoutManager = LinearLayoutManager(requireContext())
-        tvEmptyDelivery = view.findViewById(R.id.tvEmptyDelivery)
+        tvEmptyDelivery = view.findViewById<TextView>(R.id.tvEmptyDelivery)
 
-        cardWaiting = view.findViewById(R.id.cardWaiting)
-        cardDelivering = view.findViewById(R.id.cardDelivering)
-        cardDelivered = view.findViewById(R.id.cardDelivered)
+        cardWaiting = view.findViewById<CardView>(R.id.cardWaiting)
+        cardDelivering = view.findViewById<CardView>(R.id.cardDelivering)
+        cardDelivered = view.findViewById<CardView>(R.id.cardDelivered)
 
-        tabWorkWaiting = view.findViewById(R.id.tabWorkWaiting)
-        tabWorkDelivering = view.findViewById(R.id.tabWorkDelivering)
-        tabWorkDone = view.findViewById(R.id.tabWorkDone)
+        tabWorkWaiting = view.findViewById<TextView>(R.id.tabWorkWaiting)
+        tabWorkDelivering = view.findViewById<TextView>(R.id.tabWorkDelivering)
+        tabWorkDone = view.findViewById<TextView>(R.id.tabWorkDone)
 
-        tvCountWaiting = view.findViewById(R.id.tvCountWaiting)
-        tvCountDelivering = view.findViewById(R.id.tvCountDelivering)
-        tvCountDelivered = view.findViewById(R.id.tvCountDelivered)
+        tvCountWaiting = view.findViewById<TextView>(R.id.tvCountWaiting)
+        tvCountDelivering = view.findViewById<TextView>(R.id.tvCountDelivering)
+        tvCountDelivered = view.findViewById<TextView>(R.id.tvCountDelivered)
 
         val prefs = requireContext().getSharedPreferences("delivery_profile_prefs", Context.MODE_PRIVATE)
         val fullName = prefs.getString("full_name", "Nguyễn Phú Huy") ?: "Nguyễn Phú Huy"
@@ -107,34 +103,23 @@ class DeliveryWorkFragment : Fragment() {
             renderFilteredDeliveries()
         }
 
-        cardWaiting.setOnClickListener { selectFilter("WAITING") }
-        tabWorkWaiting.setOnClickListener { selectFilter("WAITING") }
+        cardWaiting?.setOnClickListener { selectFilter("WAITING") }
+        tabWorkWaiting?.setOnClickListener { selectFilter("WAITING") }
 
-        cardDelivering.setOnClickListener { selectFilter("DELIVERING") }
-        tabWorkDelivering.setOnClickListener { selectFilter("DELIVERING") }
+        cardDelivering?.setOnClickListener { selectFilter("DELIVERING") }
+        tabWorkDelivering?.setOnClickListener { selectFilter("DELIVERING") }
 
-        cardDelivered.setOnClickListener { selectFilter("DELIVERED") }
-        tabWorkDone.setOnClickListener { selectFilter("DELIVERED") }
+        cardDelivered?.setOnClickListener { selectFilter("DELIVERED") }
+        tabWorkDone?.setOnClickListener { selectFilter("DELIVERED") }
 
         orderViewModel.allOrders.observe(viewLifecycleOwner) { entities ->
             allEntities = entities
 
-<<<<<<< HEAD
-            rvOrders.adapter = DeliveryOrderAdapter(activeDeliveries) { order ->
-                val args = Bundle().apply { putString("ORDER_CODE", order.id) }
-                findNavController().navigate(R.id.action_work_to_detail, args)
-            }
-=======
-            val waitingCount = entities.count { it.status in WAITING_STATUSES }
-            val deliveringCount = entities.count { it.status in DELIVERING_STATUSES }
-            val deliveredCount = entities.count { it.status in DELIVERED_STATUSES }
-
-            tvCountWaiting.text = String.format(Locale.getDefault(), "%02d", waitingCount)
-            tvCountDelivering.text = String.format(Locale.getDefault(), "%02d", deliveringCount)
-            tvCountDelivered.text = String.format(Locale.getDefault(), "%02d", deliveredCount)
+            tvCountWaiting?.text = entities.count { it.status in WAITING_STATUSES }.toString()
+            tvCountDelivering?.text = entities.count { it.status in DELIVERING_STATUSES }.toString()
+            tvCountDelivered?.text = entities.count { it.status in DELIVERED_STATUSES }.toString()
 
             renderFilteredDeliveries()
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
         }
     }
 
@@ -144,24 +129,24 @@ class DeliveryWorkFragment : Fragment() {
         val activeText = Color.parseColor("#186744")
         val inactiveText = Color.parseColor("#757575")
 
-        cardWaiting.setCardBackgroundColor(if (currentFilter == "WAITING") activeBg else whiteBg)
-        cardDelivering.setCardBackgroundColor(if (currentFilter == "DELIVERING") activeBg else whiteBg)
-        cardDelivered.setCardBackgroundColor(if (currentFilter == "DELIVERED") activeBg else whiteBg)
+        cardWaiting?.setCardBackgroundColor(if (currentFilter == "WAITING") activeBg else whiteBg)
+        cardDelivering?.setCardBackgroundColor(if (currentFilter == "DELIVERING") activeBg else whiteBg)
+        cardDelivered?.setCardBackgroundColor(if (currentFilter == "DELIVERED") activeBg else whiteBg)
 
-        tabWorkWaiting.text = if (currentFilter == "WAITING") "Chờ nhận ✓" else "Chờ nhận"
-        tabWorkWaiting.setTextColor(if (currentFilter == "WAITING") activeText else inactiveText)
-        tabWorkWaiting.setTypeface(null, if (currentFilter == "WAITING") Typeface.BOLD else Typeface.NORMAL)
-        tabWorkWaiting.setBackgroundColor(if (currentFilter == "WAITING") activeBg else Color.TRANSPARENT)
+        tabWorkWaiting?.text = if (currentFilter == "WAITING") "Chờ nhận ✓" else "Chờ nhận"
+        tabWorkWaiting?.setTextColor(if (currentFilter == "WAITING") activeText else inactiveText)
+        tabWorkWaiting?.setTypeface(null, if (currentFilter == "WAITING") Typeface.BOLD else Typeface.NORMAL)
+        tabWorkWaiting?.setBackgroundColor(if (currentFilter == "WAITING") activeBg else Color.TRANSPARENT)
 
-        tabWorkDelivering.text = if (currentFilter == "DELIVERING") "Đang giao ✓" else "Đang giao"
-        tabWorkDelivering.setTextColor(if (currentFilter == "DELIVERING") activeText else inactiveText)
-        tabWorkDelivering.setTypeface(null, if (currentFilter == "DELIVERING") Typeface.BOLD else Typeface.NORMAL)
-        tabWorkDelivering.setBackgroundColor(if (currentFilter == "DELIVERING") activeBg else Color.TRANSPARENT)
+        tabWorkDelivering?.text = if (currentFilter == "DELIVERING") "Đang giao ✓" else "Đang giao"
+        tabWorkDelivering?.setTextColor(if (currentFilter == "DELIVERING") activeText else inactiveText)
+        tabWorkDelivering?.setTypeface(null, if (currentFilter == "DELIVERING") Typeface.BOLD else Typeface.NORMAL)
+        tabWorkDelivering?.setBackgroundColor(if (currentFilter == "DELIVERING") activeBg else Color.TRANSPARENT)
 
-        tabWorkDone.text = if (currentFilter == "DELIVERED") "Hoàn tất ✓" else "Hoàn tất"
-        tabWorkDone.setTextColor(if (currentFilter == "DELIVERED") activeText else inactiveText)
-        tabWorkDone.setTypeface(null, if (currentFilter == "DELIVERED") Typeface.BOLD else Typeface.NORMAL)
-        tabWorkDone.setBackgroundColor(if (currentFilter == "DELIVERED") activeBg else Color.TRANSPARENT)
+        tabWorkDone?.text = if (currentFilter == "DELIVERED") "Hoàn tất ✓" else "Hoàn tất"
+        tabWorkDone?.setTextColor(if (currentFilter == "DELIVERED") activeText else inactiveText)
+        tabWorkDone?.setTypeface(null, if (currentFilter == "DELIVERED") Typeface.BOLD else Typeface.NORMAL)
+        tabWorkDone?.setBackgroundColor(if (currentFilter == "DELIVERED") activeBg else Color.TRANSPARENT)
     }
 
     private fun renderFilteredDeliveries() {
@@ -190,18 +175,16 @@ class DeliveryWorkFragment : Fragment() {
             }
 
         if (filteredList.isEmpty()) {
-            tvEmptyDelivery.visibility = View.VISIBLE
+            tvEmptyDelivery?.visibility = View.VISIBLE
             rvOrders.visibility = View.GONE
         } else {
-            tvEmptyDelivery.visibility = View.GONE
+            tvEmptyDelivery?.visibility = View.GONE
             rvOrders.visibility = View.VISIBLE
         }
 
         rvOrders.adapter = DeliveryOrderAdapter(filteredList) { order ->
-            findNavController().navigate(
-                R.id.action_work_to_detail,
-                bundleOf("ORDER_CODE" to order.id)
-            )
+            val args = Bundle().apply { putString("ORDER_CODE", order.id) }
+            findNavController().navigate(R.id.action_work_to_detail, args)
         }
     }
 }

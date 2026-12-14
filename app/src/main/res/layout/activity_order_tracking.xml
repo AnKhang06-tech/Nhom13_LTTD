@@ -174,10 +174,7 @@
                     android:gravity="center_vertical">
 
                     <ImageView
-<<<<<<< HEAD
                         android:id="@+id/icStep3"
-=======
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                         android:layout_width="22dp"
                         android:layout_height="22dp"
                         android:src="@drawable/ic_chef_hat" />
@@ -190,10 +187,7 @@
                         android:orientation="vertical">
 
                         <TextView
-<<<<<<< HEAD
                             android:id="@+id/tvStep3Title"
-=======
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Đang chế biến"
@@ -202,10 +196,7 @@
                             android:textStyle="bold" />
 
                         <TextView
-<<<<<<< HEAD
                             android:id="@+id/tvStep3Sub"
-=======
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="10:25 • Đang thực hiện tại bếp"
@@ -235,10 +226,7 @@
                         android:orientation="vertical">
 
                         <TextView
-<<<<<<< HEAD
                             android:id="@+id/tvStep4Title"
-=======
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Đang giao hàng"
@@ -247,10 +235,7 @@
                             android:textStyle="bold" />
 
                         <TextView
-<<<<<<< HEAD
                             android:id="@+id/tvStep4Sub"
-=======
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Dự kiến 11:10"
@@ -280,10 +265,7 @@
                         android:orientation="vertical">
 
                         <TextView
-<<<<<<< HEAD
                             android:id="@+id/tvStep5Title"
-=======
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Đã giao thành công"
@@ -292,10 +274,7 @@
                             android:textStyle="bold" />
 
                         <TextView
-<<<<<<< HEAD
                             android:id="@+id/tvStep5Sub"
-=======
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Dự kiến 11:35"
@@ -363,15 +342,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-<<<<<<< HEAD
-<<<<<<< HEAD
                             android:text="Đỗ Phú Huy • Nhân viên giao hàng"
-=======
-                            android:text="Nguyễn Phú Huy • Nhân viên giao hàng"
->>>>>>> origin/GiaoDienApp_Customer_Nhat
-=======
-                            android:text="Đỗ Phú Huy • Nhân viên giao hàng"
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                             android:textColor="#18241E"
                             android:textSize="13sp"
                             android:textStyle="bold" />

@@ -1,4 +1,4 @@
-package com.example.baitapcuoiky.ui.kitchen
+﻿package com.example.baitapcuoiky.ui.kitchen
 
 import android.content.Context
 import android.content.Intent
@@ -79,36 +79,18 @@ class KitchenProfileFragment : Fragment() {
         }
     }
 
+    private fun loadProfileInfo(view: View) {
+        val name = CustomerStore.userName.ifEmpty { "Cao Phạm Nhật Quang" }
+        val email = CustomerStore.userEmail.ifEmpty { "nhatquang123@gmail.com" }
+        val phone = CustomerStore.userPhone.ifEmpty { "0903 567 890" }
+        view.findViewById<TextView>(R.id.tvKitchenInitial)?.text = name.trim().takeLast(1).uppercase().ifEmpty { "Q" }
+        view.findViewById<TextView>(R.id.tvKitchenName)?.text = name
+        view.findViewById<TextView>(R.id.tvKitchenEmail)?.text = email
+        view.findViewById<TextView>(R.id.tvKitchenPhone)?.text = phone
+    }
+
     override fun onResume() {
         super.onResume()
-<<<<<<< HEAD
-        view?.let { v ->
-            val name = CustomerStore.userName.ifEmpty { "Cao Phạm Nhật Quang" }
-            val email = CustomerStore.userEmail.ifEmpty { "nhatquang123@gmail.com" }
-            val phone = CustomerStore.userPhone.ifEmpty { "0903 567 890" }
-            v.findViewById<TextView>(R.id.tvKitchenInitial)?.text = name.trim().takeLast(1).uppercase().ifEmpty { "Q" }
-            v.findViewById<TextView>(R.id.tvKitchenName)?.text = name
-            v.findViewById<TextView>(R.id.tvKitchenEmail)?.text = email
-            v.findViewById<TextView>(R.id.tvKitchenPhone)?.text = phone
-        }
+        view?.let { v -> loadProfileInfo(v) }
     }
 }
-=======
-        view?.let { loadProfileInfo(it) }
-    }
-
-    private fun loadProfileInfo(view: View) {
-        val prefs = requireContext().getSharedPreferences("kitchen_profile_prefs", Context.MODE_PRIVATE)
-        val name = prefs.getString("full_name", "Cao Phạm Nhật Quang") ?: "Cao Phạm Nhật Quang"
-        val phone = prefs.getString("phone", "0903 567 890") ?: "0903 567 890"
-        val email = prefs.getString("email", "nhatquang123@gmail.com") ?: "nhatquang123@gmail.com"
-
-        view.findViewById<TextView>(R.id.tvProfileName)?.text = name
-        view.findViewById<TextView>(R.id.tvProfilePhone)?.text = phone
-        view.findViewById<TextView>(R.id.tvProfileEmail)?.text = email
-
-        val initial = name.trim().split(" ").lastOrNull()?.firstOrNull()?.uppercaseChar()?.toString() ?: "Q"
-        view.findViewById<TextView>(R.id.tvAvatar)?.text = initial
-    }
-}
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang

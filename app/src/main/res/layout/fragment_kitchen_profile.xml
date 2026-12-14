@@ -12,10 +12,7 @@
         android:layout_height="wrap_content"
         app:layout_constraintTop_toTopOf="parent">
 
-<<<<<<< HEAD
-        <!-- Khai báo ảnh icon back bên trái ở đây -->
-=======
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
+        <!-- Icon back bên trái -->
         <ImageView
             android:id="@+id/ivBack"
             android:layout_width="24dp"
@@ -32,12 +29,7 @@
             android:textStyle="bold"
             android:textColor="#333333"
             android:layout_centerHorizontal="true" />
-<<<<<<< HEAD
 
-        <!-- Khai báo ảnh icon chuông bên phải ở đây -->
-
-=======
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
     </RelativeLayout>
 
     <androidx.cardview.widget.CardView
@@ -57,11 +49,7 @@
             android:gravity="center_vertical">
 
             <TextView
-<<<<<<< HEAD
                 android:id="@+id/tvKitchenInitial"
-=======
-                android:id="@+id/tvAvatar"
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                 android:layout_width="56dp"
                 android:layout_height="56dp"
                 android:background="@drawable/bg_avatar_circle"
@@ -77,11 +65,7 @@
                 android:orientation="vertical"
                 android:layout_marginStart="16dp">
                 <TextView
-<<<<<<< HEAD
                     android:id="@+id/tvKitchenName"
-=======
-                    android:id="@+id/tvProfileName"
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Cao Phạm Nhật Quang"
@@ -123,22 +107,14 @@
             android:orientation="vertical"
             android:padding="16dp">
             <TextView
-<<<<<<< HEAD
                 android:id="@+id/tvKitchenEmail"
-=======
-                android:id="@+id/tvProfileEmail"
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="nhatquang123@gmail.com"
                 android:textSize="14sp"
                 android:textColor="#757575" />
             <TextView
-<<<<<<< HEAD
                 android:id="@+id/tvKitchenPhone"
-=======
-                android:id="@+id/tvProfilePhone"
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
@@ -195,20 +171,12 @@
                 android:background="?attr/selectableItemBackground" />
 
             <TextView
-<<<<<<< HEAD
-=======
                 android:id="@+id/tvWorkNotif"
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:padding="16dp"
                 android:text="Thông báo công việc"
                 android:textColor="#333333"
-<<<<<<< HEAD
-                android:textSize="16sp" />
-
-            <TextView
-=======
                 android:textSize="16sp"
                 android:clickable="true"
                 android:focusable="true"
@@ -216,20 +184,15 @@
 
             <TextView
                 android:id="@+id/tvSupport"
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:padding="16dp"
                 android:text="Hỗ trợ vận hành"
                 android:textColor="#333333"
-<<<<<<< HEAD
-                android:textSize="16sp" />
-=======
                 android:textSize="16sp"
                 android:clickable="true"
                 android:focusable="true"
                 android:background="?attr/selectableItemBackground" />
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
 
         </LinearLayout>
     </androidx.cardview.widget.CardView>

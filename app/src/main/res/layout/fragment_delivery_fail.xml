@@ -49,22 +49,14 @@
             android:paddingBottom="16dp">
 
             <TextView
-<<<<<<< HEAD
                 android:id="@+id/tvFailOrderBadge"
-=======
-                android:id="@+id/tvFailBadge"
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:background="#FCE8E6"
                 android:paddingHorizontal="10dp"
                 android:paddingVertical="4dp"
-<<<<<<< HEAD
                 android:text="#NM10248 • Tình huống thay thế"
-=======
-                android:text="#NM10248 • Báo cáo sự cố giao hàng"
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                 android:textColor="#C5221F"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -90,16 +82,9 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-<<<<<<< HEAD
                 android:text="Lý do"
                 android:textColor="#333333"
                 android:textSize="13sp" />
-=======
-                android:text="Lý do *"
-                android:textColor="#333333"
-                android:textSize="13sp"
-                android:textStyle="bold" />
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
 
             <EditText
                 android:id="@+id/etFailReason"
@@ -107,13 +92,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:background="#FFFFFF"
-<<<<<<< HEAD
                 android:padding="12dp"
                 android:text="Không liên hệ được người nhận"
-=======
-                android:hint="Nhập lý do giao thất bại (VD: Không liên hệ được khách)"
-                android:padding="12dp"
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                 android:textSize="14sp" />
 
             <TextView
@@ -130,20 +110,12 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:background="#FFFFFF"
-<<<<<<< HEAD
                 android:padding="12dp"
                 android:text="Đã gọi 3 lần lúc 11:30, 11:35, 11:40."
                 android:textSize="14sp" />
 
             <CheckBox
-=======
-                android:hint="Nhập ghi chú thêm (nếu có)"
-                android:padding="12dp"
-                android:textSize="14sp" />
-
-            <CheckBox
                 android:id="@+id/cbConfirmDispatch"
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
@@ -184,18 +156,10 @@
                         android:textStyle="bold" />
 
                     <TextView
-<<<<<<< HEAD
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:text="192.000đ • Không thay đổi đơn thành công ở luồng chính."
-=======
-                        android:id="@+id/tvFailCodInfo"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="192.000đ • Đơn chuyển sang trạng thái chờ điều phối xử lý."
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                         android:textColor="#666666"
                         android:textSize="13sp" />
                 </LinearLayout>

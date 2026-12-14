@@ -36,15 +36,7 @@
             android:textStyle="bold" />
     </LinearLayout>
 
-<<<<<<< HEAD
-<<<<<<< HEAD
     <!-- Thanh tìm kiếm & nút Bộ lọc -->
-=======
-    <!-- Thanh tìm kiếm + Nút Clear + Bộ lọc -->
->>>>>>> origin/GiaoDienApp_Customer_Nhat
-=======
-    <!-- Thanh tìm kiếm & nút Bộ lọc -->
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="46dp"
@@ -67,37 +59,10 @@
             android:background="@null"
             android:hint="Tìm món, nguyên liệu..."
             android:imeOptions="actionSearch"
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
             android:singleLine="true"
             android:textColor="#18241E"
             android:textSize="13sp" />
 
-<<<<<<< HEAD
-=======
-            android:inputType="text"
-            android:maxLines="1"
-            android:textColor="#18241E"
-            android:textSize="13sp" />
-
-        <TextView
-            android:id="@+id/btnClearSearch"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:layout_marginEnd="6dp"
-            android:background="@drawable/bg_banner_mint"
-            android:gravity="center"
-            android:text="✕"
-            android:textColor="#1B5E3A"
-            android:textSize="11sp"
-            android:textStyle="bold"
-            android:visibility="gone" />
-
->>>>>>> origin/GiaoDienApp_Customer_Nhat
-=======
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
         <ImageView
             android:id="@+id/btnFilterMenu"
             android:layout_width="28dp"
@@ -118,10 +83,58 @@
             android:id="@+id/chipRowGoals"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="horizontal" />
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/chipAll"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_banner_mint"
+                android:gravity="center"
+                android:paddingHorizontal="14dp"
+                android:text="Tất cả"
+                android:textColor="#1B5E3A"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/chipMuscle"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_banner_mint"
+                android:gravity="center"
+                android:paddingHorizontal="14dp"
+                android:text="Tăng cơ"
+                android:textColor="#1B5E3A"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/chipWeightLoss"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_banner_mint"
+                android:gravity="center"
+                android:paddingHorizontal="14dp"
+                android:text="Giảm cân"
+                android:textColor="#1B5E3A"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/chipVeg"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:background="@drawable/bg_banner_mint"
+                android:gravity="center"
+                android:paddingHorizontal="14dp"
+                android:text="Ăn chay"
+                android:textColor="#1B5E3A"
+                android:textSize="12sp" />
+        </LinearLayout>
     </HorizontalScrollView>
 
-    <!-- Thanh đếm số món & sắp xếp -->
+    <!-- Thông tin kết quả & Nút Sắp xếp -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -134,115 +147,72 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="6 món phù hợp"
-            android:textColor="#5B6B62"
+            android:textColor="#52635B"
             android:textSize="12sp" />
 
-        <TextView
-            android:id="@+id/tvSortToggle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Phổ biến nhất ↓"
-            android:textColor="#1B5E3A"
-            android:textSize="12sp"
-            android:textStyle="bold" />
-    </LinearLayout>
-
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
-    <!-- Danh sách món 2 cột -->
-    <ScrollView
-        android:id="@+id/scrollMenu"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_marginTop="8dp"
-        android:layout_weight="1"
-        android:clipToPadding="false"
-        android:paddingBottom="16dp">
-
         <LinearLayout
-            android:id="@+id/containerMenuRows"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical" />
-    </ScrollView>
-
-    <!-- Trạng thái không tìm thấy món phù hợp (Màn 06 Không có kết quả) -->
-<<<<<<< HEAD
-=======
-    <!-- RecyclerView 2 cột thay thế ScrollView cũ -->
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvMenuDishes"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_marginHorizontal="-6dp"
-        android:layout_marginTop="8dp"
-        android:layout_weight="1"
-        android:clipToPadding="false"
-        android:paddingBottom="16dp" />
-
-    <!-- Empty State có icon minh họa -->
->>>>>>> origin/GiaoDienApp_Customer_Nhat
-=======
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
-    <LinearLayout
-        android:id="@+id/layoutEmptySearch"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:gravity="center"
-        android:orientation="vertical"
-        android:paddingHorizontal="24dp"
-        android:visibility="gone">
-
-<<<<<<< HEAD
-<<<<<<< HEAD
-        <TextView
+            android:id="@+id/btnSortMenu"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-=======
-        <ImageView
-            android:layout_width="64dp"
-            android:layout_height="64dp"
-            android:background="@drawable/bg_banner_mint"
-            android:padding="16dp"
-            android:src="@drawable/ic_search"
-            app:tint="#1B5E3A" />
+            android:gravity="center_vertical">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
->>>>>>> origin/GiaoDienApp_Customer_Nhat
-=======
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
-            android:text="Chưa tìm thấy món phù hợp"
-            android:textColor="#18241E"
-            android:textSize="16sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:gravity="center"
-            android:text="Thử bỏ bớt bộ lọc hoặc tìm theo nguyên liệu bạn yêu thích."
-            android:textColor="#5B6B62"
-            android:textSize="13sp" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnResetFilter"
-            android:layout_width="match_parent"
-            android:layout_height="44dp"
-            android:layout_marginTop="16dp"
-            android:backgroundTint="#1B5E3A"
-            android:text="Xóa bộ lọc"
-            android:textAllCaps="false"
-            android:textColor="#FFFFFF"
-            app:cornerRadius="10dp" />
+            <TextView
+                android:id="@+id/tvCurrentSort"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Phổ biến nhất ↓"
+                android:textColor="#1B5E3A"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
     </LinearLayout>
+
+    <!-- Thể hiện danh sách món ăn (RecyclerView) -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvMenuDishes"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="16dp" />
+
+        <!-- Layout khi không tìm thấy kết quả -->
+        <LinearLayout
+            android:id="@+id/layoutEmptySearch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:src="@drawable/ic_search"
+                app:tint="#A0A0A0" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Không tìm thấy món ăn"
+                android:textColor="#18241E"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnResetFilter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Đặt lại bộ lọc"
+                app:backgroundTint="#1B5E3A" />
+        </LinearLayout>
+    </FrameLayout>
 </LinearLayout>

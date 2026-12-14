@@ -12,10 +12,6 @@
         android:layout_height="wrap_content"
         app:layout_constraintTop_toTopOf="parent">
 
-<<<<<<< HEAD
-        <!-- Khai báo ảnh icon back mũi tên trái ở đây -->
-=======
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
         <ImageView
             android:id="@+id/ivBack"
             android:layout_width="24dp"
@@ -32,12 +28,6 @@
             android:textStyle="bold"
             android:textColor="#333333"
             android:layout_centerHorizontal="true" />
-<<<<<<< HEAD
-
-        <!-- Khai báo ảnh icon chuông ở góc phải ở đây -->
-
-=======
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
     </RelativeLayout>
 
     <TextView
@@ -66,17 +56,6 @@
             android:layout_height="wrap_content"
             android:padding="16dp">
             <TextView
-<<<<<<< HEAD
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="11/10/2026 • Ca sáng"
-                android:textColor="#333333"
-                android:textSize="16sp"
-                android:layout_centerVertical="true"/>
-
-            <!-- Khai báo ảnh icon lịch (calendar) ở góc phải ở đây -->
-
-=======
                 android:id="@+id/tvSelectedTime"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -84,7 +63,6 @@
                 android:textColor="#333333"
                 android:textSize="16sp"
                 android:layout_centerVertical="true" />
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
         </RelativeLayout>
     </androidx.cardview.widget.CardView>
 
@@ -96,42 +74,26 @@
         android:orientation="horizontal"
         app:layout_constraintTop_toBottomOf="@id/cvTimePicker">
         <TextView
-<<<<<<< HEAD
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Hoàn tất (26)"
-            android:textColor="#186744"
-=======
             android:id="@+id/tvTabCompleted"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Hoàn tất (0)"
             android:textColor="#186744"
             android:textStyle="bold"
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
             android:textSize="14sp"
             android:background="#E8F5E9"
             android:paddingHorizontal="12dp"
             android:paddingVertical="6dp"
-<<<<<<< HEAD
-            android:layout_marginEnd="16dp"/>
-        <TextView
-=======
             android:layout_marginEnd="16dp" />
         <TextView
             android:id="@+id/tvTabAllShifts"
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Tất cả ca"
             android:textColor="#9E9E9E"
             android:textSize="14sp"
-<<<<<<< HEAD
-            android:paddingVertical="6dp"/>
-=======
             android:paddingHorizontal="12dp"
             android:paddingVertical="6dp" />
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
     </LinearLayout>
 
     <androidx.cardview.widget.CardView
@@ -149,10 +111,7 @@
             android:orientation="vertical"
             android:padding="20dp">
             <TextView
-<<<<<<< HEAD
-=======
                 android:id="@+id/tvSummaryTitle"
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="100% bàn giao đúng giờ"
@@ -160,18 +119,11 @@
                 android:textStyle="bold"
                 android:textColor="#333333" />
             <TextView
-<<<<<<< HEAD
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="26 đơn hoàn tất trong ca sáng • Thời gian trung bình 24 phút/đơn."
-=======
                 android:id="@+id/tvSummaryDetail"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="0 đơn hoàn tất • Thời gian trung bình 24 phút/đơn."
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                 android:textSize="14sp"
                 android:textColor="#333333" />
         </LinearLayout>
@@ -186,8 +138,6 @@
         app:layout_constraintTop_toBottomOf="@id/llTabs"
         app:layout_constraintBottom_toTopOf="@id/cvSummary" />
 
-<<<<<<< HEAD
-=======
     <TextView
         android:id="@+id/tvEmptyHistory"
         android:layout_width="wrap_content"
@@ -201,5 +151,4 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
 </androidx.constraintlayout.widget.ConstraintLayout>

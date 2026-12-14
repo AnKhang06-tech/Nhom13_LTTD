@@ -1,4 +1,4 @@
-package com.example.baitapcuoiky.ui.kitchen
+﻿package com.example.baitapcuoiky.ui.kitchen
 
 import android.app.AlertDialog
 import android.graphics.Color
@@ -8,12 +8,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
-<<<<<<< HEAD
-=======
 import android.widget.TextView
 import androidx.cardview.widget.CardView
-import androidx.core.os.bundleOf
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
@@ -31,11 +27,11 @@ class KitchenHistoryFragment : Fragment() {
 
     private lateinit var orderViewModel: OrderViewModel
     private lateinit var rvHistoryOrders: RecyclerView
-    private lateinit var tvEmptyHistory: TextView
-    private lateinit var tvSelectedTime: TextView
-    private lateinit var tvTabCompleted: TextView
-    private lateinit var tvTabAllShifts: TextView
-    private lateinit var tvSummaryDetail: TextView
+    private var tvEmptyHistory: TextView? = null
+    private var tvSelectedTime: TextView? = null
+    private var tvTabCompleted: TextView? = null
+    private var tvTabAllShifts: TextView? = null
+    private var tvSummaryDetail: TextView? = null
 
     private var completedEntities: List<OrderEntity> = emptyList()
     private var selectedSlot: String? = null
@@ -68,10 +64,9 @@ class KitchenHistoryFragment : Fragment() {
         tvTabCompleted = view.findViewById(R.id.tvTabCompleted)
         tvTabAllShifts = view.findViewById(R.id.tvTabAllShifts)
         tvSummaryDetail = view.findViewById(R.id.tvSummaryDetail)
-        val cvTimePicker = view.findViewById<CardView>(R.id.cvTimePicker)
 
         todayStr = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(Date())
-        tvSelectedTime.text = "$todayStr • Tất cả ca"
+        tvSelectedTime?.text = "$todayStr • Tất cả ca"
 
         view.findViewById<ImageView>(R.id.ivBack)?.setOnClickListener {
             if (!findNavController().popBackStack()) {
@@ -80,42 +75,23 @@ class KitchenHistoryFragment : Fragment() {
             }
         }
 
-        cvTimePicker.setOnClickListener { showShiftFilterDialog() }
+        view.findViewById<CardView>(R.id.cvTimePicker)?.setOnClickListener { showShiftFilterDialog() }
 
-        tvTabCompleted.setOnClickListener {
+        tvTabCompleted?.setOnClickListener {
             updateTabStyle(isAllShifts = false)
             renderHistory()
         }
 
-        tvTabAllShifts.setOnClickListener {
+        tvTabAllShifts?.setOnClickListener {
             selectedSlot = null
-            tvSelectedTime.text = "$todayStr • Tất cả ca"
+            tvSelectedTime?.text = "$todayStr • Tất cả ca"
             updateTabStyle(isAllShifts = true)
             renderHistory()
         }
 
         orderViewModel.allOrders.observe(viewLifecycleOwner) { entities ->
-<<<<<<< HEAD
-            val historyOrders = entities
-                .filter { it.status in listOf("Chờ giao hàng", "Đang giao", "Đã hoàn tất", "Đã giao thành công") }
-                .map { entity ->
-                    KitchenOrder(
-                        id = entity.orderCode,
-                        status = entity.status,
-                        deadline = entity.deliverySlot,
-                        content = "${entity.customerName} • ${entity.itemsSummary.replace("\n", " • ")}",
-                        hasNote = false
-                    )
-                }
-            rvHistoryOrders.adapter = KitchenOrderAdapter(historyOrders) { order ->
-                val args = Bundle().apply { putString("ORDER_CODE", order.id) }
-                findNavController().navigate(R.id.kitchenOrderDetailFragment, args)
-            }
-=======
             completedEntities = entities.filter { it.status in HISTORY_STATUSES }
-            tvTabCompleted.text = "Hoàn tất (${completedEntities.size})"
             renderHistory()
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
         }
     }
 
@@ -125,21 +101,21 @@ class KitchenHistoryFragment : Fragment() {
         val activeBg = Color.parseColor("#E8F5E9")
 
         if (isAllShifts) {
-            tvTabAllShifts.setTextColor(activeText)
-            tvTabAllShifts.setTypeface(null, Typeface.BOLD)
-            tvTabAllShifts.setBackgroundColor(activeBg)
+            tvTabAllShifts?.setTextColor(activeText)
+            tvTabAllShifts?.setTypeface(null, Typeface.BOLD)
+            tvTabAllShifts?.setBackgroundColor(activeBg)
 
-            tvTabCompleted.setTextColor(inactiveText)
-            tvTabCompleted.setTypeface(null, Typeface.NORMAL)
-            tvTabCompleted.setBackgroundColor(Color.TRANSPARENT)
+            tvTabCompleted?.setTextColor(inactiveText)
+            tvTabCompleted?.setTypeface(null, Typeface.NORMAL)
+            tvTabCompleted?.setBackgroundColor(Color.TRANSPARENT)
         } else {
-            tvTabCompleted.setTextColor(activeText)
-            tvTabCompleted.setTypeface(null, Typeface.BOLD)
-            tvTabCompleted.setBackgroundColor(activeBg)
+            tvTabCompleted?.setTextColor(activeText)
+            tvTabCompleted?.setTypeface(null, Typeface.BOLD)
+            tvTabCompleted?.setBackgroundColor(activeBg)
 
-            tvTabAllShifts.setTextColor(inactiveText)
-            tvTabAllShifts.setTypeface(null, Typeface.NORMAL)
-            tvTabAllShifts.setBackgroundColor(Color.TRANSPARENT)
+            tvTabAllShifts?.setTextColor(inactiveText)
+            tvTabAllShifts?.setTypeface(null, Typeface.NORMAL)
+            tvTabAllShifts?.setBackgroundColor(Color.TRANSPARENT)
         }
     }
 
@@ -148,17 +124,17 @@ class KitchenHistoryFragment : Fragment() {
             selectedSlot == null || it.deliverySlot == selectedSlot
         }
 
-        tvSummaryDetail.text = if (filtered.isEmpty()) {
+        tvSummaryDetail?.text = if (filtered.isEmpty()) {
             "Chưa có đơn hoàn tất trong mục đang chọn."
         } else {
             "${filtered.size} đơn hoàn tất • Thời gian trung bình 24 phút/đơn."
         }
 
         if (filtered.isEmpty()) {
-            tvEmptyHistory.visibility = View.VISIBLE
+            tvEmptyHistory?.visibility = View.VISIBLE
             rvHistoryOrders.visibility = View.GONE
         } else {
-            tvEmptyHistory.visibility = View.GONE
+            tvEmptyHistory?.visibility = View.GONE
             rvHistoryOrders.visibility = View.VISIBLE
         }
 
@@ -173,10 +149,8 @@ class KitchenHistoryFragment : Fragment() {
         }
 
         rvHistoryOrders.adapter = KitchenOrderAdapter(historyOrders) { order ->
-            findNavController().navigate(
-                R.id.kitchenOrderDetailFragment,
-                bundleOf("ORDER_CODE" to order.id)
-            )
+            val args = Bundle().apply { putString("ORDER_CODE", order.id) }
+            findNavController().navigate(R.id.kitchenOrderDetailFragment, args)
         }
     }
 
@@ -189,11 +163,11 @@ class KitchenHistoryFragment : Fragment() {
             .setItems(options) { _, which ->
                 if (which == 0) {
                     selectedSlot = null
-                    tvSelectedTime.text = "$todayStr • Tất cả ca"
+                    tvSelectedTime?.text = "$todayStr • Tất cả ca"
                     updateTabStyle(isAllShifts = true)
                 } else {
                     selectedSlot = options[which]
-                    tvSelectedTime.text = "$todayStr • ${options[which]}"
+                    tvSelectedTime?.text = "$todayStr • ${options[which]}"
                     updateTabStyle(isAllShifts = false)
                 }
                 renderHistory()

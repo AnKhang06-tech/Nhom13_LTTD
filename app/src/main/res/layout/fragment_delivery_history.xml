@@ -1,18 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-<<<<<<< HEAD
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="#F7F8F5"
-    android:orientation="vertical">
-=======
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F7F8F5"
     android:orientation="vertical"
     android:padding="16dp">
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
 
     <!-- Header -->
     <LinearLayout
@@ -20,20 +13,6 @@
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-<<<<<<< HEAD
-        android:paddingHorizontal="12dp"
-        android:paddingTop="16dp"
-        android:paddingBottom="8dp">
-
-        <ImageView
-            android:id="@+id/ivBack"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:clickable="true"
-            android:focusable="true"
-            android:padding="8dp"
-=======
         android:paddingTop="4dp">
 
         <ImageView
@@ -44,7 +23,6 @@
             android:clickable="true"
             android:focusable="true"
             android:padding="6dp"
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
             android:src="@drawable/ic_arrow_back" />
 
         <TextView
@@ -57,13 +35,6 @@
             android:textStyle="bold" />
     </LinearLayout>
 
-<<<<<<< HEAD
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvDeliveryHistory"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:padding="16dp" />
-=======
     <!-- Ngày giao / Khung giờ -->
     <TextView
         android:layout_width="wrap_content"
@@ -194,5 +165,4 @@
                 android:textSize="13sp" />
         </LinearLayout>
     </androidx.cardview.widget.CardView>
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
 </LinearLayout>

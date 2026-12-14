@@ -35,11 +35,6 @@
             android:textColor="#1A1A1A"
             android:textSize="20sp"
             android:textStyle="bold" />
-<<<<<<< HEAD
-
-        <!-- Khai báo icon chuông thông báo bên phải ở đây nếu cần -->
-=======
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
     </LinearLayout>
 
     <ScrollView
@@ -70,11 +65,7 @@
                     android:padding="16dp">
 
                     <TextView
-<<<<<<< HEAD
                         android:id="@+id/tvDeliveryInitial"
-=======
-                        android:id="@+id/tvDeliveryAvatar"
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                         android:layout_width="60dp"
                         android:layout_height="60dp"
                         android:background="@drawable/bg_avatar_circle"
@@ -91,11 +82,7 @@
                         android:orientation="vertical">
 
                         <TextView
-<<<<<<< HEAD
                             android:id="@+id/tvDeliveryName"
-=======
-                            android:id="@+id/tvDeliveryProfileName"
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Nguyễn Phú Huy"
@@ -126,11 +113,7 @@
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-<<<<<<< HEAD
             <!-- Thẻ 2: Email, SĐT, Khu vực & Ca -->
-=======
-            <!-- Thẻ 2: Email, SĐT, Phương tiện & Ca -->
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -146,11 +129,7 @@
                     android:padding="16dp">
 
                     <TextView
-<<<<<<< HEAD
                         android:id="@+id/tvDeliveryEmail"
-=======
-                        android:id="@+id/tvDeliveryProfileEmail"
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="phuhuy123@gmail.com"
@@ -158,11 +137,7 @@
                         android:textSize="13sp" />
 
                     <TextView
-<<<<<<< HEAD
                         android:id="@+id/tvDeliveryPhone"
-=======
-                        android:id="@+id/tvDeliveryProfilePhone"
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
@@ -172,28 +147,16 @@
                         android:textStyle="bold" />
 
                     <TextView
-<<<<<<< HEAD
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
                         android:text="Khu vực Quận 1 &amp; Quận 3 • Ca 09:00–18:00"
-=======
-                        android:id="@+id/tvDeliveryProfileVehicle"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:text="Xe máy • 59-T1 248.36 • Ca 09:00–18:00"
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                         android:textColor="#333333"
                         android:textSize="13sp" />
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-<<<<<<< HEAD
             <!-- Thẻ 3: 4 mục chức năng -->
-=======
-            <!-- Thẻ 3: 4 mục chức năng (đầy đủ 4 icon) -->
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -293,24 +256,10 @@
                         android:paddingHorizontal="16dp"
                         android:paddingVertical="14dp">
 
-<<<<<<< HEAD
-                        <!-- Khai báo icon chuông nhỏ ở đây nếu muốn -->
                         <TextView
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="32dp"
-=======
-                        <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            android:src="@drawable/ic_bell"
-                            app:tint="#186744" />
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="12dp"
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                             android:layout_weight="1"
                             android:text="Thông báo công việc"
                             android:textColor="#1A1A1A"
@@ -337,24 +286,10 @@
                         android:paddingHorizontal="16dp"
                         android:paddingVertical="14dp">
 
-<<<<<<< HEAD
-                        <!-- Khai báo icon tai nghe nhỏ ở đây nếu muốn -->
                         <TextView
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="32dp"
-=======
-                        <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            android:src="@android:drawable/sym_action_call"
-                            app:tint="#186744" />
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="12dp"
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                             android:layout_weight="1"
                             android:text="Hỗ trợ vận hành"
                             android:textColor="#1A1A1A"
@@ -370,11 +305,7 @@
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-<<<<<<< HEAD
             <!-- Nút Đăng xuất viền xanh giống ảnh -->
-=======
-            <!-- Nút Đăng xuất -->
->>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnLogout"
                 style="@style/Widget.MaterialComponents.Button.OutlinedButton"

@@ -37,10 +37,14 @@
     </LinearLayout>
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     <!-- Thanh tìm kiếm & nút Bộ lọc -->
 =======
     <!-- Thanh tìm kiếm + Nút Clear + Bộ lọc -->
 >>>>>>> origin/GiaoDienApp_Customer_Nhat
+=======
+    <!-- Thanh tìm kiếm & nút Bộ lọc -->
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="46dp"
@@ -64,10 +68,14 @@
             android:hint="Tìm món, nguyên liệu..."
             android:imeOptions="actionSearch"
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
             android:singleLine="true"
             android:textColor="#18241E"
             android:textSize="13sp" />
 
+<<<<<<< HEAD
 =======
             android:inputType="text"
             android:maxLines="1"
@@ -88,6 +96,8 @@
             android:visibility="gone" />
 
 >>>>>>> origin/GiaoDienApp_Customer_Nhat
+=======
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
         <ImageView
             android:id="@+id/btnFilterMenu"
             android:layout_width="28dp"
@@ -138,6 +148,9 @@
     </LinearLayout>
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
     <!-- Danh sách món 2 cột -->
     <ScrollView
         android:id="@+id/scrollMenu"
@@ -156,6 +169,7 @@
     </ScrollView>
 
     <!-- Trạng thái không tìm thấy món phù hợp (Màn 06 Không có kết quả) -->
+<<<<<<< HEAD
 =======
     <!-- RecyclerView 2 cột thay thế ScrollView cũ -->
     <androidx.recyclerview.widget.RecyclerView
@@ -170,6 +184,8 @@
 
     <!-- Empty State có icon minh họa -->
 >>>>>>> origin/GiaoDienApp_Customer_Nhat
+=======
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
     <LinearLayout
         android:id="@+id/layoutEmptySearch"
         android:layout_width="match_parent"
@@ -180,6 +196,7 @@
         android:paddingHorizontal="24dp"
         android:visibility="gone">
 
+<<<<<<< HEAD
 <<<<<<< HEAD
         <TextView
             android:layout_width="wrap_content"
@@ -198,6 +215,11 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
 >>>>>>> origin/GiaoDienApp_Customer_Nhat
+=======
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
             android:text="Chưa tìm thấy món phù hợp"
             android:textColor="#18241E"
             android:textSize="16sp"

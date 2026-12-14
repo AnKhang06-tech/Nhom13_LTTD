@@ -64,20 +64,26 @@
 
         <!-- Kitchen App Activities -->
         <activity
+<<<<<<< HEAD
             android:name=".ui.kitchen.KitchenLoginActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
+=======
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
             android:name=".ui.kitchen.KitchenMainActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <!-- Delivery App Activities -->
         <activity
+<<<<<<< HEAD
             android:name=".ui.delivery.DeliveryLoginActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
+=======
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
             android:name=".ui.delivery.DeliveryMainActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

@@ -34,6 +34,7 @@
         </FrameLayout>
 
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:orientation="horizontal">
+<<<<<<< HEAD
             <LinearLayout android:id="@+id/btnGoalGain" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:clickable="true" android:focusable="true">
                 <ImageView android:layout_width="22dp" android:layout_height="22dp" android:importantForAccessibility="no" android:src="@drawable/ic_trending_up" app:tint="@color/nm_green"/>
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Tăng cân" android:textColor="@color/nm_text" android:textSize="11sp"/>
@@ -51,6 +52,25 @@
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Cân bằng" android:textColor="@color/nm_text" android:textSize="11sp"/>
             </LinearLayout>
             <LinearLayout android:id="@+id/btnGoalVeg" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:clickable="true" android:focusable="true">
+=======
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                <ImageView android:layout_width="22dp" android:layout_height="22dp" android:importantForAccessibility="no" android:src="@drawable/ic_trending_up" app:tint="@color/nm_green"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Tăng cân" android:textColor="@color/nm_text" android:textSize="11sp"/>
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                <ImageView android:layout_width="22dp" android:layout_height="22dp" android:importantForAccessibility="no" android:src="@drawable/ic_scale" app:tint="@color/nm_green"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Giảm cân" android:textColor="@color/nm_text" android:textSize="11sp"/>
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                <ImageView android:layout_width="22dp" android:layout_height="22dp" android:importantForAccessibility="no" android:src="@drawable/ic_dumbbell" app:tint="@color/nm_green"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Tăng cơ" android:textColor="@color/nm_text" android:textSize="11sp"/>
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                <ImageView android:layout_width="22dp" android:layout_height="22dp" android:importantForAccessibility="no" android:src="@drawable/ic_heart" app:tint="@color/nm_green"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Cân bằng" android:textColor="@color/nm_text" android:textSize="11sp"/>
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                 <ImageView android:layout_width="22dp" android:layout_height="22dp" android:importantForAccessibility="no" android:src="@drawable/ic_sprout" app:tint="@color/nm_green"/>
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Ăn chay" android:textColor="@color/nm_text" android:textSize="11sp"/>
             </LinearLayout>
@@ -61,7 +81,11 @@
             <TextView android:id="@+id/tvSeeMoreMenu" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:text="Xem thêm" android:textColor="@color/nm_green" android:textSize="11sp"/>
         </RelativeLayout>
         <LinearLayout android:id="@+id/rowForYou" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"/>
+<<<<<<< HEAD
         <TextView android:id="@+id/tvGoalHint" style="@style/NM.Text.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Gợi ý theo mục tiêu tăng cơ • 60.000–90.000đ/bữa" android:textSize="11sp"/>
+=======
+        <TextView style="@style/NM.Text.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Gợi ý theo mục tiêu tăng cơ • 60.000–90.000đ/bữa" android:textSize="11sp"/>
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
 
         <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22dp" android:layout_marginBottom="12dp">
             <TextView style="@style/NM.Text.SectionRow" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Món ăn nổi bật"/>
@@ -73,6 +97,7 @@
             <TextView style="@style/NM.Text.SectionRow" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Bữa ăn hôm nay"/>
             <TextView android:id="@+id/tvToday" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:text="11/10" android:textColor="@color/nm_green" android:textSize="11sp"/>
         </RelativeLayout>
+<<<<<<< HEAD
         <com.google.android.material.card.MaterialCardView android:id="@+id/cardTodayMeal" style="@style/NM.Card" android:layout_width="match_parent" android:layout_height="wrap_content">
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
@@ -82,12 +107,27 @@
                         <TextView style="@style/NM.Badge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="BỮA TRƯA • 11:30"/>
                         <TextView android:id="@+id/tvTodayMealTitle" style="@style/NM.Text.Body" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Cơm gà sả gạo lứt"/>
                         <TextView android:id="@+id/tvTodayMealMacro" style="@style/NM.Text.Caption" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="520 kcal • 38g protein" android:textSize="11sp"/>
+=======
+        <com.google.android.material.card.MaterialCardView style="@style/NM.Card" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <com.google.android.material.imageview.ShapeableImageView android:layout_width="72dp" android:layout_height="72dp" android:contentDescription="Cơm gà sả gạo lứt"
+                        android:scaleType="centerCrop" android:src="@drawable/dish_1" app:shapeAppearanceOverlay="@style/NM.Shape.Dish"/>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+                        <TextView style="@style/NM.Badge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="BỮA TRƯA • 11:30"/>
+                        <TextView style="@style/NM.Text.Body" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Cơm gà sả gạo lứt"/>
+                        <TextView style="@style/NM.Text.Caption" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="520 kcal • 38g protein" android:textSize="11sp"/>
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                     </LinearLayout>
                 </LinearLayout>
                 <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="12dp" android:background="@color/nm_border"/>
                 <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp">
                     <TextView style="@style/NM.Text.Caption" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Đã lên lịch cho bạn" android:textSize="11sp"/>
+<<<<<<< HEAD
                     <TextView android:id="@+id/btnChangeTodayMeal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="Đổi món →" android:textColor="@color/nm_green" android:textSize="11sp"/>
+=======
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="Đổi món →" android:textColor="@color/nm_green" android:textSize="11sp"/>
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                 </RelativeLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -125,16 +165,28 @@
             <TextView style="@style/NM.Text.SectionRow" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Đơn hàng hiện tại"/>
             <TextView android:id="@+id/tvTrack" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:text="Theo dõi" android:textColor="@color/nm_green" android:textSize="11sp"/>
         </RelativeLayout>
+<<<<<<< HEAD
         <com.google.android.material.card.MaterialCardView android:id="@+id/cardActiveOrder" style="@style/NM.Card" android:layout_width="match_parent" android:layout_height="wrap_content">
+=======
+        <com.google.android.material.card.MaterialCardView style="@style/NM.Card" android:layout_width="match_parent" android:layout_height="wrap_content">
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="14dp">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
                     <ImageView android:layout_width="22dp" android:layout_height="22dp" android:importantForAccessibility="no" android:src="@drawable/ic_chef_hat" app:tint="@color/nm_green"/>
                     <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:orientation="vertical">
+<<<<<<< HEAD
                         <TextView android:id="@+id/tvActiveOrderTitle" style="@style/NM.Text.Body" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="#NM10248 • Đang chế biến"/>
                         <TextView android:id="@+id/tvActiveOrderSlot" style="@style/NM.Text.Caption" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Dự kiến nhận lúc 11:30–11:45" android:textSize="11sp"/>
                     </LinearLayout>
                 </LinearLayout>
                 <TextView android:id="@+id/tvActiveOrderSummary" style="@style/NM.Text.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="2 cơm gà sả + 1 đậu hũ nấm • 192.000đ" android:textSize="12sp"/>
+=======
+                        <TextView style="@style/NM.Text.Body" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="#NM10248 • Đang chế biến"/>
+                        <TextView style="@style/NM.Text.Caption" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Dự kiến nhận lúc 11:30–11:45" android:textSize="11sp"/>
+                    </LinearLayout>
+                </LinearLayout>
+                <TextView style="@style/NM.Text.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="2 cơm gà sả + 1 đậu hũ nấm • 192.000đ" android:textSize="12sp"/>
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
     </LinearLayout>

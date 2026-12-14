@@ -83,7 +83,10 @@
                         android:textStyle="bold" />
 
                     <TextView
+<<<<<<< HEAD
                         android:id="@+id/tvTargetKcal"
+=======
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
@@ -400,7 +403,10 @@
             </LinearLayout>
 
             <LinearLayout
+<<<<<<< HEAD
                 android:id="@+id/llMealLogs"
+=======
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"

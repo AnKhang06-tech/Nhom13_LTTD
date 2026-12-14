@@ -7,6 +7,7 @@
     android:orientation="vertical"
     android:padding="16dp">
 
+<<<<<<< HEAD
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -23,6 +24,53 @@
         android:text="11/10/2026 • Ca 09:00–18:00"
         android:textColor="#666666"
         android:textSize="13sp" />
+=======
+    <!-- Header + Chuông thông báo -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_toStartOf="@id/ivWorkBell"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvDeliveryGreeting"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Chào Huy, giao an tâm"
+                android:textColor="#1A1A1A"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvDeliveryDate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="11/10/2026 • Ca 09:00–18:00"
+                android:textColor="#666666"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/ivWorkBell"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
+            android:padding="6dp"
+            android:src="@drawable/ic_bell"
+            app:tint="#186744" />
+    </RelativeLayout>
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
 
     <!-- 3 ô thống kê -->
     <LinearLayout
@@ -33,10 +81,19 @@
         android:weightSum="3">
 
         <androidx.cardview.widget.CardView
+<<<<<<< HEAD
+=======
+            android:id="@+id/cardWaiting"
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginEnd="6dp"
             android:layout_weight="1"
+<<<<<<< HEAD
+=======
+            android:clickable="true"
+            android:focusable="true"
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
             app:cardBackgroundColor="#E6F4EA"
             app:cardCornerRadius="12dp"
             app:cardElevation="0dp">
@@ -46,9 +103,16 @@
                 android:orientation="vertical"
                 android:padding="12dp">
                 <TextView
+<<<<<<< HEAD
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="03"
+=======
+                    android:id="@+id/tvCountWaiting"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="00"
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                     android:textColor="#186744"
                     android:textSize="24sp"
                     android:textStyle="bold" />
@@ -62,10 +126,19 @@
         </androidx.cardview.widget.CardView>
 
         <androidx.cardview.widget.CardView
+<<<<<<< HEAD
+=======
+            android:id="@+id/cardDelivering"
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="3dp"
             android:layout_weight="1"
+<<<<<<< HEAD
+=======
+            android:clickable="true"
+            android:focusable="true"
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
             app:cardBackgroundColor="#FFFFFF"
             app:cardCornerRadius="12dp"
             app:cardElevation="1dp">
@@ -75,9 +148,16 @@
                 android:orientation="vertical"
                 android:padding="12dp">
                 <TextView
+<<<<<<< HEAD
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="01"
+=======
+                    android:id="@+id/tvCountDelivering"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="00"
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                     android:textColor="#186744"
                     android:textSize="24sp"
                     android:textStyle="bold" />
@@ -91,10 +171,19 @@
         </androidx.cardview.widget.CardView>
 
         <androidx.cardview.widget.CardView
+<<<<<<< HEAD
+=======
+            android:id="@+id/cardDelivered"
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="6dp"
             android:layout_weight="1"
+<<<<<<< HEAD
+=======
+            android:clickable="true"
+            android:focusable="true"
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
             app:cardBackgroundColor="#FFFFFF"
             app:cardCornerRadius="12dp"
             app:cardElevation="1dp">
@@ -104,9 +193,16 @@
                 android:orientation="vertical"
                 android:padding="12dp">
                 <TextView
+<<<<<<< HEAD
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="12"
+=======
+                    android:id="@+id/tvCountDelivered"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="00"
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                     android:textColor="#186744"
                     android:textSize="24sp"
                     android:textStyle="bold" />
@@ -120,14 +216,78 @@
         </androidx.cardview.widget.CardView>
     </LinearLayout>
 
+<<<<<<< HEAD
+=======
+    <!-- 3 Tab lọc trạng thái giống Figma -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tabWorkWaiting"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="12dp"
+            android:background="#E6F4EA"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp"
+            android:text="Chờ nhận ✓"
+            android:textColor="#186744"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tabWorkDelivering"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="12dp"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp"
+            android:text="Đang giao"
+            android:textColor="#757575"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/tabWorkDone"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp"
+            android:text="Hoàn tất"
+            android:textColor="#757575"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
     <!-- Danh sách đơn -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvDeliveryOrders"
         android:layout_width="match_parent"
         android:layout_height="0dp"
+<<<<<<< HEAD
         android:layout_marginTop="16dp"
         android:layout_weight="1" />
 
+=======
+        android:layout_marginTop="12dp"
+        android:layout_weight="1" />
+
+    <!-- Empty State -->
+    <TextView
+        android:id="@+id/tvEmptyDelivery"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:text="Chưa có đơn hàng nào"
+        android:textColor="#9E9E9E"
+        android:textSize="15sp"
+        android:visibility="gone" />
+
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
     <!-- Ghi chú cuối màn hình -->
     <TextView
         android:layout_width="match_parent"
@@ -135,7 +295,11 @@
         android:layout_marginTop="8dp"
         android:background="#E6F4EA"
         android:padding="12dp"
+<<<<<<< HEAD
         android:text="Chỉ nhận đơn đã sẵn sàng tại bếp. Kiểm tra mã đơn và niêm phong trước khi giao."
+=======
+        android:text="✓  Chỉ nhận đơn đã sẵn sàng tại bếp. Kiểm tra mã đơn và niêm phong trước khi giao."
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
         android:textColor="#186744"
         android:textSize="12sp" />
 </LinearLayout>

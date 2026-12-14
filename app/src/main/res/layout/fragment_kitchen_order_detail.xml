@@ -36,7 +36,10 @@
                     android:layout_centerHorizontal="true"
                     android:gravity="center">
                     <TextView
+<<<<<<< HEAD
                         android:id="@+id/tvKitchenOrderCode"
+=======
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="#NM10248"
@@ -44,7 +47,10 @@
                         android:textStyle="bold"
                         android:textColor="#333333" />
                     <TextView
+<<<<<<< HEAD
                         android:id="@+id/tvKitchenOrderMeta"
+=======
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Nhật • Nhận 11:30–11:45 • 10:18"
@@ -71,7 +77,10 @@
                     android:paddingHorizontal="8dp"
                     android:paddingVertical="4dp" />
                 <TextView
+<<<<<<< HEAD
                     android:id="@+id/tvKitchenDeadline"
+=======
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Bàn giao trước 11:10"
@@ -101,7 +110,10 @@
             </LinearLayout>
 
             <androidx.cardview.widget.CardView
+<<<<<<< HEAD
                 android:id="@+id/cardKitchenDish1"
+=======
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
@@ -128,7 +140,10 @@
                         android:orientation="vertical"
                         android:layout_marginStart="12dp">
                         <TextView
+<<<<<<< HEAD
                             android:id="@+id/tvDish1Title"
+=======
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Cơm gà sả gạo lứt"
@@ -136,7 +151,10 @@
                             android:textStyle="bold"
                             android:textColor="#333333" />
                         <TextView
+<<<<<<< HEAD
                             android:id="@+id/tvDish1Sub"
+=======
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="2 phần • 150g gà/phần"
@@ -158,7 +176,10 @@
             </androidx.cardview.widget.CardView>
 
             <androidx.cardview.widget.CardView
+<<<<<<< HEAD
                 android:id="@+id/cardKitchenDish2"
+=======
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
@@ -185,7 +206,10 @@
                         android:orientation="vertical"
                         android:layout_marginStart="12dp">
                         <TextView
+<<<<<<< HEAD
                             android:id="@+id/tvDish2Title"
+=======
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Đậu hũ nấm gạo lứt"
@@ -193,7 +217,10 @@
                             android:textStyle="bold"
                             android:textColor="#333333" />
                         <TextView
+<<<<<<< HEAD
                             android:id="@+id/tvDish2Sub"
+=======
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="1 phần • Khẩu phần tiêu chuẩn"
@@ -229,7 +256,10 @@
                     android:textStyle="bold"
                     android:textSize="14sp" />
                 <TextView
+<<<<<<< HEAD
                     android:id="@+id/tvKitchenNote"
+=======
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"

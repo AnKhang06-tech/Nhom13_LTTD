@@ -1,6 +1,7 @@
 package com.example.baitapcuoiky.ui.customer
 
 import android.os.Bundle
+<<<<<<< HEAD
 import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -27,6 +28,19 @@ class NutritionStatsActivity : AppCompatActivity() {
         Triple("Trứng luộc & 1 quả táo", 180, Triple(12, 19, 6)),
         Triple("Ức gà áp chảo (phần nhỏ)", 260, Triple(30, 4, 9))
     )
+=======
+import android.widget.ImageView
+import android.widget.ProgressBar
+import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import com.example.baitapcuoiky.R
+
+class NutritionStatsActivity : AppCompatActivity() {
+
+    private var currentKcal = 1560
+    private var currentProtein = 82
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -34,6 +48,7 @@ class NutritionStatsActivity : AppCompatActivity() {
 
         findViewById<ImageView>(R.id.btnBack).setOnClickListener { finish() }
 
+<<<<<<< HEAD
         val targetKcal = CustomerStore.userDailyKcalTarget
         val targetProtein = (targetKcal * 0.22 / 4).toInt().coerceAtLeast(80)
         val targetCarb = (targetKcal * 0.48 / 4).toInt().coerceAtLeast(180)
@@ -125,3 +140,22 @@ class NutritionStatsActivity : AppCompatActivity() {
         }
     }
 }
+=======
+        fun refreshStats() {
+            val remaining = (2100 - currentKcal).coerceAtLeast(0)
+            findViewById<TextView>(R.id.tvTotalKcalToday).text = CustomerStore.formatMoney(currentKcal).removeSuffix("đ")
+            findViewById<TextView>(R.id.tvRemainingKcal).text = "Mục tiêu do bạn đặt • Còn $remaining kcal"
+            findViewById<TextView>(R.id.tvMacroProtein).text = "${currentProtein}g / 110g"
+            findViewById<ProgressBar>(R.id.pbProtein).progress = currentProtein.coerceAtMost(110)
+        }
+        refreshStats()
+
+        findViewById<TextView>(R.id.btnLogExtraMeal).setOnClickListener {
+            currentKcal += 230
+            currentProtein += 8
+            refreshStats()
+            Toast.makeText(this, "Đã ghi nhận bữa phụ (+230 kcal • +8g protein)", Toast.LENGTH_SHORT).show()
+        }
+    }
+}
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang

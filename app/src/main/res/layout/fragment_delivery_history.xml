@@ -1,9 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<<<<<<< HEAD
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F7F8F5"
     android:orientation="vertical">
+=======
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F7F8F5"
+    android:orientation="vertical"
+    android:padding="16dp">
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
 
     <!-- Header -->
     <LinearLayout
@@ -11,6 +20,7 @@
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
+<<<<<<< HEAD
         android:paddingHorizontal="12dp"
         android:paddingTop="16dp"
         android:paddingBottom="8dp">
@@ -23,6 +33,18 @@
             android:clickable="true"
             android:focusable="true"
             android:padding="8dp"
+=======
+        android:paddingTop="4dp">
+
+        <ImageView
+            android:id="@+id/ivBack"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
+            android:padding="6dp"
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
             android:src="@drawable/ic_arrow_back" />
 
         <TextView
@@ -35,9 +57,142 @@
             android:textStyle="bold" />
     </LinearLayout>
 
+<<<<<<< HEAD
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvDeliveryHistory"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:padding="16dp" />
+=======
+    <!-- Ngày giao / Khung giờ -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Ngày giao"
+        android:textColor="#333333"
+        android:textSize="13sp" />
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cvDeliveryDateFilter"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:clickable="true"
+        android:focusable="true"
+        app:cardBackgroundColor="#FFFFFF"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="1dp">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="14dp">
+
+            <TextView
+                android:id="@+id/tvHistoryDateLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:text="11/10/2026 • Tất cả khung giờ"
+                android:textColor="#1A1A1A"
+                android:textSize="15sp" />
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:src="@android:drawable/ic_menu_my_calendar"
+                app:tint="#757575" />
+        </RelativeLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- 2 Tab lọc trạng thái -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tabDeliverySuccess"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="12dp"
+            android:background="#E6F4EA"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp"
+            android:text="Thành công (0)"
+            android:textColor="#186744"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tabDeliveryFail"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp"
+            android:text="Thất bại (0)"
+            android:textColor="#757575"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <!-- Danh sách đơn -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvDeliveryHistory"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        android:layout_weight="1" />
+
+    <!-- Empty State -->
+    <TextView
+        android:id="@+id/tvEmptyDeliveryHistory"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:text="Chưa có đơn hàng nào"
+        android:textColor="#9E9E9E"
+        android:textSize="15sp"
+        android:visibility="gone" />
+
+    <!-- Thẻ tổng kết chuyến giao & tiền thu hộ -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        app:cardBackgroundColor="#E6F4EA"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="0dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/tvHistorySummaryTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0 chuyến giao hoàn tất"
+                android:textColor="#1A1A1A"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvHistorySummarySub"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Thu hộ đã ghi nhận: 0đ • Đối soát cuối ca tại quầy."
+                android:textColor="#333333"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
 </LinearLayout>

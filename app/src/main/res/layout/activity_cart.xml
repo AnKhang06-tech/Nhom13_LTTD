@@ -93,7 +93,11 @@
                         android:layout_height="match_parent"
                         android:layout_weight="1"
                         android:background="@null"
+<<<<<<< HEAD
                         android:hint="Nhập mã (CHAO20, FREESHIP, NUTRI20)"
+=======
+                        android:hint="Nhập mã (VD: CHAO20)"
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                         android:singleLine="true"
                         android:text="CHAO20"
                         android:textColor="#18241E"
@@ -153,7 +157,10 @@
                             android:textSize="13sp" />
 
                         <TextView
+<<<<<<< HEAD
                             android:id="@+id/tvShippingFee"
+=======
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="15.000đ"

@@ -16,6 +16,7 @@ import com.example.baitapcuoiky.viewmodel.OrderViewModel
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import android.app.AlertDialog
 
 class KitchenOrderDetailFragment : Fragment() {
 
@@ -115,20 +116,27 @@ class KitchenOrderDetailFragment : Fragment() {
                     currentStep = 1
                 }
                 1 -> {
-                    tvOrderStatus.text = "Chờ giao hàng"
-                    tvDish1Status.text = "Đã đóng gói"
-                    tvDish2Status.text = "Đã đóng gói"
-                    cbCheck1.isChecked = true
-                    cbCheck2.isChecked = true
-                    cbCheck3.isChecked = true
+                    AlertDialog.Builder(requireContext())
+                        .setTitle("Xác nhận hoàn thành")
+                        .setMessage("Xác nhận đã chế biến xong và đóng gói đơn $orderCode để chuyển cho bộ phận giao hàng?")
+                        .setPositiveButton("Hoàn thành") { _, _ ->
+                            tvOrderStatus.text = "Chờ giao hàng"
+                            tvDish1Status.text = "Đã đóng gói"
+                            tvDish2Status.text = "Đã đóng gói"
+                            cbCheck1.isChecked = true
+                            cbCheck2.isChecked = true
+                            cbCheck3.isChecked = true
 
-                    val timeNow = SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date())
-                    tvCompletedTime.text = "Hoàn tất lúc $timeNow"
-                    tvCompletedTime.visibility = View.VISIBLE
+                            val timeNow = SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date())
+                            tvCompletedTime.text = "Hoàn tất lúc $timeNow"
+                            tvCompletedTime.visibility = View.VISIBLE
 
-                    btnAction.text = "Đã bàn giao cho giao hàng"
-                    orderViewModel.updateOrderStatus(orderCode, "Chờ giao hàng")
-                    currentStep = 2
+                            btnAction.text = "Đã bàn giao cho giao hàng"
+                            orderViewModel.updateOrderStatus(orderCode, "Chờ giao hàng")
+                            currentStep = 2
+                        }
+                        .setNegativeButton("Hủy", null)
+                        .show()
                 }
                 2 -> {
                     findNavController().popBackStack()

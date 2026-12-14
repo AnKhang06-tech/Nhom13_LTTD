@@ -66,6 +66,10 @@
                     android:padding="16dp">
 
                     <TextView
+<<<<<<< HEAD
+=======
+                        android:id="@+id/tvEditDeliveryAvatar"
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                         android:layout_width="56dp"
                         android:layout_height="56dp"
                         android:background="@drawable/bg_avatar_circle"
@@ -82,6 +86,10 @@
                         android:orientation="vertical">
 
                         <TextView
+<<<<<<< HEAD
+=======
+                            android:id="@+id/tvEditDeliveryHeaderName"
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Nguyễn Phú Huy"
@@ -112,7 +120,11 @@
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
+<<<<<<< HEAD
             <!-- Form 4 trường giống ảnh -->
+=======
+            <!-- Form 4 trường -->
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -127,6 +139,10 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:background="#FFFFFF"
+<<<<<<< HEAD
+=======
+                android:inputType="textPersonName"
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                 android:padding="12dp"
                 android:text="Nguyễn Phú Huy"
                 android:textSize="14sp" />
@@ -194,7 +210,11 @@
                 android:layout_marginTop="14dp"
                 android:background="#E6F4EA"
                 android:padding="12dp"
+<<<<<<< HEAD
                 android:text="Mã nhân viên và vai trò do quản trị viên quản lý."
+=======
+                android:text="✓  Mã nhân viên và vai trò do quản trị viên quản lý."
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                 android:textColor="#186744"
                 android:textSize="13sp" />
         </LinearLayout>

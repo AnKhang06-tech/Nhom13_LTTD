@@ -11,9 +11,12 @@ import com.example.baitapcuoiky.ui.customer.ProfileFragment
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class MainActivity : AppCompatActivity() {
+<<<<<<< HEAD
 
     private var pendingMenuGoal: String? = null
 
+=======
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
@@ -46,6 +49,7 @@ class MainActivity : AppCompatActivity() {
         findViewById<BottomNavigationView>(R.id.bottomNav).selectedItemId = itemId
     }
 
+<<<<<<< HEAD
     fun openMenuWithGoal(goal: String) {
         pendingMenuGoal = goal
         openTab(R.id.nav_menu)
@@ -61,3 +65,9 @@ class MainActivity : AppCompatActivity() {
         supportFragmentManager.beginTransaction().replace(R.id.fragmentContainer, f).commit()
     }
 }
+=======
+    private fun show(f: Fragment) {
+        supportFragmentManager.beginTransaction().replace(R.id.fragmentContainer, f).commit()
+    }
+}
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang

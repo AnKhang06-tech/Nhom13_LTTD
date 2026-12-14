@@ -34,7 +34,11 @@
             android:orientation="vertical">
 
             <TextView
+<<<<<<< HEAD
                 android:id="@+id/tvDeliveryOrderCode"
+=======
+                android:id="@+id/tvDetailOrderCode"
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="#NM10248"
@@ -43,7 +47,11 @@
                 android:textStyle="bold" />
 
             <TextView
+<<<<<<< HEAD
                 android:id="@+id/tvDeliveryOrderMeta"
+=======
+                android:id="@+id/tvDetailDateTime"
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="11/10/2026 • 11:05"
@@ -83,7 +91,11 @@
                     android:textStyle="bold" />
 
                 <TextView
+<<<<<<< HEAD
                     android:id="@+id/tvDeliverySlot"
+=======
+                    android:id="@+id/tvDetailSlot"
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignParentEnd="true"
@@ -93,10 +105,14 @@
                     android:textSize="13sp" />
             </RelativeLayout>
 
+<<<<<<< HEAD
             <!-- Khai báo ảnh bản đồ img_map_demo ở đây -->
 
             <!-- Thông tin người nhận -->
             <!-- Thẻ 1: Bản đồ minh họa -->
+=======
+            <!-- Thẻ 1: Tuyến đường giao hàng -->
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="160dp"
@@ -137,7 +153,11 @@
                             android:layout_height="wrap_content"
                             android:paddingHorizontal="10dp"
                             android:paddingVertical="5dp"
+<<<<<<< HEAD
                             android:text="Quận 1 • 2,4 km • Minh họa, không định vị"
+=======
+                            android:text="Quận 1 • 2,4 km • Khoảng 12 phút"
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                             android:textColor="#444444"
                             android:textSize="11sp" />
                     </androidx.cardview.widget.CardView>
@@ -165,7 +185,10 @@
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
+<<<<<<< HEAD
                         <!-- Avatar tròn chữ N -->
+=======
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                         <androidx.cardview.widget.CardView
                             android:layout_width="44dp"
                             android:layout_height="44dp"
@@ -174,7 +197,11 @@
                             app:cardElevation="0dp">
 
                             <TextView
+<<<<<<< HEAD
                                 android:id="@+id/tvDeliveryCustomerInitial"
+=======
+                                android:id="@+id/tvCustomerInitial"
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
                                 android:gravity="center"
@@ -192,7 +219,11 @@
                             android:orientation="vertical">
 
                             <TextView
+<<<<<<< HEAD
                                 android:id="@+id/tvDeliveryCustomerName"
+=======
+                                android:id="@+id/tvCustomerName"
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Nguyễn Minh Nhật"
@@ -201,7 +232,11 @@
                                 android:textStyle="bold" />
 
                             <TextView
+<<<<<<< HEAD
                                 android:id="@+id/tvDeliveryCustomerPhone"
+=======
+                                android:id="@+id/tvCustomerPhone"
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
@@ -211,7 +246,10 @@
                                 android:textStyle="bold" />
                         </LinearLayout>
 
+<<<<<<< HEAD
                         <!-- Icon điện thoại bên phải (nếu chưa có ic_phone thì bro tạo Vector Asset tên ic_phone nhé) -->
+=======
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                         <ImageView
                             android:id="@+id/ivCallCustomer"
                             android:layout_width="36dp"
@@ -225,7 +263,11 @@
                     </LinearLayout>
 
                     <TextView
+<<<<<<< HEAD
                         android:id="@+id/tvDeliveryAddress"
+=======
+                        android:id="@+id/tvCustomerAddress"
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
@@ -234,7 +276,10 @@
                         android:textSize="14sp" />
 
                     <TextView
+<<<<<<< HEAD
                         android:id="@+id/tvDeliveryNote"
+=======
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
@@ -264,16 +309,27 @@
                         android:layout_height="wrap_content">
 
                         <TextView
+<<<<<<< HEAD
                             android:id="@+id/tvDeliveryPaymentLabel"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="3 phần ăn • Tiền mặt"
+=======
+                            android:id="@+id/tvPaymentInfo"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Chi tiết phần ăn • Tiền mặt"
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                             android:textColor="#1A1A1A"
                             android:textSize="15sp"
                             android:textStyle="bold" />
 
                         <TextView
+<<<<<<< HEAD
                             android:id="@+id/tvDeliveryTotalAmount"
+=======
+                            android:id="@+id/tvDetailTotalAmount"
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_alignParentEnd="true"
@@ -284,10 +340,18 @@
                     </RelativeLayout>
 
                     <TextView
+<<<<<<< HEAD
                         android:id="@+id/tvDeliveryItemsSummary"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
+=======
+                        android:id="@+id/tvDetailItems"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:lineSpacingExtra="4dp"
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                         android:text="2 × Cơm gà sả gạo lứt\n1 × Đậu hũ nấm gạo lứt"
                         android:textColor="#333333"
                         android:textSize="14sp" />
@@ -301,7 +365,11 @@
                 android:layout_marginTop="12dp"
                 android:background="#FFF3E0"
                 android:padding="12dp"
+<<<<<<< HEAD
                 android:text="Kiểm tra 3 hộp, sốt để riêng, tem dị ứng đậu phộng. Không mở niêm phong."
+=======
+                android:text="Kiểm tra đủ số hộp, sốt để riêng, tem niêm phong nguyên vẹn trước khi bàn giao."
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
                 android:textColor="#186744"
                 android:textSize="13sp" />
         </LinearLayout>
@@ -315,7 +383,10 @@
         android:orientation="vertical"
         android:padding="16dp">
 
+<<<<<<< HEAD
         <!-- Nút đơn (Bước 1: Nhận đơn -> Bước 2: Bắt đầu giao) -->
+=======
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
         <Button
             android:id="@+id/btnMainAction"
             android:layout_width="match_parent"
@@ -326,7 +397,10 @@
             android:textColor="#FFFFFF"
             android:textSize="16sp" />
 
+<<<<<<< HEAD
         <!-- Cụm 2 nút tách ra ở Bước 3 (mặc định ẩn) -->
+=======
+>>>>>>> origin/GiaoDienApp_KitchenDelivery_Quang
         <LinearLayout
             android:id="@+id/llSplitActions"
             android:layout_width="match_parent"

@@ -342,7 +342,11 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+<<<<<<< HEAD
                             android:text="Đỗ Phú Huy • Nhân viên giao hàng"
+=======
+                            android:text="Nguyễn Phú Huy • Nhân viên giao hàng"
+>>>>>>> origin/GiaoDienApp_Customer_Nhat
                             android:textColor="#18241E"
                             android:textSize="13sp"
                             android:textStyle="bold" />

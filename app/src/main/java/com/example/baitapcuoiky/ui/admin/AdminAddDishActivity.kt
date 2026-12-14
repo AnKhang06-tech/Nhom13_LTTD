@@ -23,6 +23,21 @@ class AdminAddDishActivity : AppCompatActivity() {
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         binding.toolbarAddDish.setNavigationOnClickListener { finish() }
 
+        val goalOptions = arrayOf("Tăng cơ", "Giảm cân", "Ăn chay", "Cân bằng")
+        binding.etAddDishCategory.apply {
+            isFocusable = false
+            isClickable = true
+            setText(goalOptions[0])
+            setOnClickListener {
+                androidx.appcompat.app.AlertDialog.Builder(this@AdminAddDishActivity)
+                    .setTitle("Chọn mục tiêu dinh dưỡng")
+                    .setItems(goalOptions) { _, which ->
+                        setText(goalOptions[which])
+                    }
+                    .show()
+            }
+        }
+
         binding.btnSaveDish.setOnClickListener {
             val name = binding.etAddDishName.text.toString().trim()
             val category = binding.etAddDishCategory.text.toString().trim().ifEmpty { "Cân bằng" }

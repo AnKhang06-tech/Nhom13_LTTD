@@ -36,7 +36,11 @@
             android:textStyle="bold" />
     </LinearLayout>
 
+<<<<<<< HEAD
     <!-- Thanh tìm kiếm & nút Bộ lọc -->
+=======
+    <!-- Thanh tìm kiếm + Nút Clear + Bộ lọc -->
+>>>>>>> origin/GiaoDienApp_Customer_Nhat
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="46dp"
@@ -59,10 +63,31 @@
             android:background="@null"
             android:hint="Tìm món, nguyên liệu..."
             android:imeOptions="actionSearch"
+<<<<<<< HEAD
             android:singleLine="true"
             android:textColor="#18241E"
             android:textSize="13sp" />
 
+=======
+            android:inputType="text"
+            android:maxLines="1"
+            android:textColor="#18241E"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/btnClearSearch"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/bg_banner_mint"
+            android:gravity="center"
+            android:text="✕"
+            android:textColor="#1B5E3A"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+>>>>>>> origin/GiaoDienApp_Customer_Nhat
         <ImageView
             android:id="@+id/btnFilterMenu"
             android:layout_width="28dp"
@@ -112,6 +137,7 @@
             android:textStyle="bold" />
     </LinearLayout>
 
+<<<<<<< HEAD
     <!-- Danh sách món 2 cột -->
     <ScrollView
         android:id="@+id/scrollMenu"
@@ -130,6 +156,20 @@
     </ScrollView>
 
     <!-- Trạng thái không tìm thấy món phù hợp (Màn 06 Không có kết quả) -->
+=======
+    <!-- RecyclerView 2 cột thay thế ScrollView cũ -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvMenuDishes"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginHorizontal="-6dp"
+        android:layout_marginTop="8dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="16dp" />
+
+    <!-- Empty State có icon minh họa -->
+>>>>>>> origin/GiaoDienApp_Customer_Nhat
     <LinearLayout
         android:id="@+id/layoutEmptySearch"
         android:layout_width="match_parent"
@@ -140,9 +180,24 @@
         android:paddingHorizontal="24dp"
         android:visibility="gone">
 
+<<<<<<< HEAD
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+=======
+        <ImageView
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:background="@drawable/bg_banner_mint"
+            android:padding="16dp"
+            android:src="@drawable/ic_search"
+            app:tint="#1B5E3A" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+>>>>>>> origin/GiaoDienApp_Customer_Nhat
             android:text="Chưa tìm thấy món phù hợp"
             android:textColor="#18241E"
             android:textSize="16sp"

@@ -8,12 +8,24 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
+<<<<<<< HEAD
 import com.example.baitapcuoiky.MainActivity
 import com.example.baitapcuoiky.R
+=======
+import androidx.fragment.app.viewModels
+import com.example.baitapcuoiky.MainActivity
+import com.example.baitapcuoiky.R
+import com.example.baitapcuoiky.viewmodel.UserViewModel
+>>>>>>> origin/GiaoDienApp_Customer_Nhat
 import com.google.android.material.button.MaterialButton
 
 class ProfileFragment : Fragment() {
 
+<<<<<<< HEAD
+=======
+    private val userViewModel: UserViewModel by viewModels()
+
+>>>>>>> origin/GiaoDienApp_Customer_Nhat
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View =
         inflater.inflate(R.layout.fragment_profile, container, false)
 
@@ -36,7 +48,33 @@ class ProfileFragment : Fragment() {
             startActivity(Intent(requireContext(), CartActivity::class.java))
         }
 
+<<<<<<< HEAD
         // Xác nhận đăng xuất khỏi NutriMeal (Màn 15 Hồ sơ • Xác nhận)
+=======
+        // Lắng nghe dữ liệu người dùng thật từ bảng users trong Room
+        userViewModel.getUserByEmailLive(CustomerStore.userEmail).observe(viewLifecycleOwner) { user ->
+            val name = user?.name ?: CustomerStore.userName
+            val email = user?.email ?: CustomerStore.userEmail
+            val phone = user?.phone ?: CustomerStore.userPhone
+            val goal = user?.goal ?: CustomerStore.userGoal
+
+            if (user != null) {
+                CustomerStore.userName = user.name
+                CustomerStore.userPhone = user.phone
+                CustomerStore.userGoal = user.goal
+                CustomerStore.userDailyKcalTarget = user.dailyKcalTarget
+                CustomerStore.userAddressDetail = user.addressDetail
+                CustomerStore.userAllergyNote = user.allergyNote
+            }
+
+            val initial = name.trim().substringAfterLast(' ').take(1).uppercase().ifEmpty { "N" }
+            view.findViewById<TextView>(R.id.tvProfileInitial).text = initial
+            view.findViewById<TextView>(R.id.tvProfileName).text = name
+            view.findViewById<TextView>(R.id.tvProfileEmailPhone).text = "$email • $phone"
+            view.findViewById<TextView>(R.id.tvProfileGoalBadge).text = goal
+        }
+
+>>>>>>> origin/GiaoDienApp_Customer_Nhat
         view.findViewById<MaterialButton>(R.id.btnCustomerLogout).setOnClickListener {
             AlertDialog.Builder(requireContext())
                 .setTitle("Đăng xuất khỏi NutriMeal?")
@@ -50,6 +88,7 @@ class ProfileFragment : Fragment() {
                 .show()
         }
     }
+<<<<<<< HEAD
 
     override fun onResume() {
         super.onResume()
@@ -62,4 +101,6 @@ class ProfileFragment : Fragment() {
             v.findViewById<TextView>(R.id.tvProfileGoalBadge).text = CustomerStore.userGoal
         }
     }
+=======
+>>>>>>> origin/GiaoDienApp_Customer_Nhat
 }

@@ -52,6 +52,16 @@ class KitchenOrderDetailFragment : Fragment() {
         orderViewModel.getOrderByCode(orderCode).observe(viewLifecycleOwner) { order ->
             if (order != null) {
                 tvOrderStatus.text = order.status
+                val (textColor, bgColor) = when (order.status) {
+                    "Chờ làm", "Chờ chế biến", "Chờ xác nhận", "Đang chuẩn bị", "Mới đặt" ->
+                        android.graphics.Color.parseColor("#E65100") to android.graphics.Color.parseColor("#FFF3E0")
+                    "Đang làm", "Đang chế biến", "Đang nấu" ->
+                        android.graphics.Color.parseColor("#1565C0") to android.graphics.Color.parseColor("#E3F2FD")
+                    else ->
+                        android.graphics.Color.parseColor("#186744") to android.graphics.Color.parseColor("#E8F5E9")
+                }
+                tvOrderStatus.setTextColor(textColor)
+                tvOrderStatus.setBackgroundColor(bgColor)
                 if (order.status in listOf("Chờ giao hàng", "Đã hoàn tất", "Đang giao", "Đã giao thành công")) {
                     currentStep = 2
                     tvDish1Status.text = "Đã đóng gói"

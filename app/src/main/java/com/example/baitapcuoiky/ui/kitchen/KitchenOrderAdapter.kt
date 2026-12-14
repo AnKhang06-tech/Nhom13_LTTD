@@ -1,5 +1,6 @@
 package com.example.baitapcuoiky.ui.kitchen
 
+import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -39,6 +40,16 @@ class KitchenOrderAdapter(
         val order = orders[position]
         holder.tvOrderId.text = order.id
         holder.tvStatus.text = order.status
+        val (textColor, bgColor) = when (order.status) {
+            "Chờ làm", "Chờ chế biến", "Chờ xác nhận", "Đang chuẩn bị", "Mới đặt" ->
+                Color.parseColor("#E65100") to Color.parseColor("#FFF3E0")
+            "Đang làm", "Đang chế biến", "Đang nấu" ->
+                Color.parseColor("#1565C0") to Color.parseColor("#E3F2FD")
+            else ->
+                Color.parseColor("#186744") to Color.parseColor("#E8F5E9")
+        }
+        holder.tvStatus.setTextColor(textColor)
+        holder.tvStatus.setBackgroundColor(bgColor)
         holder.tvDeadline.text = order.deadline
         holder.tvContent.text = order.content
         holder.llNote.visibility = if (order.hasNote) View.VISIBLE else View.GONE

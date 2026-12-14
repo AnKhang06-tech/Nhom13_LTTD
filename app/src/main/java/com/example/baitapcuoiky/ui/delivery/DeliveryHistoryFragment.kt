@@ -23,6 +23,8 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import android.widget.ProgressBar
+import androidx.core.os.bundleOf
+import androidx.navigation.fragment.findNavController
 
 class DeliveryHistoryFragment : Fragment() {
 
@@ -170,7 +172,12 @@ class DeliveryHistoryFragment : Fragment() {
             rvHistory.visibility = View.VISIBLE
         }
 
-        rvHistory.adapter = DeliveryOrderAdapter(filtered) { }
+        rvHistory.adapter = DeliveryOrderAdapter(filtered) { order ->
+            findNavController().navigate(
+                R.id.deliveryOrderDetailFragment,
+                bundleOf("ORDER_CODE" to order.id)
+            )
+        }
     }
 
     private fun showSlotFilterDialog() {

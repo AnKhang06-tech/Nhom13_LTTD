@@ -116,6 +116,18 @@ class DeliveryOrderDetailFragment : Fragment() {
         orderViewModel.getOrderByCode(orderCode).observe(viewLifecycleOwner) { order ->
             if (order != null) {
                 tvStatus.text = order.status
+                val (textColor, bgColor) = when (order.status) {
+                    "Chờ giao hàng", "Đã hoàn tất", "Chờ nhận", "Sẵn sàng giao" ->
+                        Color.parseColor("#E65100") to Color.parseColor("#FFF3E0")
+                    "Đang giao", "Đang giao hàng" ->
+                        Color.parseColor("#1565C0") to Color.parseColor("#E3F2FD")
+                    "Giao thất bại" ->
+                        Color.parseColor("#C5221F") to Color.parseColor("#FCE8E6")
+                    else ->
+                        Color.parseColor("#186744") to Color.parseColor("#E8F5E9")
+                }
+                tvStatus.setTextColor(textColor)
+                tvStatus.setBackgroundColor(bgColor)
                 currentAddress = order.address
                 view.findViewById<TextView>(R.id.tvDetailSlot)?.text = "Nhận ${order.deliverySlot}"
                 view.findViewById<TextView>(R.id.tvCustomerName)?.text = order.customerName

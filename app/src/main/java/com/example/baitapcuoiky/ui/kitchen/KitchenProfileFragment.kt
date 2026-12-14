@@ -1,5 +1,6 @@
 package com.example.baitapcuoiky.ui.kitchen
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -29,6 +30,10 @@ class KitchenProfileFragment : Fragment() {
         val btnLogout = view.findViewById<Button>(R.id.btnLogout)
         val tvEditProfile = view.findViewById<TextView>(R.id.tvEditProfile)
         val tvHistory = view.findViewById<TextView>(R.id.tvHistory)
+        val tvWorkNotif = view.findViewById<TextView>(R.id.tvWorkNotif)
+        val tvSupport = view.findViewById<TextView>(R.id.tvSupport)
+
+        loadProfileInfo(view)
 
         tvEditProfile?.setOnClickListener {
             findNavController().navigate(R.id.kitchenEditProfileFragment)
@@ -37,6 +42,23 @@ class KitchenProfileFragment : Fragment() {
         tvHistory?.setOnClickListener {
             findNavController().navigate(R.id.kitchenHistoryFragment)
         }
+
+        tvWorkNotif?.setOnClickListener {
+            AlertDialog.Builder(requireContext())
+                .setTitle("Thông báo công việc")
+                .setMessage("Bạn đang bật nhận thông báo đơn mới và cảnh báo dị ứng trong ca sáng (08:00–14:00).")
+                .setPositiveButton("Đóng", null)
+                .show()
+        }
+
+        tvSupport?.setOnClickListener {
+            AlertDialog.Builder(requireContext())
+                .setTitle("Hỗ trợ vận hành")
+                .setMessage("Hotline Quản lý Bếp Quận 1: 1900 6868\nEmail hỗ trợ: support@nutrimeal.vn")
+                .setPositiveButton("Đóng", null)
+                .show()
+        }
+
         view.findViewById<ImageView>(R.id.ivBack)?.setOnClickListener {
             requireActivity().findViewById<BottomNavigationView>(R.id.bottom_nav)?.selectedItemId =
                 R.id.kitchenWorkFragment
@@ -54,5 +76,24 @@ class KitchenProfileFragment : Fragment() {
                 .setNegativeButton("Hủy", null)
                 .show()
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        view?.let { loadProfileInfo(it) }
+    }
+
+    private fun loadProfileInfo(view: View) {
+        val prefs = requireContext().getSharedPreferences("kitchen_profile_prefs", Context.MODE_PRIVATE)
+        val name = prefs.getString("full_name", "Cao Phạm Nhật Quang") ?: "Cao Phạm Nhật Quang"
+        val phone = prefs.getString("phone", "0903 567 890") ?: "0903 567 890"
+        val email = prefs.getString("email", "nhatquang123@gmail.com") ?: "nhatquang123@gmail.com"
+
+        view.findViewById<TextView>(R.id.tvProfileName)?.text = name
+        view.findViewById<TextView>(R.id.tvProfilePhone)?.text = phone
+        view.findViewById<TextView>(R.id.tvProfileEmail)?.text = email
+
+        val initial = name.trim().split(" ").lastOrNull()?.firstOrNull()?.uppercaseChar()?.toString() ?: "Q"
+        view.findViewById<TextView>(R.id.tvAvatar)?.text = initial
     }
 }

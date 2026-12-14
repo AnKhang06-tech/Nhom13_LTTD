@@ -39,6 +39,7 @@ class KitchenWorkFragment : Fragment() {
     private lateinit var tabCooking: TextView
     private lateinit var tabDone: TextView
     private lateinit var tvFilterSlot: TextView
+    private lateinit var tvEmptyState: TextView
 
     private var allEntities: List<OrderEntity> = emptyList()
     private var currentTab = TAB_COOKING
@@ -90,7 +91,7 @@ class KitchenWorkFragment : Fragment() {
 
         rvOrders = view.findViewById(R.id.rvOrders)
         rvOrders.layoutManager = LinearLayoutManager(requireContext())
-
+        tvEmptyState = view.findViewById(R.id.tvEmptyState)
         // 1. Ngày giờ hiện tại
         val now = SimpleDateFormat("dd/MM/yyyy • HH:mm", Locale.getDefault()).format(Date())
         tvCaSub.text = "Bếp Quận 1 • $now"
@@ -180,6 +181,13 @@ class KitchenWorkFragment : Fragment() {
                 R.id.kitchenOrderDetailFragment,
                 bundleOf("ORDER_CODE" to order.id)
             )
+        }
+        if (kitchenOrders.isEmpty()) {
+            tvEmptyState.visibility = View.VISIBLE
+            rvOrders.visibility = View.GONE
+        } else {
+            tvEmptyState.visibility = View.GONE
+            rvOrders.visibility = View.VISIBLE
         }
     }
 

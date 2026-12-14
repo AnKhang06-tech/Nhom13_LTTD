@@ -37,9 +37,6 @@
                     android:textStyle="bold"
                     android:textColor="#333333"
                     android:layout_centerHorizontal="true" />
-
-                <!-- Khai báo ảnh icon chuông ở góc phải ở đây -->
-
             </RelativeLayout>
 
             <androidx.cardview.widget.CardView
@@ -56,7 +53,16 @@
                     android:padding="16dp"
                     android:gravity="center_vertical">
 
-                    <!-- Khai báo ảnh avatar tròn chữ M ở đây -->
+                    <TextView
+                        android:id="@+id/tvEditAvatar"
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:background="@drawable/bg_avatar_circle"
+                        android:gravity="center"
+                        android:text="Q"
+                        android:textColor="#FFFFFF"
+                        android:textSize="24sp"
+                        android:textStyle="bold" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -64,6 +70,7 @@
                         android:orientation="vertical"
                         android:layout_marginStart="16dp">
                         <TextView
+                            android:id="@+id/tvEditHeaderName"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Cao Phạm Nhật Quang"
@@ -98,6 +105,7 @@
                 android:textColor="#757575"
                 android:textSize="14sp" />
             <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilFullName"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
@@ -109,8 +117,10 @@
                 app:boxStrokeWidth="1dp"
                 app:boxStrokeColor="#E0E0E0">
                 <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etFullName"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:inputType="textPersonName"
                     android:text="Cao Phạm Nhật Quang"
                     android:textColor="#333333" />
             </com.google.android.material.textfield.TextInputLayout>
@@ -123,6 +133,7 @@
                 android:textColor="#757575"
                 android:textSize="14sp" />
             <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilPhone"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
@@ -134,6 +145,7 @@
                 app:boxStrokeWidth="1dp"
                 app:boxStrokeColor="#E0E0E0">
                 <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etPhone"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="phone"
@@ -149,6 +161,7 @@
                 android:textColor="#757575"
                 android:textSize="14sp" />
             <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilEmail"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
@@ -160,10 +173,11 @@
                 app:boxStrokeWidth="1dp"
                 app:boxStrokeColor="#E0E0E0">
                 <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etEmail"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="textEmailAddress"
-                    android:text="mai.le@nutrimeal.vn"
+                    android:text="nhatquang123@gmail.com"
                     android:textColor="#333333" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -202,15 +216,12 @@
                 android:orientation="horizontal"
                 android:gravity="center_vertical">
 
-                <!-- Khai báo ảnh icon check tròn viền xanh ở đây -->
-
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Mã nhân viên và vai trò do quản trị viên quản lý."
+                    android:text="✓  Mã nhân viên và vai trò do quản trị viên quản lý."
                     android:textColor="#186744"
-                    android:textSize="12sp"
-                    android:layout_marginStart="8dp" />
+                    android:textSize="12sp" />
             </LinearLayout>
         </LinearLayout>
     </ScrollView>

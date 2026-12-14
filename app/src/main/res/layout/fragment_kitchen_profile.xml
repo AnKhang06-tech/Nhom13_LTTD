@@ -12,7 +12,6 @@
         android:layout_height="wrap_content"
         app:layout_constraintTop_toTopOf="parent">
 
-        <!-- Khai báo ảnh icon back bên trái ở đây -->
         <ImageView
             android:id="@+id/ivBack"
             android:layout_width="24dp"
@@ -29,9 +28,6 @@
             android:textStyle="bold"
             android:textColor="#333333"
             android:layout_centerHorizontal="true" />
-
-        <!-- Khai báo ảnh icon chuông bên phải ở đây -->
-
     </RelativeLayout>
 
     <androidx.cardview.widget.CardView
@@ -51,6 +47,7 @@
             android:gravity="center_vertical">
 
             <TextView
+                android:id="@+id/tvAvatar"
                 android:layout_width="56dp"
                 android:layout_height="56dp"
                 android:background="@drawable/bg_avatar_circle"
@@ -66,6 +63,7 @@
                 android:orientation="vertical"
                 android:layout_marginStart="16dp">
                 <TextView
+                    android:id="@+id/tvProfileName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Cao Phạm Nhật Quang"
@@ -107,12 +105,14 @@
             android:orientation="vertical"
             android:padding="16dp">
             <TextView
+                android:id="@+id/tvProfileEmail"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="nhatquang123@gmail.com"
                 android:textSize="14sp"
                 android:textColor="#757575" />
             <TextView
+                android:id="@+id/tvProfilePhone"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
@@ -169,20 +169,28 @@
                 android:background="?attr/selectableItemBackground" />
 
             <TextView
+                android:id="@+id/tvWorkNotif"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:padding="16dp"
                 android:text="Thông báo công việc"
                 android:textColor="#333333"
-                android:textSize="16sp" />
+                android:textSize="16sp"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?attr/selectableItemBackground" />
 
             <TextView
+                android:id="@+id/tvSupport"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:padding="16dp"
                 android:text="Hỗ trợ vận hành"
                 android:textColor="#333333"
-                android:textSize="16sp" />
+                android:textSize="16sp"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?attr/selectableItemBackground" />
 
         </LinearLayout>
     </androidx.cardview.widget.CardView>

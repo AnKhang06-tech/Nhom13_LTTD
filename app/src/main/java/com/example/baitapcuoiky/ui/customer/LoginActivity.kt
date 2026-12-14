@@ -86,7 +86,11 @@ class LoginActivity : AppCompatActivity() {
                 return@login
             }
             if (user.isBlocked) {
-                tilAccount.error = "Tài khoản này đã bị khóa."
+                val blockedMsg = "Tài khoản của bạn đã bị khóa bởi quản trị viên"
+                tilAccount.error = blockedMsg
+                tvBanner.text = blockedMsg
+                bannerError.visibility = View.VISIBLE
+                Toast.makeText(this, blockedMsg, Toast.LENGTH_LONG).show()
                 return@login
             }
 

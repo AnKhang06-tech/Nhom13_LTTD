@@ -13,6 +13,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.example.baitapcuoiky.R
 import com.example.baitapcuoiky.data.local.entity.MealLogEntity
 import com.example.baitapcuoiky.viewmodel.NutritionViewModel
+import com.google.android.material.button.MaterialButton
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -122,6 +123,39 @@ class NutritionStatsActivity : AppCompatActivity() {
                     Toast.makeText(this, "Đã lưu $name (+$kcal kcal)", Toast.LENGTH_SHORT).show()
                 }
                 .show()
+        }
+
+        setupWaterTracker()
+    }
+
+    private fun setupWaterTracker() {
+        val targetWaterMl = 2000
+        val prefs = getSharedPreferences("water_tracker_prefs", MODE_PRIVATE)
+        val todayKey = "water_ml_" + SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date())
+        var currentWaterMl = prefs.getInt(todayKey, 0)
+
+        val tvWaterStatus = findViewById<TextView>(R.id.tvWaterStatus)
+        val pbWater = findViewById<ProgressBar>(R.id.pbWater).apply { max = targetWaterMl }
+        val btnAddWater = findViewById<MaterialButton>(R.id.btnAddWater)
+        val btnResetWater = findViewById<MaterialButton>(R.id.btnResetWater)
+
+        fun updateWaterUi() {
+            tvWaterStatus.text = "$currentWaterMl / $targetWaterMl ml"
+            pbWater.progress = currentWaterMl.coerceAtMost(targetWaterMl)
+        }
+
+        updateWaterUi()
+
+        btnAddWater.setOnClickListener {
+            currentWaterMl += 250
+            prefs.edit().putInt(todayKey, currentWaterMl).apply()
+            updateWaterUi()
+        }
+
+        btnResetWater.setOnClickListener {
+            currentWaterMl = 0
+            prefs.edit().putInt(todayKey, 0).apply()
+            updateWaterUi()
         }
     }
 }

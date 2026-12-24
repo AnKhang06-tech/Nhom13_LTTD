@@ -1,4 +1,4 @@
-package com.example.baitapcuoiky.ui.kitchen
+﻿package com.example.baitapcuoiky.ui.kitchen
 
 import android.app.AlertDialog
 import android.graphics.Color
@@ -9,7 +9,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.cardview.widget.CardView
-import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
@@ -24,31 +23,11 @@ import java.util.Locale
 
 class KitchenWorkFragment : Fragment() {
 
-    private lateinit var orderViewModel: OrderViewModel
-    private lateinit var rvOrders: RecyclerView
-
-    private lateinit var tvCountPending: TextView
-    private lateinit var tvCountCooking: TextView
-    private lateinit var tvCountDone: TextView
-
-    private lateinit var cardPending: CardView
-    private lateinit var cardCooking: CardView
-    private lateinit var cardDone: CardView
-
-    private lateinit var tabPending: TextView
-    private lateinit var tabCooking: TextView
-    private lateinit var tabDone: TextView
-    private lateinit var tvFilterSlot: TextView
-    private lateinit var tvEmptyState: TextView
-
-    private var allEntities: List<OrderEntity> = emptyList()
-    private var currentTab = TAB_PENDING
-    private var selectedSlot: String? = null
-
     companion object {
         private const val TAB_PENDING = 0
         private const val TAB_COOKING = 1
         private const val TAB_DONE = 2
+        private var lastSelectedTab = TAB_PENDING
 
         private val PENDING_STATUSES = listOf("Chờ làm", "Chờ chế biến", "Chờ xác nhận", "Đang chuẩn bị", "Mới đặt")
         private val COOKING_STATUSES = listOf("Đang làm", "Đang chế biến", "Đang nấu")
@@ -57,6 +36,27 @@ class KitchenWorkFragment : Fragment() {
             "Đã xong", "Chờ giao", "Sẵn sàng giao", "Đã giao", "Hoàn thành"
         )
     }
+
+    private lateinit var orderViewModel: OrderViewModel
+    private lateinit var rvOrders: RecyclerView
+
+    private var tvCountPending: TextView? = null
+    private var tvCountCooking: TextView? = null
+    private var tvCountDone: TextView? = null
+
+    private var cardPending: CardView? = null
+    private var cardCooking: CardView? = null
+    private var cardDone: CardView? = null
+
+    private var tabPending: TextView? = null
+    private var tabCooking: TextView? = null
+    private var tabDone: TextView? = null
+    private var tvFilterSlot: TextView? = null
+    private var tvEmptyState: TextView? = null
+
+    private var allEntities: List<OrderEntity> = emptyList()
+    private var currentTab: Int = TAB_PENDING
+    private var selectedSlot: String? = null
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -67,6 +67,8 @@ class KitchenWorkFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        currentTab = savedInstanceState?.getInt("KEY_CURRENT_TAB", lastSelectedTab) ?: lastSelectedTab
 
         orderViewModel = ViewModelProvider(requireActivity())[OrderViewModel::class.java]
 
@@ -87,54 +89,52 @@ class KitchenWorkFragment : Fragment() {
         val cvFilter = view.findViewById<CardView>(R.id.cvFilter)
 
         val btnNotification = view.findViewById<View>(R.id.btnNotification)
-        val viewNotifDot = view.findViewById<View>(R.id.viewNotifDot)
 
         rvOrders = view.findViewById(R.id.rvOrders)
         rvOrders.layoutManager = LinearLayoutManager(requireContext())
         tvEmptyState = view.findViewById(R.id.tvEmptyState)
-        // 1. Ngày giờ hiện tại
-        val now = SimpleDateFormat("dd/MM/yyyy • HH:mm", Locale.getDefault()).format(Date())
-        tvCaSub.text = "Bếp Quận 1 • $now"
 
-        // 2. Chuyển tab
+        val now = SimpleDateFormat("dd/MM/yyyy • HH:mm", Locale.getDefault()).format(Date())
+        tvCaSub?.text = "Bếp Quận 1 • $now"
+
         val selectPending = View.OnClickListener { switchTab(TAB_PENDING) }
         val selectCooking = View.OnClickListener { switchTab(TAB_COOKING) }
         val selectDone = View.OnClickListener { switchTab(TAB_DONE) }
 
-        tabPending.setOnClickListener(selectPending)
-        cardPending.setOnClickListener(selectPending)
+        tabPending?.setOnClickListener(selectPending)
+        cardPending?.setOnClickListener(selectPending)
 
-        tabCooking.setOnClickListener(selectCooking)
-        cardCooking.setOnClickListener(selectCooking)
+        tabCooking?.setOnClickListener(selectCooking)
+        cardCooking?.setOnClickListener(selectCooking)
 
-        tabDone.setOnClickListener(selectDone)
-        cardDone.setOnClickListener(selectDone)
+        tabDone?.setOnClickListener(selectDone)
+        cardDone?.setOnClickListener(selectDone)
 
-        // 3. Lọc giờ giao & Chuông thông báo
-        cvFilter.setOnClickListener { showSlotFilterDialog() }
-        btnNotification.setOnClickListener { showNotificationsDialog() }
+        cvFilter?.setOnClickListener { showSlotFilterDialog() }
+        btnNotification?.setOnClickListener { showNotificationsDialog() }
 
-        // 4. Lắng nghe Room DB
+        updateTabUI()
+
         orderViewModel.allOrders.observe(viewLifecycleOwner) { entities ->
             allEntities = entities
 
-            val pendingCount = entities.count { it.status in PENDING_STATUSES }
-            val cookingCount = entities.count { it.status in COOKING_STATUSES }
-            val doneCount = entities.count { it.status in DONE_STATUSES }
-
-            tvCountPending.text = String.format(Locale.getDefault(), "%02d", pendingCount)
-            tvCountCooking.text = String.format(Locale.getDefault(), "%02d", cookingCount)
-            tvCountDone.text = String.format(Locale.getDefault(), "%02d", doneCount)
-
-            viewNotifDot.visibility = if (pendingCount > 0 || cookingCount > 0) View.VISIBLE else View.GONE
+            tvCountPending?.text = entities.count { it.status in PENDING_STATUSES }.toString()
+            tvCountCooking?.text = entities.count { it.status in COOKING_STATUSES }.toString()
+            tvCountDone?.text = entities.count { it.status in DONE_STATUSES }.toString()
 
             updateTabUI()
             renderFilteredOrders()
         }
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt("KEY_CURRENT_TAB", currentTab)
+    }
+
     private fun switchTab(tab: Int) {
         currentTab = tab
+        lastSelectedTab = tab
         updateTabUI()
         renderFilteredOrders()
     }
@@ -145,14 +145,16 @@ class KitchenWorkFragment : Fragment() {
         val activeCardBg = Color.parseColor("#E8F5E9")
         val inactiveCardBg = Color.parseColor("#FFFFFF")
 
-        val tabs = listOf(tabPending, tabCooking, tabDone)
-        val cards = listOf(cardPending, cardCooking, cardDone)
+        val tabs: List<TextView?> = listOf(tabPending, tabCooking, tabDone)
+        val cards: List<CardView?> = listOf(cardPending, cardCooking, cardDone)
 
-        tabs.forEachIndexed { index, textView ->
-            val isSelected = index == currentTab
-            textView.setTextColor(if (isSelected) activeColor else inactiveColor)
-            textView.setTypeface(null, if (isSelected) Typeface.BOLD else Typeface.NORMAL)
-            cards[index].setCardBackgroundColor(if (isSelected) activeCardBg else inactiveCardBg)
+        tabs.forEachIndexed { index, textView: TextView? ->
+            if (textView != null) {
+                val isSelected = index == currentTab
+                textView.setTextColor(if (isSelected) activeColor else inactiveColor)
+                textView.setTypeface(null, if (isSelected) Typeface.BOLD else Typeface.NORMAL)
+                cards[index]?.setCardBackgroundColor(if (isSelected) activeCardBg else inactiveCardBg)
+            }
         }
     }
 
@@ -177,16 +179,14 @@ class KitchenWorkFragment : Fragment() {
             }
 
         rvOrders.adapter = KitchenOrderAdapter(kitchenOrders) { order ->
-            findNavController().navigate(
-                R.id.kitchenOrderDetailFragment,
-                bundleOf("ORDER_CODE" to order.id)
-            )
+            val args = Bundle().apply { putString("ORDER_CODE", order.id) }
+            findNavController().navigate(R.id.kitchenOrderDetailFragment, args)
         }
         if (kitchenOrders.isEmpty()) {
-            tvEmptyState.visibility = View.VISIBLE
+            tvEmptyState?.visibility = View.VISIBLE
             rvOrders.visibility = View.GONE
         } else {
-            tvEmptyState.visibility = View.GONE
+            tvEmptyState?.visibility = View.GONE
             rvOrders.visibility = View.VISIBLE
         }
     }
@@ -200,10 +200,10 @@ class KitchenWorkFragment : Fragment() {
             .setItems(options) { _, which ->
                 if (which == 0) {
                     selectedSlot = null
-                    tvFilterSlot.text = "Tất cả khung giờ"
+                    tvFilterSlot?.text = "Tất cả khung giờ"
                 } else {
                     selectedSlot = options[which]
-                    tvFilterSlot.text = options[which]
+                    tvFilterSlot?.text = options[which]
                 }
                 renderFilteredOrders()
             }

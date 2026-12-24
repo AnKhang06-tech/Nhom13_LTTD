@@ -1,4 +1,4 @@
-package com.example.baitapcuoiky.ui.kitchen
+﻿package com.example.baitapcuoiky.ui.kitchen
 
 import android.app.AlertDialog
 import android.graphics.Color
@@ -10,7 +10,6 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.cardview.widget.CardView
-import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
@@ -29,21 +28,26 @@ class KitchenHistoryFragment : Fragment() {
 
     private lateinit var orderViewModel: OrderViewModel
     private lateinit var rvHistoryOrders: RecyclerView
-    private lateinit var tvEmptyHistory: TextView
-    private lateinit var tvSelectedTime: TextView
-    private lateinit var tvTabCompleted: TextView
-    private lateinit var tvTabAllShifts: TextView
-    private lateinit var tvSummaryDetail: TextView
+    private var tvEmptyHistory: TextView? = null
+    private var tvSelectedTime: TextView? = null
+    private var tvTabCompleted: TextView? = null
+    private var tvTabAllShifts: TextView? = null
+    private var tvSummaryDetail: TextView? = null
 
-    private var completedEntities: List<OrderEntity> = emptyList()
+    private var allHistoryEntities: List<OrderEntity> = emptyList()
     private var selectedSlot: String? = null
     private var todayStr: String = ""
+    private var isCompletedOnlyTab = true
 
     companion object {
-        private val HISTORY_STATUSES = listOf(
-            "Chờ giao hàng", "Đang giao", "Đã hoàn tất", "Đã giao thành công",
-            "Đã xong", "Hoàn thành"
+        private val COMPLETED_STATUSES = listOf(
+            "Chờ giao hàng", "Đã hoàn tất", "Đang giao", "Đã giao thành công",
+            "Đã xong", "Hoàn thành", "Chờ giao", "Sẵn sàng giao", "Đã giao"
         )
+        private val FAILED_STATUSES = listOf(
+            "Giao thất bại", "Hủy", "Đã hủy", "Thất bại"
+        )
+        private val ALL_HISTORY_STATUSES = COMPLETED_STATUSES + FAILED_STATUSES
     }
 
     override fun onCreateView(
@@ -66,10 +70,9 @@ class KitchenHistoryFragment : Fragment() {
         tvTabCompleted = view.findViewById(R.id.tvTabCompleted)
         tvTabAllShifts = view.findViewById(R.id.tvTabAllShifts)
         tvSummaryDetail = view.findViewById(R.id.tvSummaryDetail)
-        val cvTimePicker = view.findViewById<CardView>(R.id.cvTimePicker)
 
         todayStr = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(Date())
-        tvSelectedTime.text = "$todayStr • Tất cả ca"
+        tvSelectedTime?.text = "$todayStr • Tất cả ca"
 
         view.findViewById<ImageView>(R.id.ivBack)?.setOnClickListener {
             if (!findNavController().popBackStack()) {
@@ -78,79 +81,90 @@ class KitchenHistoryFragment : Fragment() {
             }
         }
 
-        cvTimePicker.setOnClickListener { showShiftFilterDialog() }
+        view.findViewById<CardView>(R.id.cvTimePicker)?.setOnClickListener { showShiftFilterDialog() }
 
-        tvTabCompleted.setOnClickListener {
-            updateTabStyle(isAllShifts = false)
+        tvTabCompleted?.setOnClickListener {
+            isCompletedOnlyTab = true
+            updateTabStyle()
             renderHistory()
         }
 
-        tvTabAllShifts.setOnClickListener {
-            selectedSlot = null
-            tvSelectedTime.text = "$todayStr • Tất cả ca"
-            updateTabStyle(isAllShifts = true)
+        tvTabAllShifts?.setOnClickListener {
+            isCompletedOnlyTab = false
+            updateTabStyle()
             renderHistory()
         }
 
         orderViewModel.allOrders.observe(viewLifecycleOwner) { entities ->
-            completedEntities = entities.filter { it.status in HISTORY_STATUSES }
-            tvTabCompleted.text = "Hoàn tất (${completedEntities.size})"
+            allHistoryEntities = entities.filter { it.status in ALL_HISTORY_STATUSES }
+
+            val completedCount = allHistoryEntities.count { it.status in COMPLETED_STATUSES }
+            val allCount = allHistoryEntities.size
+
+            tvTabCompleted?.text = "Hoàn tất ($completedCount)"
+            tvTabAllShifts?.text = "Tất cả đơn ($allCount)"
+
+            updateTabStyle()
             renderHistory()
 
-            val totalOrders = entities.size
-            val doneCount = completedEntities.size
-            val rate = if (totalOrders > 0) (doneCount * 100) / totalOrders else 0
-
+            val rate = if (allCount > 0) (completedCount * 100) / allCount else 0
             view.findViewById<TextView>(R.id.tvSummaryTitle)?.text = "$rate% hoàn tất đúng tiến độ"
             view.findViewById<ProgressBar>(R.id.pbKitchenPerformance)?.progress = rate
-            view.findViewById<TextView>(R.id.tvSummaryDetail)?.text = if (totalOrders > 0) {
-                "$doneCount/$totalOrders đơn hoàn tất • ${if (rate >= 80) "Đạt chuẩn ca bếp" else "Đang xử lý đơn tồn"}"
+            view.findViewById<TextView>(R.id.tvSummaryDetail)?.text = if (allCount > 0) {
+                "$completedCount/$allCount đơn giao thành công • ${if (rate >= 80) "Đạt chuẩn ca bếp" else "Có đơn giao thất bại"}"
             } else {
                 "Chưa có đơn hàng nào trong ca."
             }
         }
     }
 
-    private fun updateTabStyle(isAllShifts: Boolean) {
+    private fun updateTabStyle() {
         val activeText = Color.parseColor("#186744")
         val inactiveText = Color.parseColor("#9E9E9E")
         val activeBg = Color.parseColor("#E8F5E9")
 
-        if (isAllShifts) {
-            tvTabAllShifts.setTextColor(activeText)
-            tvTabAllShifts.setTypeface(null, Typeface.BOLD)
-            tvTabAllShifts.setBackgroundColor(activeBg)
+        if (isCompletedOnlyTab) {
+            tvTabCompleted?.setTextColor(activeText)
+            tvTabCompleted?.setTypeface(null, Typeface.BOLD)
+            tvTabCompleted?.setBackgroundColor(activeBg)
 
-            tvTabCompleted.setTextColor(inactiveText)
-            tvTabCompleted.setTypeface(null, Typeface.NORMAL)
-            tvTabCompleted.setBackgroundColor(Color.TRANSPARENT)
+            tvTabAllShifts?.setTextColor(inactiveText)
+            tvTabAllShifts?.setTypeface(null, Typeface.NORMAL)
+            tvTabAllShifts?.setBackgroundColor(Color.TRANSPARENT)
         } else {
-            tvTabCompleted.setTextColor(activeText)
-            tvTabCompleted.setTypeface(null, Typeface.BOLD)
-            tvTabCompleted.setBackgroundColor(activeBg)
+            tvTabAllShifts?.setTextColor(activeText)
+            tvTabAllShifts?.setTypeface(null, Typeface.BOLD)
+            tvTabAllShifts?.setBackgroundColor(activeBg)
 
-            tvTabAllShifts.setTextColor(inactiveText)
-            tvTabAllShifts.setTypeface(null, Typeface.NORMAL)
-            tvTabAllShifts.setBackgroundColor(Color.TRANSPARENT)
+            tvTabCompleted?.setTextColor(inactiveText)
+            tvTabCompleted?.setTypeface(null, Typeface.NORMAL)
+            tvTabCompleted?.setBackgroundColor(Color.TRANSPARENT)
         }
     }
 
     private fun renderHistory() {
-        val filtered = completedEntities.filter {
+        val baseList = if (isCompletedOnlyTab) {
+            allHistoryEntities.filter { it.status in COMPLETED_STATUSES }
+        } else {
+            allHistoryEntities
+        }
+
+        val filtered = baseList.filter {
             selectedSlot == null || it.deliverySlot == selectedSlot
         }
 
-        tvSummaryDetail.text = if (filtered.isEmpty()) {
-            "Chưa có đơn hoàn tất trong mục đang chọn."
+        tvSummaryDetail?.text = if (filtered.isEmpty()) {
+            "Chưa có đơn hàng trong mục đang chọn."
         } else {
-            "${filtered.size} đơn hoàn tất • Thời gian trung bình 24 phút/đơn."
+            val doneNum = filtered.count { it.status in COMPLETED_STATUSES }
+            "${filtered.size} đơn trong danh sách ($doneNum hoàn tất thành công)."
         }
 
         if (filtered.isEmpty()) {
-            tvEmptyHistory.visibility = View.VISIBLE
+            tvEmptyHistory?.visibility = View.VISIBLE
             rvHistoryOrders.visibility = View.GONE
         } else {
-            tvEmptyHistory.visibility = View.GONE
+            tvEmptyHistory?.visibility = View.GONE
             rvHistoryOrders.visibility = View.VISIBLE
         }
 
@@ -165,15 +179,13 @@ class KitchenHistoryFragment : Fragment() {
         }
 
         rvHistoryOrders.adapter = KitchenOrderAdapter(historyOrders) { order ->
-            findNavController().navigate(
-                R.id.kitchenOrderDetailFragment,
-                bundleOf("ORDER_CODE" to order.id)
-            )
+            val args = Bundle().apply { putString("ORDER_CODE", order.id) }
+            findNavController().navigate(R.id.kitchenOrderDetailFragment, args)
         }
     }
 
     private fun showShiftFilterDialog() {
-        val slots = completedEntities.map { it.deliverySlot }.distinct().filter { it.isNotBlank() }
+        val slots = allHistoryEntities.map { it.deliverySlot }.distinct().filter { it.isNotBlank() }
         val options = arrayOf("Tất cả ca") + slots.toTypedArray()
 
         AlertDialog.Builder(requireContext())
@@ -181,12 +193,10 @@ class KitchenHistoryFragment : Fragment() {
             .setItems(options) { _, which ->
                 if (which == 0) {
                     selectedSlot = null
-                    tvSelectedTime.text = "$todayStr • Tất cả ca"
-                    updateTabStyle(isAllShifts = true)
+                    tvSelectedTime?.text = "$todayStr • Tất cả ca"
                 } else {
                     selectedSlot = options[which]
-                    tvSelectedTime.text = "$todayStr • ${options[which]}"
-                    updateTabStyle(isAllShifts = false)
+                    tvSelectedTime?.text = "$todayStr • ${options[which]}"
                 }
                 renderHistory()
             }

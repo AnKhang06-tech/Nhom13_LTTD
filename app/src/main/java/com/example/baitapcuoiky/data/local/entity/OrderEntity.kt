@@ -17,6 +17,7 @@ data class OrderEntity(
     val paymentMethod: String,
     val customerName: String = CustomerStore.userName,
     val customerPhone: String = CustomerStore.userPhone,
+    val note: String = "",
     val createdAt: Long = System.currentTimeMillis()
 )
 

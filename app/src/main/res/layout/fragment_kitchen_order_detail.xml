@@ -37,6 +37,7 @@
                     android:layout_centerHorizontal="true"
                     android:gravity="center">
                     <TextView
+                        android:id="@+id/tvKitchenOrderCode"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="#NM10248"
@@ -44,14 +45,13 @@
                         android:textStyle="bold"
                         android:textColor="#333333" />
                     <TextView
+                        android:id="@+id/tvKitchenOrderMeta"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Nhật • Nhận 11:30–11:45 • 10:18"
                         android:textSize="12sp"
                         android:textColor="#757575" />
                 </LinearLayout>
-
-                <!-- Khai báo ảnh icon chuông ở góc phải ở đây -->
 
             </RelativeLayout>
 
@@ -60,16 +60,17 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp">
                 <TextView
+                    android:id="@+id/tvOrderStatus"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Sẵn sàng bắt đầu"
-                    android:id="@+id/tvOrderStatus"
                     android:textSize="12sp"
                     android:textColor="#186744"
                     android:background="#E8F5E9"
                     android:paddingHorizontal="8dp"
                     android:paddingVertical="4dp" />
                 <TextView
+                    android:id="@+id/tvKitchenDeadline"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Bàn giao trước 11:10"
@@ -86,8 +87,6 @@
                 android:background="#FFF3E0"
                 android:padding="16dp"
                 android:orientation="horizontal">
-
-                <!-- Khai báo ảnh icon warning cam ở đây -->
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -125,6 +124,7 @@
                         android:orientation="vertical"
                         android:layout_marginStart="12dp">
                         <TextView
+                            android:id="@+id/tvDish1Title"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Cơm gà sả gạo lứt"
@@ -132,17 +132,18 @@
                             android:textStyle="bold"
                             android:textColor="#333333" />
                         <TextView
+                            android:id="@+id/tvDish1Sub"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="2 phần • 150g gà/phần"
                             android:textSize="12sp"
                             android:textColor="#757575" />
                         <TextView
+                            android:id="@+id/tvDish1Status"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
                             android:text="Chờ bắt đầu"
-                            android:id="@+id/tvDish1Status"
                             android:textSize="10sp"
                             android:textColor="#186744"
                             android:background="#E8F5E9"
@@ -153,6 +154,7 @@
             </androidx.cardview.widget.CardView>
 
             <androidx.cardview.widget.CardView
+                android:id="@+id/cardKitchenDish2"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
@@ -179,6 +181,7 @@
                         android:orientation="vertical"
                         android:layout_marginStart="12dp">
                         <TextView
+                            android:id="@+id/tvDish2Title"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Đậu hũ nấm gạo lứt"
@@ -186,17 +189,18 @@
                             android:textStyle="bold"
                             android:textColor="#333333" />
                         <TextView
+                            android:id="@+id/tvDish2Sub"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="1 phần • Khẩu phần tiêu chuẩn"
                             android:textSize="12sp"
                             android:textColor="#757575" />
                         <TextView
+                            android:id="@+id/tvDish2Status"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
                             android:text="Chờ bắt đầu"
-                            android:id="@+id/tvDish2Status"
                             android:textSize="10sp"
                             android:textColor="#186744"
                             android:background="#E8F5E9"
@@ -221,6 +225,7 @@
                     android:textStyle="bold"
                     android:textSize="14sp" />
                 <TextView
+                    android:id="@+id/tvKitchenNote"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"

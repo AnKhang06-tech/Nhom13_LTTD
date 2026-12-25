@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
     android:background="#FCFCFA">
 
     <ScrollView
@@ -52,8 +53,6 @@
                         android:textColor="#757575" />
                 </LinearLayout>
 
-                <!-- Khai báo ảnh icon chuông ở góc phải ở đây -->
-
             </RelativeLayout>
 
             <RelativeLayout
@@ -61,10 +60,10 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp">
                 <TextView
+                    android:id="@+id/tvOrderStatus"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Sẵn sàng bắt đầu"
-                    android:id="@+id/tvOrderStatus"
                     android:textSize="12sp"
                     android:textColor="#186744"
                     android:background="#E8F5E9"
@@ -88,8 +87,6 @@
                 android:background="#FFF3E0"
                 android:padding="16dp"
                 android:orientation="horizontal">
-
-                <!-- Khai báo ảnh icon warning cam ở đây -->
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -143,11 +140,11 @@
                             android:textSize="12sp"
                             android:textColor="#757575" />
                         <TextView
+                            android:id="@+id/tvDish1Status"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
                             android:text="Chờ bắt đầu"
-                            android:id="@+id/tvDish1Status"
                             android:textSize="10sp"
                             android:textColor="#186744"
                             android:background="#E8F5E9"
@@ -200,11 +197,11 @@
                             android:textSize="12sp"
                             android:textColor="#757575" />
                         <TextView
+                            android:id="@+id/tvDish2Status"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
                             android:text="Chờ bắt đầu"
-                            android:id="@+id/tvDish2Status"
                             android:textSize="10sp"
                             android:textColor="#186744"
                             android:background="#E8F5E9"

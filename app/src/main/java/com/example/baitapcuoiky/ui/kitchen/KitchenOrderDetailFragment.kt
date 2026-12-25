@@ -1,5 +1,7 @@
 package com.example.baitapcuoiky.ui.kitchen
 
+import android.app.AlertDialog
+import android.graphics.Color
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -16,9 +18,16 @@ import com.example.baitapcuoiky.viewmodel.OrderViewModel
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import android.app.AlertDialog
 
 class KitchenOrderDetailFragment : Fragment() {
+
+    companion object {
+        private val DONE_STATUSES = listOf(
+            "Chờ giao hàng", "Đã hoàn tất", "Đang giao", "Đã giao thành công",
+            "Đã xong", "Chờ giao", "Sẵn sàng giao", "Đã giao", "Hoàn thành"
+        )
+        private val COOKING_STATUSES = listOf("Đang làm", "Đang chế biến", "Đang nấu")
+    }
 
     private var currentStep = 0
     private lateinit var orderViewModel: OrderViewModel
@@ -60,68 +69,72 @@ class KitchenOrderDetailFragment : Fragment() {
 
         orderViewModel.getOrderByCode(orderCode).observe(viewLifecycleOwner) { order ->
             if (order != null) {
-                tvKitchenOrderCode.text = order.orderCode
-                tvKitchenOrderMeta.text = "${order.customerName} • Nhận ${order.deliverySlot}"
-                tvKitchenDeadline.text = "Khung giờ ${order.deliverySlot}"
-                tvOrderStatus.text = order.status
+                tvKitchenOrderCode?.text = order.orderCode
+                tvKitchenOrderMeta?.text = "${order.customerName} • Nhận ${order.deliverySlot}"
+                tvKitchenDeadline?.text = "Khung giờ ${order.deliverySlot}"
+                tvOrderStatus?.text = order.status
+
                 val (textColor, bgColor) = when (order.status) {
                     "Chờ làm", "Chờ chế biến", "Chờ xác nhận", "Đang chuẩn bị", "Mới đặt" ->
-                        android.graphics.Color.parseColor("#E65100") to android.graphics.Color.parseColor("#FFF3E0")
+                        Color.parseColor("#E65100") to Color.parseColor("#FFF3E0")
                     "Đang làm", "Đang chế biến", "Đang nấu" ->
-                        android.graphics.Color.parseColor("#1565C0") to android.graphics.Color.parseColor("#E3F2FD")
+                        Color.parseColor("#1565C0") to Color.parseColor("#E3F2FD")
                     else ->
-                        android.graphics.Color.parseColor("#186744") to android.graphics.Color.parseColor("#E8F5E9")
+                        Color.parseColor("#186744") to Color.parseColor("#E8F5E9")
                 }
-                tvOrderStatus.setTextColor(textColor)
-                tvOrderStatus.setBackgroundColor(bgColor)
+                tvOrderStatus?.setTextColor(textColor)
+                tvOrderStatus?.setBackgroundColor(bgColor)
 
-                tvKitchenNote.text = order.note.ifEmpty { "Chuẩn bị đúng khẩu phần, đóng gói kín." }
+                tvKitchenNote?.text = order.note.ifEmpty { "Chuẩn bị đúng khẩu phần, đóng gói kín." }
 
                 val lines = order.itemsSummary.split("\n").filter { it.isNotBlank() }
                 if (lines.isNotEmpty()) {
-                    tvDish1Title.text = lines[0]
-                    tvDish1Sub.text = "Khẩu phần theo đơn ${order.orderCode}"
+                    tvDish1Title?.text = lines[0]
+                    tvDish1Sub?.text = "Khẩu phần theo đơn ${order.orderCode}"
                 }
                 if (lines.size >= 2) {
-                    cardDish2.visibility = View.VISIBLE
-                    tvDish2Title.text = lines.drop(1).joinToString(" • ")
-                    tvDish2Sub.text = "Kèm đơn ${order.orderCode}"
+                    cardDish2?.visibility = View.VISIBLE
+                    tvDish2Title?.text = lines.drop(1).joinToString(" • ")
+                    tvDish2Sub?.text = "Kèm đơn ${order.orderCode}"
                 } else {
-                    cardDish2.visibility = View.GONE
+                    cardDish2?.visibility = View.GONE
                 }
 
-                when (order.status) {
-                    "Đang chế biến", "Đang chuẩn bị" -> {
-                        currentStep = 1
-                        tvDish1Status.text = "Đang nấu"
-                        tvDish2Status.text = "Đang nấu"
-                        btnAction.text = "Hoàn thành món ăn"
-                    }
-                    "Chờ giao hàng", "Đã hoàn tất", "Đang giao", "Đã giao thành công" -> {
+                when {
+                    order.status in DONE_STATUSES -> {
                         currentStep = 2
-                        tvDish1Status.text = "Đã đóng gói"
-                        tvDish2Status.text = "Đã đóng gói"
-                        cbCheck1.isChecked = true
-                        cbCheck2.isChecked = true
-                        cbCheck3.isChecked = true
-                        btnAction.text = "Đã bàn giao cho giao hàng"
+                        tvDish1Status?.text = "Đã đóng gói"
+                        tvDish2Status?.text = "Đã đóng gói"
+                        cbCheck1?.isChecked = true
+                        cbCheck2?.isChecked = true
+                        cbCheck3?.isChecked = true
+                        cbCheck1?.isEnabled = false
+                        cbCheck2?.isEnabled = false
+                        cbCheck3?.isEnabled = false
+                        btnAction?.text = "Đã hoàn tất (Quay lại)"
+                    }
+                    order.status in COOKING_STATUSES -> {
+                        currentStep = 1
+                        tvDish1Status?.text = "Đang nấu"
+                        tvDish2Status?.text = "Đang nấu"
+                        btnAction?.text = "Hoàn thành món ăn"
                     }
                     else -> {
                         currentStep = 0
-                        tvDish1Status.text = "Chờ bắt đầu"
-                        tvDish2Status.text = "Chờ bắt đầu"
-                        btnAction.text = "Bắt đầu chế biến"
+                        tvDish1Status?.text = "Chờ bắt đầu"
+                        tvDish2Status?.text = "Chờ bắt đầu"
+                        btnAction?.text = "Bắt đầu chế biến"
                     }
                 }
             }
         }
 
-        btnAction.setOnClickListener {
+        btnAction?.setOnClickListener {
             when (currentStep) {
                 0 -> {
-                    tvOrderStatus.text = "Đang chế biến"
-                    tvDish1Status.text = "Đang nấu"
-                    tvDish2Status.text = "Đang nấu"
+                    tvOrderStatus?.text = "Đang chế biến"
+                    tvDish1Status?.text = "Đang nấu"
+                    tvDish2Status?.text = "Đang nấu"
                     btnAction.text = "Hoàn thành món ăn"
                     orderViewModel.updateOrderStatus(orderCode, "Đang chế biến")
                     currentStep = 1
@@ -131,16 +144,16 @@ class KitchenOrderDetailFragment : Fragment() {
                         .setTitle("Xác nhận hoàn thành")
                         .setMessage("Xác nhận đã chế biến xong và đóng gói đơn $orderCode để chuyển cho bộ phận giao hàng?")
                         .setPositiveButton("Hoàn thành") { _, _ ->
-                            tvOrderStatus.text = "Chờ giao hàng"
-                            tvDish1Status.text = "Đã đóng gói"
-                            tvDish2Status.text = "Đã đóng gói"
-                            cbCheck1.isChecked = true
-                            cbCheck2.isChecked = true
-                            cbCheck3.isChecked = true
+                            tvOrderStatus?.text = "Chờ giao hàng"
+                            tvDish1Status?.text = "Đã đóng gói"
+                            tvDish2Status?.text = "Đã đóng gói"
+                            cbCheck1?.isChecked = true
+                            cbCheck2?.isChecked = true
+                            cbCheck3?.isChecked = true
 
                             val timeNow = SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date())
-                            tvCompletedTime.text = "Hoàn tất lúc $timeNow"
-                            tvCompletedTime.visibility = View.VISIBLE
+                            tvCompletedTime?.text = "Hoàn tất lúc $timeNow"
+                            tvCompletedTime?.visibility = View.VISIBLE
 
                             btnAction.text = "Đã bàn giao cho giao hàng"
                             orderViewModel.updateOrderStatus(orderCode, "Chờ giao hàng")

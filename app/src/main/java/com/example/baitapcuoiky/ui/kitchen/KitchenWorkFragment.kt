@@ -23,6 +23,20 @@ import java.util.Locale
 
 class KitchenWorkFragment : Fragment() {
 
+    companion object {
+        private const val TAB_PENDING = 0
+        private const val TAB_COOKING = 1
+        private const val TAB_DONE = 2
+        private var lastSelectedTab = TAB_PENDING
+
+        private val PENDING_STATUSES = listOf("Chờ làm", "Chờ chế biến", "Chờ xác nhận", "Đang chuẩn bị", "Mới đặt")
+        private val COOKING_STATUSES = listOf("Đang làm", "Đang chế biến", "Đang nấu")
+        private val DONE_STATUSES = listOf(
+            "Chờ giao hàng", "Đã hoàn tất", "Đang giao", "Đã giao thành công",
+            "Đã xong", "Chờ giao", "Sẵn sàng giao", "Đã giao", "Hoàn thành"
+        )
+    }
+
     private lateinit var orderViewModel: OrderViewModel
     private lateinit var rvOrders: RecyclerView
 
@@ -41,21 +55,8 @@ class KitchenWorkFragment : Fragment() {
     private var tvEmptyState: TextView? = null
 
     private var allEntities: List<OrderEntity> = emptyList()
-    private var currentTab = TAB_PENDING
+    private var currentTab: Int = TAB_PENDING
     private var selectedSlot: String? = null
-
-    companion object {
-        private const val TAB_PENDING = 0
-        private const val TAB_COOKING = 1
-        private const val TAB_DONE = 2
-
-        private val PENDING_STATUSES = listOf("Chờ làm", "Chờ chế biến", "Chờ xác nhận", "Đang chuẩn bị", "Mới đặt")
-        private val COOKING_STATUSES = listOf("Đang làm", "Đang chế biến", "Đang nấu")
-        private val DONE_STATUSES = listOf(
-            "Chờ giao hàng", "Đã hoàn tất", "Đang giao", "Đã giao thành công",
-            "Đã xong", "Chờ giao", "Sẵn sàng giao", "Đã giao", "Hoàn thành"
-        )
-    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -66,6 +67,8 @@ class KitchenWorkFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        currentTab = savedInstanceState?.getInt("KEY_CURRENT_TAB", lastSelectedTab) ?: lastSelectedTab
 
         orderViewModel = ViewModelProvider(requireActivity())[OrderViewModel::class.java]
 
@@ -110,6 +113,8 @@ class KitchenWorkFragment : Fragment() {
         cvFilter?.setOnClickListener { showSlotFilterDialog() }
         btnNotification?.setOnClickListener { showNotificationsDialog() }
 
+        updateTabUI()
+
         orderViewModel.allOrders.observe(viewLifecycleOwner) { entities ->
             allEntities = entities
 
@@ -117,12 +122,19 @@ class KitchenWorkFragment : Fragment() {
             tvCountCooking?.text = entities.count { it.status in COOKING_STATUSES }.toString()
             tvCountDone?.text = entities.count { it.status in DONE_STATUSES }.toString()
 
+            updateTabUI()
             renderFilteredOrders()
         }
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt("KEY_CURRENT_TAB", currentTab)
+    }
+
     private fun switchTab(tab: Int) {
         currentTab = tab
+        lastSelectedTab = tab
         updateTabUI()
         renderFilteredOrders()
     }
@@ -133,10 +145,10 @@ class KitchenWorkFragment : Fragment() {
         val activeCardBg = Color.parseColor("#E8F5E9")
         val inactiveCardBg = Color.parseColor("#FFFFFF")
 
-        val tabs = listOf(tabPending, tabCooking, tabDone)
-        val cards = listOf(cardPending, cardCooking, cardDone)
+        val tabs: List<TextView?> = listOf(tabPending, tabCooking, tabDone)
+        val cards: List<CardView?> = listOf(cardPending, cardCooking, cardDone)
 
-        tabs.forEachIndexed { index, textView ->
+        tabs.forEachIndexed { index, textView: TextView? ->
             if (textView != null) {
                 val isSelected = index == currentTab
                 textView.setTextColor(if (isSelected) activeColor else inactiveColor)

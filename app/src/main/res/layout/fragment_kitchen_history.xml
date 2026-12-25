@@ -4,6 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FCFCFA"
+    android:fitsSystemWindows="true"
     android:padding="20dp">
 
     <RelativeLayout
@@ -84,12 +85,12 @@
             android:background="#E8F5E9"
             android:paddingHorizontal="12dp"
             android:paddingVertical="6dp"
-            android:layout_marginEnd="16dp" />
+            android:layout_marginEnd="12dp" />
         <TextView
             android:id="@+id/tvTabAllShifts"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Tất cả ca"
+            android:text="Tất cả đơn (0)"
             android:textColor="#9E9E9E"
             android:textSize="14sp"
             android:paddingHorizontal="12dp"

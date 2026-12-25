@@ -52,6 +52,7 @@ class DeliveryWorkFragment : Fragment() {
     private var currentFilter = "WAITING"
 
     companion object {
+        private var lastSelectedFilter = "WAITING"
         private val WAITING_STATUSES = listOf("Chờ giao hàng", "Đã hoàn tất", "Chờ nhận", "Sẵn sàng giao", "Đang chế biến")
         private val DELIVERING_STATUSES = listOf("Đang giao", "Đang giao hàng")
         private val DELIVERED_STATUSES = listOf("Đã giao thành công", "Đã giao", "Hoàn thành")
@@ -66,6 +67,8 @@ class DeliveryWorkFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        currentFilter = savedInstanceState?.getString("KEY_CURRENT_FILTER", lastSelectedFilter) ?: lastSelectedFilter
 
         orderViewModel = ViewModelProvider(requireActivity())[OrderViewModel::class.java]
 
@@ -107,6 +110,7 @@ class DeliveryWorkFragment : Fragment() {
 
         val selectFilter: (String) -> Unit = { filter ->
             currentFilter = filter
+            lastSelectedFilter = filter
             updateFilterStyles()
             renderFilteredDeliveries()
         }
@@ -120,6 +124,8 @@ class DeliveryWorkFragment : Fragment() {
         cardDelivered?.setOnClickListener { selectFilter("DELIVERED") }
         tabWorkDone?.setOnClickListener { selectFilter("DELIVERED") }
 
+        updateFilterStyles()
+
         orderViewModel.allOrders.observe(viewLifecycleOwner) { entities ->
             allEntities = entities
 
@@ -127,8 +133,14 @@ class DeliveryWorkFragment : Fragment() {
             tvCountDelivering?.text = entities.count { it.status in DELIVERING_STATUSES }.toString()
             tvCountDelivered?.text = entities.count { it.status in DELIVERED_STATUSES }.toString()
 
+            updateFilterStyles()
             renderFilteredDeliveries()
         }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString("KEY_CURRENT_FILTER", currentFilter)
     }
 
     private fun loadWeatherBanner(view: View) {

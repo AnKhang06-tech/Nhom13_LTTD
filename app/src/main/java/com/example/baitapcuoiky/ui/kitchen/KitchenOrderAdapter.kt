@@ -28,6 +28,7 @@ class KitchenOrderAdapter(
         val tvDeadline: TextView = view.findViewById(R.id.tvDeadline)
         val tvContent: TextView = view.findViewById(R.id.tvContent)
         val llNote: LinearLayout = view.findViewById(R.id.llNote)
+        val tvActionText: TextView = view.findViewById(R.id.tvActionText)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): OrderViewHolder {
@@ -45,6 +46,8 @@ class KitchenOrderAdapter(
                 Color.parseColor("#E65100") to Color.parseColor("#FFF3E0")
             "Đang làm", "Đang chế biến", "Đang nấu" ->
                 Color.parseColor("#1565C0") to Color.parseColor("#E3F2FD")
+            "Giao thất bại", "Hủy", "Đã hủy", "Thất bại" ->
+                Color.parseColor("#C5221F") to Color.parseColor("#FCE8E6")
             else ->
                 Color.parseColor("#186744") to Color.parseColor("#E8F5E9")
         }
@@ -53,6 +56,13 @@ class KitchenOrderAdapter(
         holder.tvDeadline.text = order.deadline
         holder.tvContent.text = order.content
         holder.llNote.visibility = if (order.hasNote) View.VISIBLE else View.GONE
+
+        holder.tvActionText.text = when (order.status) {
+            "Chờ làm", "Chờ chế biến", "Chờ xác nhận", "Đang chuẩn bị", "Mới đặt" ->
+                "Xem đơn & bắt đầu →"
+            else ->
+                "Xem đơn →"
+        }
 
         holder.itemView.setOnClickListener { onItemClick(order) }
     }

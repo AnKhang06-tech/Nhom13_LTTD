@@ -7,14 +7,14 @@ import com.example.baitapcuoiky.ui.customer.CustomerStore
 
 @Entity(tableName = "orders")
 data class OrderEntity(
-    @PrimaryKey val orderCode: String,
-    val dateTime: String,
-    val deliverySlot: String,
-    val status: String,
-    val itemsSummary: String,
-    val totalAmount: Int,
-    val address: String,
-    val paymentMethod: String,
+    @PrimaryKey val orderCode: String = "",
+    val dateTime: String = "",
+    val deliverySlot: String = "",
+    val status: String = "",
+    val itemsSummary: String = "",
+    val totalAmount: Int = 0,
+    val address: String = "",
+    val paymentMethod: String = "",
     val customerName: String = CustomerStore.userName,
     val customerPhone: String = CustomerStore.userPhone,
     val note: String = "",

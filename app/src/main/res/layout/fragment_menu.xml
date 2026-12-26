@@ -57,7 +57,7 @@
             android:layout_marginHorizontal="8dp"
             android:layout_weight="1"
             android:background="@null"
-            android:hint="Tìm món, nguyên liệu..."
+            android:hint="Tìm tên món, nhóm nhu cầu (Tăng cơ, Giảm cân...)..."
             android:imeOptions="actionSearch"
             android:singleLine="true"
             android:textColor="#18241E"
@@ -125,10 +125,34 @@
                 android:id="@+id/chipVeg"
                 android:layout_width="wrap_content"
                 android:layout_height="32dp"
+                android:layout_marginEnd="6dp"
                 android:background="@drawable/bg_banner_mint"
                 android:gravity="center"
                 android:paddingHorizontal="14dp"
                 android:text="Ăn chay"
+                android:textColor="#1B5E3A"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/chipWeightGain"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_banner_mint"
+                android:gravity="center"
+                android:paddingHorizontal="14dp"
+                android:text="Tăng cân"
+                android:textColor="#1B5E3A"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/chipBalanced"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:background="@drawable/bg_banner_mint"
+                android:gravity="center"
+                android:paddingHorizontal="14dp"
+                android:text="Cân bằng"
                 android:textColor="#1B5E3A"
                 android:textSize="12sp" />
         </LinearLayout>
@@ -198,10 +222,11 @@
                 app:tint="#A0A0A0" />
 
             <TextView
+                android:id="@+id/tvEmptySearchMessage"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:text="Không tìm thấy món ăn"
+                android:text="Không tìm thấy suất ăn phù hợp"
                 android:textColor="#18241E"
                 android:textSize="16sp"
                 android:textStyle="bold" />

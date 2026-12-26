@@ -121,7 +121,7 @@ class MenuFragment : Fragment() {
                         4 -> { sortMode = 1; tvSort.text = "Giá tăng dần ↑" }
                         5 -> { sortMode = 2; tvSort.text = "Protein cao nhất ↓" }
                     }
-                    renderChips()
+                    updateChipSelection(view)
                     renderDishes(view)
                 }
                 .show()
@@ -132,11 +132,12 @@ class MenuFragment : Fragment() {
             selectedMealType = "Tất cả"
             searchQuery = ""
             etSearch.setText("")
-            renderChips()
+            updateChipSelection(view)
             renderDishes(view)
         }
 
-        renderChips()
+        setupGoalChips(view)
+        updateChipSelection(view)
     }
 
     private fun renderDishes(root: View) {
@@ -144,24 +145,8 @@ class MenuFragment : Fragment() {
         val emptyLayout = root.findViewById<View>(R.id.layoutEmptySearch)
         val tvCount = root.findViewById<TextView>(R.id.tvResultCount)
 
-        val normQuery = normalizeVietnamese(searchQuery)
         val sourceList = roomDishes.map { it.toDishDetailModel() }
-
-        var filtered = sourceList.filter { dish ->
-            val matchGoal = selectedGoal == "Tất cả" || dish.goalCategory.equals(selectedGoal, ignoreCase = true)
-            val matchType = selectedMealType == "Tất cả" || dish.mealType.equals(selectedMealType, ignoreCase = true)
-            val matchQuery = normQuery.isEmpty() ||
-                    normalizeVietnamese(dish.name).contains(normQuery) ||
-                    normalizeVietnamese(dish.ingredients).contains(normQuery) ||
-                    normalizeVietnamese(dish.tag).contains(normQuery)
-            matchGoal && matchType && matchQuery
-        }
-
-        filtered = when (sortMode) {
-            1 -> filtered.sortedBy { it.price }
-            2 -> filtered.sortedByDescending { it.protein }
-            else -> filtered
-        }
+        val filtered = filterAndSortDishes(sourceList)
 
         val typeSuffix = if (selectedMealType == "Tất cả") "" else " ($selectedMealType)"
         tvCount.text = "${filtered.size} món phù hợp$typeSuffix"
@@ -176,31 +161,68 @@ class MenuFragment : Fragment() {
         }
     }
 
-    private fun renderChips() {
-        val root = view ?: return
-        val chips = listOf(
-            Pair(R.id.chipAll, "Tất cả"),
-            Pair(R.id.chipMuscle, "Tăng cơ"),
-            Pair(R.id.chipWeightLoss, "Giảm cân"),
-            Pair(R.id.chipVeg, "Ăn chay")
-        )
-        chips.forEach { (id, label) ->
-            root.findViewById<TextView>(id)?.apply {
-                isSelected = (selectedGoal == label)
-                setOnClickListener {
-                    selectedGoal = label
-                    chips.forEach { (i, _) -> root.findViewById<TextView>(i)?.isSelected = false }
-                    isSelected = true
-                    renderDishes(root)
-                }
+    private fun filterAndSortDishes(dishes: List<DishDetailModel>): List<DishDetailModel> {
+        val normalizedQuery = normalizeVietnamese(searchQuery)
+        val filtered = dishes.filter { dish ->
+            matchesGoalFilter(dish) &&
+                matchesMealTypeFilter(dish) &&
+                matchesSearchQuery(dish, normalizedQuery)
+        }
+        return when (sortMode) {
+            1 -> filtered.sortedBy { it.price }
+            2 -> filtered.sortedByDescending { it.protein }
+            else -> filtered
+        }
+    }
+
+    private fun matchesGoalFilter(dish: DishDetailModel): Boolean =
+        selectedGoal == "Tất cả" || dish.goalCategory.equals(selectedGoal, ignoreCase = true)
+
+    private fun matchesMealTypeFilter(dish: DishDetailModel): Boolean =
+        selectedMealType == "Tất cả" || dish.mealType.equals(selectedMealType, ignoreCase = true)
+
+    private fun matchesSearchQuery(dish: DishDetailModel, normalizedQuery: String): Boolean {
+        if (normalizedQuery.isEmpty()) return true
+        return normalizeVietnamese(dish.name).contains(normalizedQuery) ||
+            normalizeVietnamese(dish.goalCategory).contains(normalizedQuery) ||
+            normalizeVietnamese(dish.tag).contains(normalizedQuery) ||
+            normalizeVietnamese(dish.ingredients).contains(normalizedQuery)
+    }
+
+    private fun goalChipPairs(): List<Pair<Int, String>> = listOf(
+        R.id.chipAll to "Tất cả",
+        R.id.chipMuscle to "Tăng cơ",
+        R.id.chipWeightLoss to "Giảm cân",
+        R.id.chipVeg to "Ăn chay",
+        R.id.chipWeightGain to "Tăng cân",
+        R.id.chipBalanced to "Cân bằng"
+    )
+
+    private fun setupGoalChips(root: View) {
+        goalChipPairs().forEach { (id, label) ->
+            root.findViewById<TextView>(id)?.setOnClickListener {
+                selectedGoal = label
+                updateChipSelection(root)
+                renderDishes(root)
             }
         }
     }
 
+    private fun updateChipSelection(root: View) {
+        goalChipPairs().forEach { (id, label) ->
+            root.findViewById<TextView>(id)?.isSelected = (selectedGoal == label)
+        }
+    }
+
     private fun normalizeVietnamese(text: String): String {
-        val temp = Normalizer.normalize(text, Normalizer.Form.NFD)
-        return temp.replace(Regex("\\p{InCombiningDiacriticalMarks}+"), "")
-            .replace('đ', 'd').replace('Đ', 'D')
+        val normalized = Normalizer.normalize(text.trim(), Normalizer.Form.NFD)
+        return DIACRITICS_REGEX.replace(normalized, "")
+            .replace('đ', 'd')
+            .replace('Đ', 'D')
             .lowercase(Locale.getDefault())
+    }
+
+    companion object {
+        private val DIACRITICS_REGEX = Regex("\\p{InCombiningDiacriticalMarks}+")
     }
 }

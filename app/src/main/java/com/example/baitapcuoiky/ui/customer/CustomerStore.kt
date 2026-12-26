@@ -1,6 +1,9 @@
 package com.example.baitapcuoiky.ui.customer
 
 import com.example.baitapcuoiky.R
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Date
 import java.util.Locale
 
 data class DishDetailModel(
@@ -365,3 +368,44 @@ object CustomerStore {
 
     fun formatMoney(amount: Int): String = String.format(Locale.US, "%,dđ", amount).replace(',', '.')
 }
+
+data class MealRegistration(
+    val mealType: String,
+    val quantity: Int,
+    val dateString: String
+)
+
+sealed class MealValidationResult {
+    object Valid : MealValidationResult()
+    data class Invalid(val message: String) : MealValidationResult()
+}
+
+fun validateMealRegistration(reg: MealRegistration): MealValidationResult {
+    val allowedTypes = listOf("Tiêu chuẩn", "Eat Clean", "Giảm cân", "Tăng cơ", "Gói ăn cân bằng", "Gói 1 ngày", "Gói 7 ngày", "Gói 14 ngày")
+    if (reg.mealType.isBlank() || !allowedTypes.any { reg.mealType.contains(it, ignoreCase = true) }) {
+        return MealValidationResult.Invalid("Loại suất ăn không hợp lệ!")
+    }
+    if (reg.quantity <= 0) {
+        return MealValidationResult.Invalid("Số lượng suất ăn phải lớn hơn 0!")
+    }
+    val dateFormat = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).apply {
+        isLenient = false
+    }
+    val targetDate = try {
+        dateFormat.parse(reg.dateString)
+    } catch (e: Exception) {
+        return MealValidationResult.Invalid("Định dạng ngày không hợp lệ (dd/MM/yyyy)!")
+    }
+    val today = Calendar.getInstance().apply {
+        set(Calendar.HOUR_OF_DAY, 0)
+        set(Calendar.MINUTE, 0)
+        set(Calendar.SECOND, 0)
+        set(Calendar.MILLISECOND, 0)
+    }.time
+
+    if (targetDate != null && targetDate.before(today)) {
+        return MealValidationResult.Invalid("Ngày đăng ký không được trong quá khứ!")
+    }
+    return MealValidationResult.Valid
+}
+

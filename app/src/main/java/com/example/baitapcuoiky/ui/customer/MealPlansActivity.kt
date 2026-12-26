@@ -71,27 +71,48 @@ class MealPlansActivity : AppCompatActivity() {
 
         findViewById<MaterialButton>(R.id.btnConfirmPlan).setOnClickListener {
             val slot = spinnerSlot.selectedItem.toString()
-            val code = "#GP${(10072..10999).random()}"
-            val dateNow = SimpleDateFormat("dd/MM/yyyy • Đăng ký gói", Locale.getDefault()).format(Date())
-            findViewById<TextView>(R.id.tvSuccessPlanTitle).text = "$selectedDays ngày ăn ngon đã sẵn sàng"
-            findViewById<TextView>(R.id.tvSuccessPlanCode).text =
-                "$code • $selectedDays bữa trưa • $slot\nTổng cộng: ${CustomerStore.formatMoney(selectedPrice)}"
+            val mealTypeName = "Gói ăn cân bằng $selectedDays ngày"
+            val currentDateStr = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(Date())
 
-            orderViewModel.createOrder(
-                OrderEntity(
-                    orderCode = code,
-                    dateTime = dateNow,
-                    deliverySlot = slot,
-                    status = "Đang chế biến",
-                    itemsSummary = "Gói ăn cân bằng $selectedDays ngày ($selectedDays bữa)",
-                    totalAmount = selectedPrice,
-                    address = CustomerStore.userAddressDetail,
-                    paymentMethod = "Thanh toán theo gói",
-                    customerName = CustomerStore.userName,
-                    customerPhone = CustomerStore.userPhone
-                )
+            val registration = MealRegistration(
+                mealType = mealTypeName,
+                quantity = selectedDays,
+                dateString = currentDateStr
             )
-            showStep(3)
+
+            when (val validation = validateMealRegistration(registration)) {
+                is MealValidationResult.Invalid -> {
+                    android.app.AlertDialog.Builder(this)
+                        .setTitle("Đăng ký không thành công")
+                        .setMessage(validation.message)
+                        .setPositiveButton("Đóng", null)
+                        .show()
+                    return@setOnClickListener
+                }
+                is MealValidationResult.Valid -> {
+                    val code = "#GP${(10072..10999).random()}"
+                    val dateNow = SimpleDateFormat("dd/MM/yyyy • Đăng ký gói", Locale.getDefault()).format(Date())
+                    findViewById<TextView>(R.id.tvSuccessPlanTitle).text = "$selectedDays ngày ăn ngon đã sẵn sàng"
+                    findViewById<TextView>(R.id.tvSuccessPlanCode).text =
+                        "$code • $selectedDays bữa trưa • $slot\nTổng cộng: ${CustomerStore.formatMoney(selectedPrice)}"
+
+                    orderViewModel.createOrder(
+                        OrderEntity(
+                            orderCode = code,
+                            dateTime = dateNow,
+                            deliverySlot = slot,
+                            status = "Đang chế biến",
+                            itemsSummary = "Gói ăn cân bằng $selectedDays ngày ($selectedDays bữa)",
+                            totalAmount = selectedPrice,
+                            address = CustomerStore.userAddressDetail,
+                            paymentMethod = "Thanh toán theo gói",
+                            customerName = CustomerStore.userName,
+                            customerPhone = CustomerStore.userPhone
+                        )
+                    )
+                    showStep(3)
+                }
+            }
         }
 
         findViewById<MaterialButton>(R.id.btnFinishPlan).setOnClickListener { finish() }

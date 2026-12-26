@@ -29,7 +29,7 @@ class KitchenWorkFragment : Fragment() {
         private const val TAB_DONE = 2
         private var lastSelectedTab = TAB_PENDING
 
-        private val PENDING_STATUSES = listOf("Chờ làm", "Chờ chế biến", "Chờ xác nhận", "Đang chuẩn bị", "Mới đặt")
+        private val PENDING_STATUSES = listOf("Đã đặt", "Chờ làm", "Chờ chế biến", "Chờ xác nhận", "Đang chuẩn bị", "Mới đặt")
         private val COOKING_STATUSES = listOf("Đang làm", "Đang chế biến", "Đang nấu")
         private val DONE_STATUSES = listOf(
             "Chờ giao hàng", "Đã hoàn tất", "Đang giao", "Đã giao thành công",

@@ -18,15 +18,17 @@ import com.example.baitapcuoiky.viewmodel.OrderViewModel
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import android.widget.Toast
 
 class KitchenOrderDetailFragment : Fragment() {
 
     companion object {
         private val DONE_STATUSES = listOf(
             "Chờ giao hàng", "Đã hoàn tất", "Đang giao", "Đã giao thành công",
-            "Đã xong", "Chờ giao", "Sẵn sàng giao", "Đã giao", "Hoàn thành"
+            "Đã xong", "Chờ giao", "Sẵn sàng giao", "Đã giao", "Hoàn thành", "Đã hủy"
         )
         private val COOKING_STATUSES = listOf("Đang làm", "Đang chế biến", "Đang nấu")
+        private val VALID_STATUSES = listOf("Đã đặt", "Đang chuẩn bị", "Đã giao", "Đã hủy")
     }
 
     private var currentStep = 0
@@ -75,15 +77,21 @@ class KitchenOrderDetailFragment : Fragment() {
                 tvOrderStatus?.text = order.status
 
                 val (textColor, bgColor) = when (order.status) {
-                    "Chờ làm", "Chờ chế biến", "Chờ xác nhận", "Đang chuẩn bị", "Mới đặt" ->
-                        Color.parseColor("#E65100") to Color.parseColor("#FFF3E0")
-                    "Đang làm", "Đang chế biến", "Đang nấu" ->
-                        Color.parseColor("#1565C0") to Color.parseColor("#E3F2FD")
+                    "Đã đặt", "Chờ làm", "Chờ chế biến", "Chờ xác nhận", "Mới đặt" ->
+                        android.graphics.Color.parseColor("#E65100") to android.graphics.Color.parseColor("#FFF3E0")
+                    "Đang chuẩn bị", "Đang làm", "Đang chế biến", "Đang nấu" ->
+                        android.graphics.Color.parseColor("#1565C0") to android.graphics.Color.parseColor("#E3F2FD")
+                    "Đã hủy", "Giao thất bại" ->
+                        android.graphics.Color.parseColor("#C5221F") to android.graphics.Color.parseColor("#FCE8E6")
                     else ->
-                        Color.parseColor("#186744") to Color.parseColor("#E8F5E9")
+                        android.graphics.Color.parseColor("#186744") to android.graphics.Color.parseColor("#E8F5E9")
                 }
-                tvOrderStatus?.setTextColor(textColor)
-                tvOrderStatus?.setBackgroundColor(bgColor)
+                tvOrderStatus.setTextColor(textColor)
+                tvOrderStatus.setBackgroundColor(bgColor)
+
+                tvOrderStatus.setOnClickListener {
+                    showUpdateStatusDialog(order.orderCode, order.status)
+                }
 
                 tvKitchenNote?.text = order.note.ifEmpty { "Chuẩn bị đúng khẩu phần, đóng gói kín." }
 
@@ -167,5 +175,49 @@ class KitchenOrderDetailFragment : Fragment() {
                 }
             }
         }
+    }
+    private fun isValidStatusTransition(current: String, next: String): Boolean {
+        return when (current) {
+            "Đã đặt", "Chờ làm", "Chờ chế biến", "Chờ xác nhận", "Mới đặt" ->
+                next in listOf("Đang chuẩn bị", "Đã hủy")
+            "Đang chuẩn bị", "Đang làm", "Đang chế biến", "Đang nấu" ->
+                next in listOf("Đã giao", "Đã hủy")
+            "Đã giao", "Đã giao thành công", "Đã hủy", "Giao thất bại" ->
+                false
+            else -> next in VALID_STATUSES
+        }
+    }
+
+    private fun showUpdateStatusDialog(orderCode: String, currentStatus: String) {
+        val options = VALID_STATUSES.toTypedArray()
+        AlertDialog.Builder(requireContext())
+            .setTitle("Cập nhật trạng thái đơn $orderCode")
+            .setItems(options) { _, which ->
+                val newStatus = options[which]
+                if (newStatus == currentStatus) {
+                    Toast.makeText(
+                        requireContext(),
+                        "Đơn đang ở trạng thái \"$newStatus\"",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    return@setItems
+                }
+                if (!isValidStatusTransition(currentStatus, newStatus)) {
+                    Toast.makeText(
+                        requireContext(),
+                        "Không thể chuyển từ \"$currentStatus\" sang \"$newStatus\"",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    return@setItems
+                }
+                orderViewModel.updateOrderStatus(orderCode, newStatus)
+                Toast.makeText(
+                    requireContext(),
+                    "Đã cập nhật trạng thái: $newStatus",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+            .setNegativeButton("Đóng", null)
+            .show()
     }
 }
